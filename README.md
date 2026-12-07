@@ -25,3 +25,7 @@ demo/.venv/bin/python -m pip install -r demo/requirements.txt
 
 It serves the page at <http://127.0.0.1:8765/>. To reproduce the experiments, follow
 [`dda-sgd/README.md`](dda-sgd/README.md).
+
+## License
+
+[MIT](LICENSE).
