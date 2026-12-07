@@ -1,0 +1,16 @@
+PART 1: archived paper numbers used by the demo
+[PASS] DDA-SGD beats both baselines in every paper configuration: 40/40
+[PASS] ...with both momentum schedules: 40/40
+[PASS] constant momenta: >= 6x lower than DAT-SGD: min 6.3x, median 1578x (paper: 6x, median 1.6e3x)
+[PASS] theorem schedule: >= 12x lower than DAT-SGD: min 12.7x, median 94x (paper: 12.7x, median 94x)
+[PASS] DDA-SGD barely moves when zeta^2 x10; D-SGD ~x10: median ratio DDA 1.00, D-SGD 10.0 (paper: 1.00 and 10)
+[PASS] torus: DDA-SGD keeps improving with more workers (4 -> 100): 3.1e-08 > 4.7e-09 > 1.0e-09 > 6.3e-10 > 3.0e-10
+[PASS] ring: DAT-SGD's best M is 9 or 25: 1.3e-05, 6.4e-06, 6.8e-06, 3.0e-05, 6.7e-04
+PART 2: fresh runs of the demo engine
+[PASS] live seed 0, ring M=25 s2=1 z2=1: DDA-SGD lowest: D-SGD 6.78e-03, DAT-SGD 6.84e-06, DDA-SGD 1.09e-09
+[PASS] live seed 0, ring M=25 s2=1 z2=10: DDA-SGD lowest: D-SGD 6.78e-02, DAT-SGD 2.39e-05, DDA-SGD 1.10e-09
+[PASS] live seed 0, torus_unique M=49 s2=1 z2=1: DDA-SGD lowest: D-SGD 1.17e-04, DAT-SGD 1.49e-06, DDA-SGD 5.38e-10
+[PASS] live seed 0, ring M=9 s2=10 z2=1: DDA-SGD lowest: D-SGD 3.59e-04, DAT-SGD 3.25e-05, DDA-SGD 6.37e-08
+[PASS] live: zeta^2 x10 hurts D-SGD far more than DDA-SGD: D-SGD x10.0, DDA-SGD x1.01
+[PASS] live: DDA-SGD consensus distance is a tiny fraction of its error (torus 49): consensus/error = 3.7e-21 (paper: < 1e-4)
+13/13 checks passed

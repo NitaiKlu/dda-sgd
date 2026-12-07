@@ -1,0 +1,2735 @@
+{
+  "config": {
+    "algorithm": "dda_sgd",
+    "initialization": "normal",
+    "dimension": 50,
+    "iterations": 100000,
+    "workers": [
+      4,
+      9,
+      25,
+      49,
+      100
+    ],
+    "topologies": [
+      "ring",
+      "torus_unique"
+    ],
+    "noise_variances": [
+      1.0,
+      10.0
+    ],
+    "heterogeneity_variances": [
+      1.0,
+      10.0
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0005,
+      0.001,
+      0.005,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "record_points": 300,
+    "block_lengths": [
+      1,
+      5,
+      10,
+      50,
+      100,
+      500,
+      1000,
+      5000
+    ],
+    "optimization_momentum": 0.9,
+    "gossip_momentum": 0.9,
+    "gossip_stepsize": 0.5
+  },
+  "algorithm": "DDA-SGD (fixed momentum)",
+  "source": "body.tex Algorithm 1",
+  "source_sha256": "c66c4115c3184045a0944fb79fd51f04e412bc4b256ea515221198664ae2f5cf",
+  "variant": "practical constant momentum, not the theorem parameter schedule",
+  "theta": 0.09999999999999998,
+  "learning_rate": "effective primal step; dual eta = learning_rate / theta",
+  "output": "mixed primal X_tilde_T, not the delayed query or temporal average",
+  "budget": "iterations micro-rounds including B charged terminal samples; iterations/B-1 primal updates",
+  "selection": "minimize mean final local error across seeds jointly over B and learning rate",
+  "rng": "SeedSequence([seed, workers, dimension]).spawn(3): data, noise, initialization; chronological noise per micro-round",
+  "python": "3.13.3",
+  "numpy": "2.2.5",
+  "gossip_backend": "polynomial",
+  "reused_trials": {
+    "trials/m100_noise1_heterogeneity1_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_ring_seed0_b1.npz",
+      "sha256": "4f5d3ef87e057107d92503489988d280e573def27f96ffa07f4d3b84649b3628"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_ring_seed0_b100.npz",
+      "sha256": "848f810b5a9018fcec180261643cd58a667646330b98783f44e5c7e0df0077b5"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_ring_seed0_b500.npz",
+      "sha256": "734e4692c5ee495861c54bd10d011f8ad416b798d8fe97c380cf01fab7c601b7"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_ring_seed1_b1.npz",
+      "sha256": "b376ff1eeb5cfcd74306b476fa3ad956d7119bb0b4def2d8e5749bc1d6a60269"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_ring_seed1_b100.npz",
+      "sha256": "f39301220ee90f43d1bf38446fce3ecace9dec33354afb8fbe1e7f19c20e38f9"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_ring_seed1_b500.npz",
+      "sha256": "0512a682947160e0016f15312f15c4864ad89fd703f379214edb9ba40bcfc8e3"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_ring_seed2_b1.npz",
+      "sha256": "c8feeb44ec30aa29d7f88d5c8d6f86b2842982a884c6e8e1fbd7eb826ed339d3"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_ring_seed2_b100.npz",
+      "sha256": "3a79965422dcec8dfc198aad048a1bba135bd657be87d066d4a8f839e979be62"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_ring_seed2_b500.npz",
+      "sha256": "0a0bea99070b52d7f42cc9b836eec4930311f850614268796298ee190507dfcf"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_ring_seed0_b1.npz",
+      "sha256": "f088e9c5c965275112d838bd0246506e376be39a49723b509ae5750a8770af06"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_ring_seed0_b100.npz",
+      "sha256": "c43fc5d1621bb0d24de67f6ce3f6b97000eb800f2138bd84381491fc6e4421f3"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_ring_seed0_b500.npz",
+      "sha256": "ea6fb7a7222ce66b80f5df0fe6169637c86b1abf96808f08cdc3f3a3cc89234d"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_ring_seed1_b1.npz",
+      "sha256": "28864ada96251efc85767a41fb85ef0a581dc43cc988d60a7e27930aa6b18d35"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_ring_seed1_b100.npz",
+      "sha256": "b81f32b5596fc20316cefcecce53c34c63b48ab1e3fef3092cd06991b3f9cb1f"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_ring_seed1_b500.npz",
+      "sha256": "ae4983de6b4a86d77eafeb37703d18dd5765a0ac15a2151cd64566f57e759da1"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_ring_seed2_b1.npz",
+      "sha256": "2ac9976aa4f87ff296eed109de371171c6b8e77676afd79706606287f82d58d6"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_ring_seed2_b100.npz",
+      "sha256": "99cf3b751f2adc7fa7fceb54a1dcd5f876d3416c9880ca63bdc7a5d6735d82bd"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_ring_seed2_b500.npz",
+      "sha256": "7d86b5ef9bf110a949be4519629637f97ea2f6b46c0526341c3746ecfd7b7fab"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_ring_seed0_b1.npz",
+      "sha256": "e6cc7f750b092d90f93b12e5f759b76f24573bbdb069a9d2c8529cc260ce81ea"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_ring_seed0_b100.npz",
+      "sha256": "7dff5b19929a9da038be03466de217b786c07786d35ace4ac989c0433a272f66"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_ring_seed0_b500.npz",
+      "sha256": "236aa0de5b7a2f5b5bcf6e89596786a2b7794d33a4c2e0402f14aa75b4bccdf7"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_ring_seed1_b1.npz",
+      "sha256": "a0049ab32bbd3e1bbd1a4e08a23e000e3ea135520bbe163c8f8644075b307128"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_ring_seed1_b100.npz",
+      "sha256": "1513b60ee97467ef281bdeb6b35f8cc70b4b5473ee2faa7462a6a27696a7b0f6"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_ring_seed1_b500.npz",
+      "sha256": "dd5a19c8b13ad6da08c05cbf0e8682e98618879ccfe6e8bec4741d73d49c3868"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_ring_seed2_b1.npz",
+      "sha256": "858116950e3c70657985ed37d9aa8630d3cdce706bac8ea347bf53bcc0ade09e"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_ring_seed2_b100.npz",
+      "sha256": "7e342467a0c476d0fc6fe12929e3dadac4d108d66f3d21cbbc232a4894582488"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_ring_seed2_b500.npz",
+      "sha256": "455bac65f7212b2ed861d013c1b9a737de65df638e645131efd3e249ab628c72"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_ring_seed0_b1.npz",
+      "sha256": "6cfa7ff1e7aca72c110a736928dc04ad2a5d53b900ccbe71cc46db9cd259e82c"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_ring_seed0_b100.npz",
+      "sha256": "37061090de947e4888aa11e83cec792b69e569ea823a050afe457245824567f1"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_ring_seed0_b500.npz",
+      "sha256": "c7b1b83d826e785581fefdd47e07f0eba692e2bd0b1d897cfb04ff62bc5f2678"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_ring_seed1_b1.npz",
+      "sha256": "876fca541f6dc1c63346b6d798d04dd8c03b04bdd894af28ff065adfb36c7e43"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_ring_seed1_b100.npz",
+      "sha256": "d180541ae13bfce21e608eb76a422a1c763e5293fe1e3dcdae9fdc556431cee3"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_ring_seed1_b500.npz",
+      "sha256": "fc4087b6020ed6702719e754c778fda563690d4e61a5b950ec12762419a16940"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_ring_seed2_b1.npz",
+      "sha256": "42d8d37527befcb913e22b55db6a1bba6b6957b3a5d09d3e6958a1bf873d1034"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_ring_seed2_b100.npz",
+      "sha256": "bb210fdb89bf6d72adec6be101d48eeb75ff3e0df241dde51ea1086838490bec"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_ring_seed2_b500.npz",
+      "sha256": "868a8a0972551dc010e30d53b007155baca378da4d2554be72266d2edd92d38a"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_torus_unique_seed0_b1.npz",
+      "sha256": "9f6ddc167114fe8e4f9cef70c5615cd1b72863cbf8caac648e53afb9dd4ca134"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_torus_unique_seed0_b100.npz",
+      "sha256": "535d698d22123625c29425d94b7e9ff8f5fb549610861c04adcfd5e2cf5738bb"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_torus_unique_seed0_b500.npz",
+      "sha256": "dda7d5a0933edc698aff475217e268c26c2807d200e4ac10cc77b3909faed1be"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_torus_unique_seed1_b1.npz",
+      "sha256": "993657375d9c08bc821217110cc0618f9118166a5af566b651fdb5cbb6d3497a"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_torus_unique_seed1_b100.npz",
+      "sha256": "7971ce11d527fe901d495d8f026b5c7b8f4938597599202dcc060ee936cdf408"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_torus_unique_seed1_b500.npz",
+      "sha256": "6d48ec26a5fa691ebbcf018e2a8d31d4e61548652dadb7ba9f181c92277b93b1"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_torus_unique_seed2_b1.npz",
+      "sha256": "5854fd78b8950b44c34f92316914cc9fdfef4f1959fd78b66da9fd3bb69f0698"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_torus_unique_seed2_b100.npz",
+      "sha256": "38ba71ab139d1d8e70ade45a083a301f1e8b9d02ca10654e0054e9681aa6c0a3"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity1_torus_unique_seed2_b500.npz",
+      "sha256": "cc1bfd791e5e24173ba5058df0ce7c4302551eb1067691069164cdbe625ef066"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_torus_unique_seed0_b1.npz",
+      "sha256": "7988459f03bca8ccdef382fe700e6d46e40ae31599a9821c38e2163c63514329"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_torus_unique_seed0_b100.npz",
+      "sha256": "3816a5249f55a64d82671bab20002a3f4f1bcd76b2d2abf654ba7c888ae38bdf"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_torus_unique_seed0_b500.npz",
+      "sha256": "b4d0f897b6ca35258a4027da8df5b05436782aeb92f18741f0a46fd8c603d60b"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_torus_unique_seed1_b1.npz",
+      "sha256": "c777e3af74ffdb02cce69eb8d9af24067798414322512d656f4cfd65483cda7f"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_torus_unique_seed1_b100.npz",
+      "sha256": "dc1af5cb21157ea44780899e75c7062c379bb3cb89b403d7ebcf76234cc22eeb"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_torus_unique_seed1_b500.npz",
+      "sha256": "d95901c0890001bf95006da13fa30060182a09d7b2f45a23100de601ef1a14e3"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_torus_unique_seed2_b1.npz",
+      "sha256": "f99adaf2b8b6345f966d7e2be391ddf1535fa453e04cd638141bb58dd09c590f"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_torus_unique_seed2_b100.npz",
+      "sha256": "dd56d819f212b66877b0fee2bf51edf8bad31a7d25dd020bc9acfe024324c85c"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise1_heterogeneity10_torus_unique_seed2_b500.npz",
+      "sha256": "e6fe068ea9140c87182f35367b8b33240c120f09038a9b569d2b2b29d7655d48"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_torus_unique_seed0_b1.npz",
+      "sha256": "0f6b00eb271dc67b7c8a72c037f726ba7d34048c6054d1fea90d4d17c0382fd1"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_torus_unique_seed0_b100.npz",
+      "sha256": "adf99b742bd92e3a501355316f4b8865d1596da48dd531ee3cf075c71b5c98f0"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_torus_unique_seed0_b500.npz",
+      "sha256": "49309e203b9f1f4f5ed41cc1b9465f7d50395dd1efea264bf9eb58ad2905c3b6"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_torus_unique_seed1_b1.npz",
+      "sha256": "61438916e6a63768b5fb3251dd795068d5a5b2577d20a21a9b7bb178fe3cb96d"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_torus_unique_seed1_b100.npz",
+      "sha256": "ceb7551aece9ba77529078f3b61d29e188fdabc798a73df6ade957bbb160fc6b"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_torus_unique_seed1_b500.npz",
+      "sha256": "cb5405d7b69b25b10b8699d86496b8f7615b544482f716fbeb2fa2f2c2131810"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_torus_unique_seed2_b1.npz",
+      "sha256": "a64a82558e3875a0de765dc0a8dcbf9b4b119067d76d7adca418184771c108f4"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_torus_unique_seed2_b100.npz",
+      "sha256": "e4c09d52801ed4b976cf5e68b7dbaf54745d03cb23c7bb01eba6191698f5ae34"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity1_torus_unique_seed2_b500.npz",
+      "sha256": "05b971ca1c7416a1eba155f7d3514d79eb2ba064013fa049a5277f4f3e6d9f44"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_torus_unique_seed0_b1.npz",
+      "sha256": "4294fbff9c68fd89afc69155c6d50f6926ccdd7586ada09af13d30ce003e844b"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_torus_unique_seed0_b100.npz",
+      "sha256": "7437a553462602ef21c285b19cdee883f9f06f5e64f561d79716ee4d00f5c014"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_torus_unique_seed0_b500.npz",
+      "sha256": "4d7ce9328a1f5c1cf41288761789ce5ad76cb76e525dd8e26c31d45d5da145f9"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_torus_unique_seed1_b1.npz",
+      "sha256": "b95f3d235616e28ef9d09bc85b3670ffcb49a4303f2b83fd41061178c4f4c8aa"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_torus_unique_seed1_b100.npz",
+      "sha256": "2dcf0b18da5e8697ba77f42ac60242de54f7b28755bc0522fed229d75dcba6dd"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_torus_unique_seed1_b500.npz",
+      "sha256": "60b5c957248916beb9f8fcc02d0128c1f13d5c60a78c5709f4940f5dc18f11a6"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_torus_unique_seed2_b1.npz",
+      "sha256": "61baba5270379169047638450cd7f1da01dc68fefde600e540dda1b0a25988c5"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_torus_unique_seed2_b100.npz",
+      "sha256": "5d92ce4cd5712a4a13bc78438aaeeae91f5724e329aba1a9201f53ce458796d4"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m100_noise10_heterogeneity10_torus_unique_seed2_b500.npz",
+      "sha256": "c0dc48349f395c1353ba2775165e8d4ec87b4e26e62943fe265444581e95c0ee"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_ring_seed0_b1.npz",
+      "sha256": "57fe40f41345245867320c8999c850db5151c371c771e8df4f6a75884860fdd4"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_ring_seed0_b100.npz",
+      "sha256": "1b5e10fa6cb94e14a8e004198b7619dc7f4d0592fbb11631b37e164b170eca11"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_ring_seed0_b500.npz",
+      "sha256": "f3e707f80766ecf85c80d270e688120a1fdc20a4bd8ded7ff0ed5e977ff958cc"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_ring_seed1_b1.npz",
+      "sha256": "1cd75ef2c461dccc9465a2409cf22e46130ea0c6ef850dcc994245d2fb450086"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_ring_seed1_b100.npz",
+      "sha256": "5ac1f75cfbee5549956828886233aed85c43988efa66e201835e1e2dee94569f"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_ring_seed1_b500.npz",
+      "sha256": "0463c249233978be5c8564caa402851fd02fbf2fedcfc196a02ee875d3fc5c08"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_ring_seed2_b1.npz",
+      "sha256": "f5ec1e2822bc7425c60c238159217b3c213ba623078e4656c7c6e36fff777a98"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_ring_seed2_b100.npz",
+      "sha256": "d1be4a9998b3f42b586abce83716cb17184977b9a18130e7b3498d7b81ce9723"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_ring_seed2_b500.npz",
+      "sha256": "c1b56188021eb067613ed89752b35a5b0133fede525194b1266039980b3af629"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_ring_seed0_b1.npz",
+      "sha256": "f569a212a29ccb2df9610eab3074dd7784b5aa9e3d211f7fd25804fecc1a6b99"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_ring_seed0_b100.npz",
+      "sha256": "9eeb005803c34bed79c08c56ee33f6e958ccaf2f87599020da9e85d3aa5dbd4c"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_ring_seed0_b500.npz",
+      "sha256": "78f9018fe68a55c0a1b6f0e2f73b33f4eba29b1caeeaf389b84476e653be943e"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_ring_seed1_b1.npz",
+      "sha256": "6e20a00b168f911095238de0ac76cb78c799224332427683085095090444cc91"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_ring_seed1_b100.npz",
+      "sha256": "ab94041851ce015b98c49bf2a98cb707e995ca5c07f99308b6d59a4641c9bd5a"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_ring_seed1_b500.npz",
+      "sha256": "5f10954d6f2cd20ff2ed35d2d5aab3a8e147d9b240d96d141d73ccb95ee4e44a"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_ring_seed2_b1.npz",
+      "sha256": "2591143c0aeceb8b43f7988281c65706c3b1358e4c44d118edec0c078e16b927"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_ring_seed2_b100.npz",
+      "sha256": "348a8d327f59d0f912492ac9b1eed95a683b8d405a38662a55ffbaf9e3588f95"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_ring_seed2_b500.npz",
+      "sha256": "e7bee2e14d5479d96cd1ee1050392a41c33d379e4fad0efadab327048c4c2aad"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_ring_seed0_b1.npz",
+      "sha256": "7590e67f8cc087253aba8a82728d8b643b112d2c765b7af84a737c21d91f259a"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_ring_seed0_b100.npz",
+      "sha256": "348cdb78271a5123dcef0337c5381af004a5920ec4025b1f6b33e7f89b69f198"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_ring_seed0_b500.npz",
+      "sha256": "df32cd3227902b83193d9ee5278216e35b5dc170f650b67871448171afcfb1ce"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_ring_seed1_b1.npz",
+      "sha256": "934c767024c5c47e052aae02e3476d73b56d89553c1d5e17751081e6b659fc4a"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_ring_seed1_b100.npz",
+      "sha256": "11774bb3031fa6571b17e8d48e74a33380c6e2940f3c9d85e93866b88c6db603"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_ring_seed1_b500.npz",
+      "sha256": "40057c38d2f4be4a767f878829618aa3e2d60f361c04d808c29cc08196152ca3"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_ring_seed2_b1.npz",
+      "sha256": "afce13597e1161a574388cbe7265c26ada583fb80407746098959897978e6eec"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_ring_seed2_b100.npz",
+      "sha256": "d3cff761138996233b8d4dae0e57228d7dda45e55fdad539f65de04d4cf2e986"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_ring_seed2_b500.npz",
+      "sha256": "e597a9f2bc3aa2db31218997dd42e75ea3edaeeaa2437b3cad425ebffd853768"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_ring_seed0_b1.npz",
+      "sha256": "e09c0d8e6478b82a5a966ade6d2ab41b86aa16333e5555c47f66908b128680d2"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_ring_seed0_b100.npz",
+      "sha256": "7f550b9a4bed12dc824856cd0de3db65bc0fd52a639601e4a62969b693c305ff"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_ring_seed0_b500.npz",
+      "sha256": "13eaabb125fa2d960469efded4e5216260aea829081a04ce49b87121ad957783"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_ring_seed1_b1.npz",
+      "sha256": "79cbc13c440dabca43ef8f7e84a6a8f0f3e471caa95a1fd311bb06f0efa943ac"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_ring_seed1_b100.npz",
+      "sha256": "406c2d33a3f8a57a7c18e14c3fa83715114d0dc1b934042b7e2084fe77e39184"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_ring_seed1_b500.npz",
+      "sha256": "315fe465121b047377dcd024b641368c61dac4ab7aa1ddb8543779aa75eca55b"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_ring_seed2_b1.npz",
+      "sha256": "742eab597b76b039052018043ba4dc4ede9863be871989d3c34eac6c34036adc"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_ring_seed2_b100.npz",
+      "sha256": "b2dcbdfae5159e30e494f9bea474d72431b9a2a49bea1af91bbf91663afea793"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_ring_seed2_b500.npz",
+      "sha256": "b7c2f82cb6b41d88aac7b7271434942f6aeb752e41372f582f6c0ed9edc263e2"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_torus_unique_seed0_b1.npz",
+      "sha256": "a4fd6e7ce17dc0f88d6916c16b0f065404020c7c124e1fb20a69fcb2c0d0b163"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_torus_unique_seed0_b100.npz",
+      "sha256": "1907862383408c5f7935665f01b4a88fc2a80ff3fc9ee8b901df78e0af0da875"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_torus_unique_seed0_b500.npz",
+      "sha256": "514dc2b7a4b0eba5f68122b571b72c663ab8415cbf34a37666ebbad0b921c172"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_torus_unique_seed1_b1.npz",
+      "sha256": "63f2d7ed4f532658208003f22c2c66596ffbab66b9a009b291c3fe2f3ef74ba8"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_torus_unique_seed1_b100.npz",
+      "sha256": "4c3b7a42ae7904814d33fe0322f6363ad770ee6787692e84e87b7ec2129a7299"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_torus_unique_seed1_b500.npz",
+      "sha256": "e72042a375ecaee70057f59e32274bd7862a8aeed63a6702635951376805843b"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_torus_unique_seed2_b1.npz",
+      "sha256": "3ddc186e48befa289cdecb3bbd2f4d03454a36a28ae6fa17c018c3e652acaff4"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_torus_unique_seed2_b100.npz",
+      "sha256": "e2a0aa48ba3744804deb3dd9c2e8748125ad7cdc57d4d136346e45bc722e7411"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity1_torus_unique_seed2_b500.npz",
+      "sha256": "58c615ddc51de361d2857d610c6e0c3d9689557efa5822c09eed7b1cc7a7aeff"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_torus_unique_seed0_b1.npz",
+      "sha256": "7defe5115b6336309ceca1b8e98bd71854ff14b1dc97a07fd42373892e1dc841"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_torus_unique_seed0_b100.npz",
+      "sha256": "364e2ec59a5b697f13a78869dd95927609910c4e9cae4879b2a72fae8991a766"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_torus_unique_seed0_b500.npz",
+      "sha256": "1e9b045807b80c3a4ce763dbd46c3b1aae1b978a626cbdec9e33a6e24ec8d95b"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_torus_unique_seed1_b1.npz",
+      "sha256": "8fce949c6d99fb4509d4f0ebea3ea8a211ca1aa347c8fbc1bddb4d97fb9507b1"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_torus_unique_seed1_b100.npz",
+      "sha256": "14b704ef7eea0d6de41e22aa653a20928fa3341ce60a59bc403f5c70b6cfa87a"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_torus_unique_seed1_b500.npz",
+      "sha256": "63bb1b43be1a0a4c9530fbcfe5f33c46987cb9b6fa98da3c8ab8ca83604b6df9"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_torus_unique_seed2_b1.npz",
+      "sha256": "332ddc19cf4efcfcbf911b78ae7d8f6f283139883768a6a83c301b38f6031d8e"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_torus_unique_seed2_b100.npz",
+      "sha256": "f7742f17d58c22163a6930603c7af2ce14d931318eb9b6a04137b3d068c10d8a"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise1_heterogeneity10_torus_unique_seed2_b500.npz",
+      "sha256": "88a8ec267713314046737c2768f397f9600b27db450fd5bab8e904864323ffa6"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_torus_unique_seed0_b1.npz",
+      "sha256": "857a4397312536a06b6c1f000af146264514d937777419af4ee5f0cbe15873eb"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_torus_unique_seed0_b100.npz",
+      "sha256": "76da88ecc7493dd4e39b71dd16e7b8e7e4d674db336492787731ad5d0bf80729"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_torus_unique_seed0_b500.npz",
+      "sha256": "6821ccaf750923b5e0c57bb0b236fa708c09a89d782a0d4d2865b26a51a1bfd5"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_torus_unique_seed1_b1.npz",
+      "sha256": "c69d6004ba4e8aee4e898fe0e66832fb0e70b09de29be3f7e7bc318267b1568e"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_torus_unique_seed1_b100.npz",
+      "sha256": "e84eb1ac5f08254e6aa4af1682a3a3102ef554e9fbdf03d0fb373fe886f70777"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_torus_unique_seed1_b500.npz",
+      "sha256": "feeb2355f8b4514ce3a9022028644c41fd97d5a19f58340364df03ad2357a4bc"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_torus_unique_seed2_b1.npz",
+      "sha256": "6b86c8ce0abe515a6f75d33b545de1931d92f16f92dfc8d67314e1a091c98c7f"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_torus_unique_seed2_b100.npz",
+      "sha256": "7e0b9238d428a139ddecd76a64ceb9be136e4c4eb6e5b9e8ee0d4e6aa0dffc4c"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity1_torus_unique_seed2_b500.npz",
+      "sha256": "b35d5a31bfcccc3ff295b50ee180e1fd6ea4f30c6e2bc002227cd92784ccb597"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_torus_unique_seed0_b1.npz",
+      "sha256": "37b7f3a7a99273920d13b285005e989f40fe633cb006113e189dd70366296c98"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_torus_unique_seed0_b100.npz",
+      "sha256": "e688855115480071f1f03862876022064882362d3936f7713ecfabf3acb30291"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_torus_unique_seed0_b500.npz",
+      "sha256": "df5365b992cb8b578f7dd35ae8eae15e2e7dd3d4d2d03146e580d7ed9372b8cf"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_torus_unique_seed1_b1.npz",
+      "sha256": "eb0ed31b03c892d60a44547653ed0798e118366f3f446499fcf92f9dced1c4c6"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_torus_unique_seed1_b100.npz",
+      "sha256": "fa18bed4af6333a2cfa320a18b1ff5c27bb8211921e5786bd75f719a10c27a92"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_torus_unique_seed1_b500.npz",
+      "sha256": "03c8846eca6daa27f41fa6b59236945c92c25bcdae1d78e418f3d6d7ea822744"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_torus_unique_seed2_b1.npz",
+      "sha256": "65d134bc7298d921e85508ebba0edadc95861a75af1a0b4a9e7b8a7f5d5314d0"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_torus_unique_seed2_b100.npz",
+      "sha256": "799c997a44a89a560f1658f95bbbb4e604eabfc2eaaae4775ddd2b6e3d6b95fc"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m4_noise10_heterogeneity10_torus_unique_seed2_b500.npz",
+      "sha256": "3119e8e675842c3bc01890303d572e6fda961165cb55792b516574e5dc786957"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_ring_seed0_b1.npz",
+      "sha256": "1a015009d81fdab7cf7d9fc0c2df9f8e722ed05091613272122dd3ba01dc63ea"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_ring_seed0_b100.npz",
+      "sha256": "5690caed8e0f8ae2bdc3f76fe5de2d3c6741ebab023d9c75190b7a6d08a84525"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_ring_seed0_b500.npz",
+      "sha256": "e74123ca337d741bab3eea46a64c0cd1b564c8aaad2cb88cff942bba7814bca9"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_ring_seed1_b1.npz",
+      "sha256": "ecfecb77c8d0668c7bf66fa8a4b7e65a7b21112b46307941f27efd97f91b6ed3"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_ring_seed1_b100.npz",
+      "sha256": "d29e9da2f5299cf5ddb15a36e955a454fa4f795bac43d9639f7334408abb5576"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_ring_seed1_b500.npz",
+      "sha256": "60ceaace6134670ea1620b1e8fc7d1b8cdc483da03de309100ddaac623567ac5"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_ring_seed2_b1.npz",
+      "sha256": "830b83786c8e36290214eb7343508baa61e4cdc1692118e6e35060697e6d2abc"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_ring_seed2_b100.npz",
+      "sha256": "87de1d367444be5be584e7bc3ce61b181f864a9776d72295502ce1c61d45ec18"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_ring_seed2_b500.npz",
+      "sha256": "0715674a6ccf88ace243316fbd658e7f675a88d9ac14b0df7731f4aee541a6cb"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_ring_seed0_b1.npz",
+      "sha256": "9098c79aaa6a519f9b78aa8600e64ee3deb8fa88270b68ca861b9140ea334040"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_ring_seed0_b100.npz",
+      "sha256": "020ab8d8ac10e5c3a1b115fd3c49eef144d0783afe49cbcb73cda2fc21980313"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_ring_seed0_b500.npz",
+      "sha256": "35c1e2aee2be77908c3722d2ca448987460e7619084a1bc3a4e23aa1d78e82b2"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_ring_seed1_b1.npz",
+      "sha256": "f2e766dec3c02153c35ad3ccfa8632598cd4f6435af5240ba944e5f7d96caa81"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_ring_seed1_b100.npz",
+      "sha256": "12a73de13f47ac41f9724f2a53f2a944b6f56372775c8610fbf204b6f8c95ac7"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_ring_seed1_b500.npz",
+      "sha256": "4db7d7e8e0b0ec738a63fb6cf211b415ed14f3b2cdfa653806c1dc3f683fda2f"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_ring_seed2_b1.npz",
+      "sha256": "ae545bf5ad86dc1f83853b7cf33c04e36324c00dea6ef079df881a561b3521ab"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_ring_seed2_b100.npz",
+      "sha256": "acb07a2ac3808a9e3b380710462671e4d7412db55aa95ccb34acaf857e78888d"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_ring_seed2_b500.npz",
+      "sha256": "117438ebafceae99d9f4c623bb7082ae910a6d82a6930263fda25b5af6a624e6"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_ring_seed0_b1.npz",
+      "sha256": "264304de8c0fc69fb671d4d163df9555a74fd0d15aea36ddb9ab57a643864dd8"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_ring_seed0_b100.npz",
+      "sha256": "c19a62f51b9e58fb79c62e9efca41c620cfea646656738a4d49ca471b0cf360c"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_ring_seed0_b500.npz",
+      "sha256": "6500889576de9c7996037a264c1f6d25e3f34cc62736d9db3cbe179bdd99a93e"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_ring_seed1_b1.npz",
+      "sha256": "f5f39232d09264064469d72bf1a37545f2f89c335df530ab70314cca0e0bc29f"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_ring_seed1_b100.npz",
+      "sha256": "ecfc4826709d8015dcd8e1d2a9f58a7717c9923fa52769f30fd216e8ccaadf6b"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_ring_seed1_b500.npz",
+      "sha256": "5ff4712989e7410203cd27aaebb313a095960f236dfe64a0f4ddcb83ad177f42"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_ring_seed2_b1.npz",
+      "sha256": "1e8342c88dd4c1434156640aaaab807226ea26840c6930d98c65563125f13251"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_ring_seed2_b100.npz",
+      "sha256": "a4ecd2169cf6375f14daba682cf4d4f119ec0aa2377a74f1f7f8ec25ca04b998"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_ring_seed2_b500.npz",
+      "sha256": "c17b13837f75fb4d993132955cabdc4c3f9353fffc3eec32b5b976eb029ae8b3"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_ring_seed0_b1.npz",
+      "sha256": "2d9067c68717628cd75a07592665cd518300ea1ad6f1ffe6ca12800b9c33586c"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_ring_seed0_b100.npz",
+      "sha256": "afd46751c7373f67f099a6a998c477f9832e5568a973e0ab3aa56ff08baf2d66"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_ring_seed0_b500.npz",
+      "sha256": "ea549e2db2ed97c1a3c659fd6a8f08917fc1ef24671e9f23b084e989b7df6c4c"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_ring_seed1_b1.npz",
+      "sha256": "be0a2f6f4027c54c7240208a1fe11a6c498f85d8b190d42af3393aea085ffe49"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_ring_seed1_b100.npz",
+      "sha256": "fd250de9f93ddf240575b4afd72f20ec828ccadf43ac932fb68693f2e6b205ba"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_ring_seed1_b500.npz",
+      "sha256": "cff12aee5169c0a78915cf4c44bb48285084e2a157a938bf5f38f8af8fd4e48c"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_ring_seed2_b1.npz",
+      "sha256": "99423bcdf057df2d4162efe87b6f2158b7636bbef957eba1114db47efaff8818"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_ring_seed2_b100.npz",
+      "sha256": "32a34339f9e2d9fc395f784cc0787064369409930b07f9c21cfdab9d933773a6"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_ring_seed2_b500.npz",
+      "sha256": "6426f5aaf3cec60da5331531ef5357d05e23320594f082ff71c79a9c3c092869"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_torus_unique_seed0_b1.npz",
+      "sha256": "a5ac5831c67d863a2a6dbf70781f0c30977ad30abf4a5f3f5b82e5aa8aa67935"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_torus_unique_seed0_b100.npz",
+      "sha256": "62fbe642a585bb4cdd13001eaaf50cd69823f9319b8dc68adf40025bd736e19f"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_torus_unique_seed0_b500.npz",
+      "sha256": "035a1026f97b9d5e3794095615802f972a24ea62231780510a3f53e7e92d509c"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_torus_unique_seed1_b1.npz",
+      "sha256": "645ee56bb033031dc09413ae36e201f5064e0d5dc5b4474cc1eff3970e4e4a80"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_torus_unique_seed1_b100.npz",
+      "sha256": "c6ad763d8dce6e1929b4fddd825b09d01cc8672f6b7c922bd6958517c5b0dff9"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_torus_unique_seed1_b500.npz",
+      "sha256": "e714e36ed85d137a277221afb0b24ef0c6df92ba314c8495015d520c86b4c3ea"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_torus_unique_seed2_b1.npz",
+      "sha256": "b8cd9869fe27608dfb58ba1ff665235fb4f856c09174ab228ad399c9141ce1ee"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_torus_unique_seed2_b100.npz",
+      "sha256": "ee0903d765be4fa00feea3e149a807e68c56221ab563504a6f4bf519aff0246d"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity1_torus_unique_seed2_b500.npz",
+      "sha256": "20f756419f192fae209e881ffaa6a216b7732e388b48ab7adf45ad401cb34343"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_torus_unique_seed0_b1.npz",
+      "sha256": "3e95e48de9943a319d3f986670a43e5da54975ce117a51e4d1a5dbed65607310"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_torus_unique_seed0_b100.npz",
+      "sha256": "92ea7d75190947459b8f42f5c84b6f5fc4bda8f58b4ce7b4d927062233af3d55"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_torus_unique_seed0_b500.npz",
+      "sha256": "00bf6b6b7a38b6f708c3e9271b4ed649c7c42c45f95641038346ede31c03d776"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_torus_unique_seed1_b1.npz",
+      "sha256": "1c7aa36ae8cfeb511ff44b438bb3f2b0c6864207ba0a8aba0a10f02bdb44a782"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_torus_unique_seed1_b100.npz",
+      "sha256": "b47a74909f20ad53691ea15a895214bd634535ff7818238ad1d6064db05e322f"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_torus_unique_seed1_b500.npz",
+      "sha256": "2a7b4bd5db761dc659e9d397d095941fd65967a80c21bcec66c378ca922c48f1"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_torus_unique_seed2_b1.npz",
+      "sha256": "6c5956b154cd206b0576b015bbe02e84f8e80d909858af35e5bb8c6607bca57b"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_torus_unique_seed2_b100.npz",
+      "sha256": "1da2a6e110ab0ba160bd1b68edec2087b5c406faa273d466eabefcd998b37454"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise1_heterogeneity10_torus_unique_seed2_b500.npz",
+      "sha256": "327181f86ec45a4e6d8bbf8ab7bb3b748bcabb7817945204f4986186caaa24f4"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_torus_unique_seed0_b1.npz",
+      "sha256": "56ee2c80d1fa68f767c974f7c9f7b7bb0f9809b8f74e247e1b655666cc4f1aa9"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_torus_unique_seed0_b100.npz",
+      "sha256": "5b2640f833f09baa256fb19b8f39c615c0bd50dd048700c284ee49c7321b011e"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_torus_unique_seed0_b500.npz",
+      "sha256": "7c9cdc595bf5b2e9aa4eb975bfe41b48df3a322b10c023b8c0d845dbd93a90cd"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_torus_unique_seed1_b1.npz",
+      "sha256": "6a4aa63413712bbaa29614a501d7b3bc8bc360596735de37bba92c7cb4e986ec"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_torus_unique_seed1_b100.npz",
+      "sha256": "02cc628eda5c84f049218631855039095f6a855dad9f145d1687e1bedcbae390"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_torus_unique_seed1_b500.npz",
+      "sha256": "396a7461661adccf60e6c467258ff767708bf0dc425b9b68ea3155852bd510b4"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_torus_unique_seed2_b1.npz",
+      "sha256": "f12c346d63028279aaa62fcea67858b49c47c6135baa0f95ab0544ab368563a0"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_torus_unique_seed2_b100.npz",
+      "sha256": "f457c31aaf26a90ef1e0b5c118b62ec33ad7a88249b3ab527bba3ec6289069f7"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity1_torus_unique_seed2_b500.npz",
+      "sha256": "37ed62f1b9619c1c59a8f92d5e63c880504e2cc9950795098875e594993bba49"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_torus_unique_seed0_b1.npz",
+      "sha256": "5e5081a1812f902f5b161946c637166c86b72aced2b333225450e2deaaec9493"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_torus_unique_seed0_b100.npz",
+      "sha256": "83d15f7eed4ba45623fdd9a93c40ad78ce1bf37aae38328b84d1db5a695779c5"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_torus_unique_seed0_b500.npz",
+      "sha256": "13d25f30af565ffc98a503f4798a4e0ace21d4a599be2a2567aa5aa320cb1be2"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_torus_unique_seed1_b1.npz",
+      "sha256": "f2880bb6d72fa83bfe1c0c63b1c578dd3d78be26569197cfb163847e9c0de4dc"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_torus_unique_seed1_b100.npz",
+      "sha256": "ef4ae1bfadefe97f6f2d87fa1f2e6921391fb4ce2fccb46068c52f64cbcb1d43"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_torus_unique_seed1_b500.npz",
+      "sha256": "cce0400cc1f646709810abe3c5aa5e3b1aa2dfdb9c06c7831c4bb7c0dcf4858b"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_torus_unique_seed2_b1.npz",
+      "sha256": "e44eb98d284f4467acf45200d040798cec5bc9bf8bb8439296c591da36bbf01f"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_torus_unique_seed2_b100.npz",
+      "sha256": "8b1c9cf22091b44e48ed62eb7196e4e1f34f3cde27ba0f02850afc7d8d923437"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m9_noise10_heterogeneity10_torus_unique_seed2_b500.npz",
+      "sha256": "76ac7f476d99697b97de8c0b6f5670f7951eacbafad2fdeca18c846c5dcec588"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_ring_seed0_b1.npz",
+      "sha256": "43258cf0ea44d8dcc67853782dabd388fa3ee2e77beb22867531230e93df13bf"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_ring_seed0_b100.npz",
+      "sha256": "424bfbd3e86ddf572ff5fed05fd306cf07ca6e9dae2d1e822fdcaab7ea03a7f2"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_ring_seed0_b500.npz",
+      "sha256": "50fc4f3901e5c12fb2364a301a0540f3c4c5e0d8c6e17347867bd4f21e4be1eb"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_ring_seed1_b1.npz",
+      "sha256": "4ea438f6cc5958c6c86156280a8b95ceb2fe07c843c11d416a09eb84cc564293"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_ring_seed1_b100.npz",
+      "sha256": "376b5ac961f73985245653cc5cbfacafb813d074c2254c8b1f1629d87f72f0df"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_ring_seed1_b500.npz",
+      "sha256": "6e9aac10b9914cabfa942f8ed5e2b061393b7e700a6fac2dc10fa07fb3a47594"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_ring_seed2_b1.npz",
+      "sha256": "9cc383ed09073e9b4c6f492c010b759bce870f5013a9d77f5c0e376c06cb8143"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_ring_seed2_b100.npz",
+      "sha256": "7072899b792c428d827ab056692864c724fa109d1c0563cac5f1c149d39e78d2"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_ring_seed2_b500.npz",
+      "sha256": "8da485aceb6ab4b1e41ad0e7bca61a95dc0fab3615875492f74de2a3c5f87a74"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_ring_seed0_b1.npz",
+      "sha256": "0b0c955a84eaff2c137ac776cba0111f4c103a0025dac05aefec7d2c16d8bce4"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_ring_seed0_b100.npz",
+      "sha256": "427c259515cc49c659db72c21f677f9bbf366a98a1bd546b5df3efb40bf7c102"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_ring_seed0_b500.npz",
+      "sha256": "cd5145cb96b7349f8d358f00d86cf8723ecdd6ee8ce67455500f2c1b641aeb5f"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_ring_seed1_b1.npz",
+      "sha256": "a1c56f0f28a6eafb9c8f803eac7984dafa3980ed0dba9d51c980b9dc80e3a572"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_ring_seed1_b100.npz",
+      "sha256": "0e004201e2f0d61a2056129fca7181bc616506129813fa0fcff7451dfb875ba7"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_ring_seed1_b500.npz",
+      "sha256": "a45f58cdf33b6770f510621777508dab7f25e67621df551dad95ae3755ba4aee"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_ring_seed2_b1.npz",
+      "sha256": "145ea13f99f39134a8f45a227bcb534b6f98517295a78de994c624e82d061fcb"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_ring_seed2_b100.npz",
+      "sha256": "e068cebd8495f2afa2a660ecef32b0d654c5cc1c3599b6bd43729f3eccbd8a81"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_ring_seed2_b500.npz",
+      "sha256": "e735da8fa16b90a48397f2e8f4749f17fe8f59a60b7fa61eb145305c53bb4b0d"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_ring_seed0_b1.npz",
+      "sha256": "809ff2bc6347877579b52bf84e7a3c1d2f320d9b7b7a61921bdb3bed0f89f792"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_ring_seed0_b100.npz",
+      "sha256": "b5da3bb3a5d3a2aa9be8254ace51cc6ef277aa05796b73c573f9bc5af06f59ab"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_ring_seed0_b500.npz",
+      "sha256": "59762b87ebe8836b97d38bef45eae1dbaeb4666ba96b05a6b63c634cd51ad5df"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_ring_seed1_b1.npz",
+      "sha256": "6414504561428ea73387fa39557151783a587b612c185ff531099a32c194c7dd"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_ring_seed1_b100.npz",
+      "sha256": "85fa29b2a830d6f7b6b15dc994c3239f3fd5cc98fbab4a56949b76d75159475f"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_ring_seed1_b500.npz",
+      "sha256": "c4498ddf771747b29a7cca4cbff70f628e3362f61d277e1246098ff2ac38072d"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_ring_seed2_b1.npz",
+      "sha256": "baf19f7a14bb9a8baec8acd07f56b2f60cf83d2a4cbfe315f457f7908d1768ec"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_ring_seed2_b100.npz",
+      "sha256": "a3cecf9b6d9def8186dcb7fc7c1a76fcf82a870edb75eda439f1893745a926ff"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_ring_seed2_b500.npz",
+      "sha256": "12e56b206bd1ab038861b29f17bc105e5dde30adc771d7e3e1cea3b3b3ea22cd"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_ring_seed0_b1.npz",
+      "sha256": "125812d45911d7382b6af3c13c04fe166894068843ffbd17e2a10db88055a879"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_ring_seed0_b100.npz",
+      "sha256": "2c0a357acce64e0926a114b95da7802eafd87c4759e012cc68f95c98288ae651"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_ring_seed0_b500.npz",
+      "sha256": "cae5e9ed2c6925aaf374ea8b9ed84907a22a04d66206f136f40c42e76c8d3eb2"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_ring_seed1_b1.npz",
+      "sha256": "64f163cde120ece03b21e7333b01b5a3147f8af5d37c4668f9cda48056c3fdc4"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_ring_seed1_b100.npz",
+      "sha256": "99dbf7f0b50c1005e98ce1d9874430672692f86e33abe41896426e41fdd1e47e"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_ring_seed1_b500.npz",
+      "sha256": "cb2253ec6c54bbf8c07f5e144303fa4ad075050a31168478922aae0d38a5b7df"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_ring_seed2_b1.npz",
+      "sha256": "dfd8c6e0bc94889438d08e753f1a0ea30f32d60939fbe54f4c569204e8ec5bc3"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_ring_seed2_b100.npz",
+      "sha256": "c29801a05227bea7082152da753c0ac2161aaea733120992cd434e5620f85dc0"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_ring_seed2_b500.npz",
+      "sha256": "60a97b36eddc59dbd5bd7cbd2632a5e8b3217806d80029be7df13624f5e29ef6"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_torus_unique_seed0_b1.npz",
+      "sha256": "17c8c0c465ced792085f6947dd95c25c124ffa1cc281e40337f81561239a558c"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_torus_unique_seed0_b100.npz",
+      "sha256": "b7e5b37872c91273c584e5ca59c6f9c0d8ef1b37f16734d233c1474f6efb7f9c"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_torus_unique_seed0_b500.npz",
+      "sha256": "f5e00d8e5b28b5a16484bc4934b1edd0f80126f6ffc8bf21674698351bd1211c"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_torus_unique_seed1_b1.npz",
+      "sha256": "65d90bb38ffa99dfae16d3ac3d7883dc608847c425ce24d13507622e41365035"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_torus_unique_seed1_b100.npz",
+      "sha256": "10e33fe776d221952c62dd3c9f7e927ed4943acfc6178d790aab56abcd256505"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_torus_unique_seed1_b500.npz",
+      "sha256": "2349a99f7765f8a27e4af434620d5517690ddda1475b430fdda89907f0860b4a"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_torus_unique_seed2_b1.npz",
+      "sha256": "0602d3745915852c78545bcced4f651251a1148539a71bf9ff209e1bfc647db8"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_torus_unique_seed2_b100.npz",
+      "sha256": "dfb0cfdafe8d75fc5df926437222cc84652d7c0288ce0efae8b80a4c3f693c5c"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity1_torus_unique_seed2_b500.npz",
+      "sha256": "17f022816ad2b5c2605a709db4046cb0ecacee648bb14603c130c5b52065b7f4"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_torus_unique_seed0_b1.npz",
+      "sha256": "cd0f985bf29370a5801d4e1bae11dedf6d99836e6a195ce2f20c8622714d3ac3"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_torus_unique_seed0_b100.npz",
+      "sha256": "bd19ae08509d798e397a66631d8ccf4802e26c12a180df3f3aec39fe57ebdeef"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_torus_unique_seed0_b500.npz",
+      "sha256": "1d81c9c847d9d855008f76c4c6b72090d3bdd192633fa6140c99961a369e797c"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_torus_unique_seed1_b1.npz",
+      "sha256": "c7b40018b7a1d9dfe02b9a2170f6ba22bd6bead20e2c8e84523be5a053bb9aea"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_torus_unique_seed1_b100.npz",
+      "sha256": "3e53f8bcc085ef71fd149991ef3f29610979d020ee24d6a9bb0eead01a96a336"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_torus_unique_seed1_b500.npz",
+      "sha256": "9fb9a575b647957198ce770a7de00753f2c885919777ed1f4a536dd296e92f47"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_torus_unique_seed2_b1.npz",
+      "sha256": "02c7d5a1a41cdd7b6730ef9a1676211e585dac85ea859b8e1db760ecd8366fa6"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_torus_unique_seed2_b100.npz",
+      "sha256": "17c4dceee2ff2474f55024e91ed7a88b9d10eea57d5d626f560ec8b0ae31252f"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise1_heterogeneity10_torus_unique_seed2_b500.npz",
+      "sha256": "f8c62fe93bc80c62d40e5d969b733d068dba3b8f6ad7947931d4a728a9e33a6b"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_torus_unique_seed0_b1.npz",
+      "sha256": "37bdd200a49de5dc19cf2b5aeadaa7eac73548b3fe470bc9bcc5e240d4e08943"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_torus_unique_seed0_b100.npz",
+      "sha256": "c568e453007a5ef495c777b78bc3a6fa61a8f4e9c80f1fbbcfed30f88e4cfd75"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_torus_unique_seed0_b500.npz",
+      "sha256": "9d361e51f68e1534405c9f58a9c2c28377028f8e3cd4fb067ff2c33ee4a3ee60"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_torus_unique_seed1_b1.npz",
+      "sha256": "ecc847a73fe75b1c53a7c1e48df2711d7b53b52f2074f7f34a3b33357dbc2933"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_torus_unique_seed1_b100.npz",
+      "sha256": "c1768a077ecf2c0811eb187f4cc93d9f990ce3fff8c96ab02ed26aa5a557efda"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_torus_unique_seed1_b500.npz",
+      "sha256": "8b44301e05088d28b55a636daf11e192bfe165c72d1b100c4b71c8001e8c3dcf"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_torus_unique_seed2_b1.npz",
+      "sha256": "fe7ef0b6a7651b62150cefe909ce488c5d9c26c3b2cc3a2e257f84677f5d4169"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_torus_unique_seed2_b100.npz",
+      "sha256": "4c058a3753ba14352d547f1d508b8cd5d160e6db8cf15db66ea11401d3508186"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity1_torus_unique_seed2_b500.npz",
+      "sha256": "b718c1a2d76b6dd99b553e085c0c8d6113696ac58003a1a2d90d2a5e4a8c837b"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_torus_unique_seed0_b1.npz",
+      "sha256": "b23ad78ce387f6afe8cb969431de82516cd52066070bf57658ede26faf95d7ab"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_torus_unique_seed0_b100.npz",
+      "sha256": "27c446075a28cb823aed724ce8daeedba53d4c510ab5bfcf058cf4ed386b6f65"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_torus_unique_seed0_b500.npz",
+      "sha256": "28ddf6104db0937deb4f275aa93d914ed90969513315edcd47ca1c0c0e82a29a"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_torus_unique_seed1_b1.npz",
+      "sha256": "ef33650b6579d6eb82cdce476b098b03ef90e6e8232c295e84fcd5910aa7b701"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_torus_unique_seed1_b100.npz",
+      "sha256": "2ef4f4d48692e791527136db41416721c5cff8732cab2e5e77330a4698dfaabf"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_torus_unique_seed1_b500.npz",
+      "sha256": "8a98b9581f1a7dd2452049e3226744a2582502d04576e1bc25dbbe5d702b9e1a"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_torus_unique_seed2_b1.npz",
+      "sha256": "94ad5efce289cdc09e50a65333014aee981db70da6d9f1ada3ff6afdb90e7cf9"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_torus_unique_seed2_b100.npz",
+      "sha256": "497b05b46c0bd9c113eb8f4ebd68eaf8c5f1205b22ba564acd162a66d617028d"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m49_noise10_heterogeneity10_torus_unique_seed2_b500.npz",
+      "sha256": "c76841dfa09bfb5673f2e3f3cd62d89be563afe0ffe9c6538db477bdf8825125"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_ring_seed0_b1.npz",
+      "sha256": "4fe24cdfc47b83be467f6573df96f402bd56c4382faef770f6066fc161393dc2"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_ring_seed0_b100.npz",
+      "sha256": "2073a54fe6b1a4bb1e9d83ca3a6b57d13983563db79e5247d711ddbb68e6cd36"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_ring_seed0_b500.npz",
+      "sha256": "bd3d2bec94e92fa5c021ea177bf27051753931cdb254b8811eedea9042cf5337"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_ring_seed1_b1.npz",
+      "sha256": "fa50faed3bc93b9b1d5761621677a3715d040f0593988b0f238b8f31e5df0843"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_ring_seed1_b100.npz",
+      "sha256": "465f5c192c3d29cb54899024ab82d14ace460d58b5c8cd8b642a5c9fc7698bf8"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_ring_seed1_b500.npz",
+      "sha256": "deedd640482c047b0df673f0558c955530e0d8b0801bf325ec465518a36c7da4"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_ring_seed2_b1.npz",
+      "sha256": "d8557224f625d5bedb425fc608e3c5c7b1b983ac0c8961979ea352806c53657c"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_ring_seed2_b100.npz",
+      "sha256": "09e906a46d4fc306878272c9c726066f3397995fbb8fe6c6378dc2d734314860"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_ring_seed2_b500.npz",
+      "sha256": "1a6e0ea11fc7136d28d4fe7aa898d0b373e07cb968947ae7fed808e27e64f381"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_ring_seed0_b1.npz",
+      "sha256": "e29b56de16075d4f03d0facbf7053c78b680a35e97093982e6fe55e9a0ff34dd"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_ring_seed0_b100.npz",
+      "sha256": "15a895d11bcc6b2d8d1e3304e74f7e0ef7f52a96c0d9c899f49e564311bc8105"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_ring_seed0_b500.npz",
+      "sha256": "fdd129db9338ea649189b7f8a11428a50b032f8f96d81d81fb1b71cae8f863ff"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_ring_seed1_b1.npz",
+      "sha256": "8fe0a361601496818de86229a5ed055873e6fad3a909c2c057df52d5d00adbf7"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_ring_seed1_b100.npz",
+      "sha256": "4d32a15c62a9630054869f3f45296d6559461c1ba172ec09dbf87a234087083a"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_ring_seed1_b500.npz",
+      "sha256": "5aab4228ef0a6498c54175741e47315ccf4b91227fe4dc694620577ebff4c060"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_ring_seed2_b1.npz",
+      "sha256": "1de1fd774996bbf509650aa2fda6264d7fbeece2de37df9efdccd25853e3b4f5"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_ring_seed2_b100.npz",
+      "sha256": "8e36a818e47863f2fa5391108585edcb6de2a68af293512476537d63067153e4"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_ring_seed2_b500.npz",
+      "sha256": "f50dce73f66d863fbdaf3adc250e853c2d2b642f46329321f60a1694bbce0ebd"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_ring_seed0_b1.npz",
+      "sha256": "6b306f4e969ffee4f6bb689dbf5316101d7bedd4d2b3f81eb430d7615bdbcebf"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_ring_seed0_b100.npz",
+      "sha256": "ddbc5cfc95c95553f70c4a05d681a73e29c221510c68c8739b6455f228675b9b"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_ring_seed0_b500.npz",
+      "sha256": "1bd0d12845a074be0833ef85f3486e77220b2cb703132e301d3a8484ce39682d"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_ring_seed1_b1.npz",
+      "sha256": "f2be28bc9072358bee6bfeabdafeaf200bf5863a2e61fac7697865f177c8fda2"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_ring_seed1_b100.npz",
+      "sha256": "81646c45df57ab755410bfd571a0db8bb60b31b3a0e7017c404e6d75d11200cc"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_ring_seed1_b500.npz",
+      "sha256": "5f5d740156ad391865db461244fa5c273b07e0d7a3d370b5c601f9e859fff8e0"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_ring_seed2_b1.npz",
+      "sha256": "45c4aaf304f52418a31e6199acf4ae42417238684a88bef902dbeb6950316661"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_ring_seed2_b100.npz",
+      "sha256": "585e342224898d48081a7768496040ee261908e18df73eabc15c5f26f5550f15"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_ring_seed2_b500.npz",
+      "sha256": "f9eec6f768125b609ddeadfec8c5abe1d8bfdf9df5a24b95d006e18c0d55785a"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_ring_seed0_b1.npz",
+      "sha256": "600d6b233e15840516b9e932fd5f4fe2ad3d56bc6c96bce3cd5cb7813d8ac557"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_ring_seed0_b100.npz",
+      "sha256": "11827785b361ff45675f16e23c6e4ca1e42677eeeffcb51cb10dd5b6162c0b2d"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_ring_seed0_b500.npz",
+      "sha256": "65f8ef87d078e9fa6a02b28235b078ac72e8a37b5f8c5f4615df88fbcddc2889"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_ring_seed1_b1.npz",
+      "sha256": "ec093e9bdc418e53602d394739dba3c656c7ed987efa0d2a6fb93f3195396d81"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_ring_seed1_b100.npz",
+      "sha256": "2521b7db497f49a11f96903eaa1f8a20f4a501a788545e7e10b00c4f5233c0ec"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_ring_seed1_b500.npz",
+      "sha256": "639f542dea2fad432fa65402a763b769c98f910703d23d5e2d6233bcaeb99e7e"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_ring_seed2_b1.npz",
+      "sha256": "6542f99fe34ee33b4e1e5b572d3320c8bb23a00aff857c9c895061130de6a0f8"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_ring_seed2_b100.npz",
+      "sha256": "b79f70a70b1a4d6d61660eb454113072c3df70b9077f6c4c5d480d0ee181d333"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_ring_seed2_b500.npz",
+      "sha256": "d1e14fb010b78309717063387bf188b51c613f5c112d22185f12b8bb9760521e"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_torus_unique_seed0_b1.npz",
+      "sha256": "8cc3ad1d62db6f33244b3ae5f520379a224f6130c1fc4c7f647ff9de33676ee8"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_torus_unique_seed0_b100.npz",
+      "sha256": "c4ba01886ad834bf51eadc28db1d55805d3e0f431e44f01333f2b8013a6dc759"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_torus_unique_seed0_b500.npz",
+      "sha256": "e349f9b391645775ca8eb99c6fca1270e0badc3cc53e61ccd024b9414af45781"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_torus_unique_seed1_b1.npz",
+      "sha256": "beacedfeb825a18ad1b0ae5d88b991388e6461e84f57832386fa4ac7fb909d69"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_torus_unique_seed1_b100.npz",
+      "sha256": "c439eff7b0cb314122dd91743416d963ce22510045820411df378d0b23f7ec37"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_torus_unique_seed1_b500.npz",
+      "sha256": "e6a4fce7d3b9cf524c00920ad020cd43fe1a555472b7827ce4204ac5e308870a"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_torus_unique_seed2_b1.npz",
+      "sha256": "01f847b58b350407d1062a63a9d05ffdab733489c0f521a0b89bccefaea3a53f"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_torus_unique_seed2_b100.npz",
+      "sha256": "2ac14cd5aac9bdd3a687826097c7db034c8288d2ace49522a8d4a5f62c5e10e1"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity1_torus_unique_seed2_b500.npz",
+      "sha256": "f20ea890e14a4b73004d500c7797d355a884c3990a0a3fc05d8220241b158535"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_torus_unique_seed0_b1.npz",
+      "sha256": "794bb7a6a199b6288cfcfedcb36d9b8be3d39b998b20b9651b18aba65fd773b9"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_torus_unique_seed0_b100.npz",
+      "sha256": "2622fba2759f9e58e19da2e36aa4a8ab2f017d53daff39ab53cec5c8f6af151a"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_torus_unique_seed0_b500.npz",
+      "sha256": "0bc988e8d2b6c12c14b16f70db1cfca8cdb4eb861d4f4ab738a6a279de75092c"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_torus_unique_seed1_b1.npz",
+      "sha256": "9739dfbfcd9029aae6e1fc9bce936126a1ff1ef1c6f0b65372ca9a7322e6cb31"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_torus_unique_seed1_b100.npz",
+      "sha256": "76f8efe0e76f9861077c91eb5bc93fe5ad1dbe9535cf558f060b56c51aa330d6"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_torus_unique_seed1_b500.npz",
+      "sha256": "e5b5810f977b6a05c451733c9408f1f94e08bd93f7f1bf494666eddcc2ea950a"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_torus_unique_seed2_b1.npz",
+      "sha256": "b0b09fbeedd70670d3e1a7362b1904539e105c384b4aec88a8f039a2d2e392b4"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_torus_unique_seed2_b100.npz",
+      "sha256": "7bbd879218a0ee348a073e1640da4f975cbf0eb9ee004e37664c3f72c2698a23"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise1_heterogeneity10_torus_unique_seed2_b500.npz",
+      "sha256": "a632bcca328d8eff5b2d1c421b5d49e6cda5457681e907a175ece3b6adf60973"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_torus_unique_seed0_b1.npz",
+      "sha256": "a484120530e7865b03fb4241957c6c8c9c77885953f5929d838ebef1d6d46aa7"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_torus_unique_seed0_b100.npz",
+      "sha256": "79672cc4473564a1942651b759f555071302b65b39b0c4f70114acb326ecc5e1"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_torus_unique_seed0_b500.npz",
+      "sha256": "cb799c81db51db10fdd80be07ed0c49b109a7731a7eafed939b1271ed9887011"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_torus_unique_seed1_b1.npz",
+      "sha256": "c5e8b69f472e6ec30b67f92c948abf7925afdef7b78805a899b70948a8c8dccf"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_torus_unique_seed1_b100.npz",
+      "sha256": "1b2306eec5e2683172fc90cee89cce463f1fad79051a23eb0eacb1672d5f3339"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_torus_unique_seed1_b500.npz",
+      "sha256": "f6471ef4b39e0f9cd0322c0e0fdbcb519c0f03df6ecd501273dbdfec021c1e79"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_torus_unique_seed2_b1.npz",
+      "sha256": "03029188f1b6ada8669984022b44dcf5b41e1ae9c190e369c2b262afab108de1"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_torus_unique_seed2_b100.npz",
+      "sha256": "3e1933f36bffd8bfdcb8de76c1a35af28ee0508ffff40bcaf3be22e6264abb66"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity1_torus_unique_seed2_b500.npz",
+      "sha256": "0b4f8bb14b71619e2d4866420a9674ef6a387bfefdb9d5bbf47fbca0fd1e660e"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed0_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_torus_unique_seed0_b1.npz",
+      "sha256": "ddd697098c238a8c335fe0654f6aafc80241d4f86ce2f7bdea478fc2664ab468"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed0_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_torus_unique_seed0_b100.npz",
+      "sha256": "5f6cce5e2d32dca35ea09915ab917da164dfbb7560e8155fe1c51ab5a63bced2"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed0_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_torus_unique_seed0_b500.npz",
+      "sha256": "a4caa606031da5565588dfbd9959e730453020b857912fa5c895ab71d98c17ec"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed1_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_torus_unique_seed1_b1.npz",
+      "sha256": "6f11337381ef7e12265eb756be878967266a994e6ad80195fc8491518e4870de"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed1_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_torus_unique_seed1_b100.npz",
+      "sha256": "fd080950ae2f20b16aa496dcff2494bc52a19782d9e0a66f43558778fe26d56d"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed1_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_torus_unique_seed1_b500.npz",
+      "sha256": "0af1fa9bbc4ad5feb1e1ee3e2a333b24431b873ea7299b9d9f6c1c650efb2cfc"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed2_b1.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_torus_unique_seed2_b1.npz",
+      "sha256": "4d6786ed8e8119648d63acbd3fe9f9f6682c3065505188321cd5d0ef2d134399"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed2_b100.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_torus_unique_seed2_b100.npz",
+      "sha256": "9f4342bc58ea1ed45f310b78e65009ee3faef78bebbee41e9941b94dfa067420"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed2_b500.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_full/trials/m25_noise10_heterogeneity10_torus_unique_seed2_b500.npz",
+      "sha256": "350ab90529b80900deffbc89b2c36fc78675fc37f2a6774d7bfd38abc13a76e1"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity1_ring_seed0_b1000.npz",
+      "sha256": "80eafd84c1575333bf167173bf2522d0fab7d159d0c66cbc41c8ee5123bc246e"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity1_ring_seed0_b10.npz",
+      "sha256": "f8d00135eaa2fd7c6ea3fd8ce4fc3c4ac0eaf21c62ea73f2cbc7b19747e5ae98"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity1_ring_seed1_b1000.npz",
+      "sha256": "f1326f6c95c52c18b6821b2440a5db88756fe731fbeb56f957d7672796d66a03"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity1_ring_seed1_b10.npz",
+      "sha256": "6a7d7d28adc03f9724a60a2a34dbecd979436afe74f4bab378728c559042abcc"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity1_ring_seed2_b1000.npz",
+      "sha256": "17f61cb72226533de17524fde6ed4ea18b231e95aee3c7cac35fd0027002af9b"
+    },
+    "trials/m100_noise1_heterogeneity1_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity1_ring_seed2_b10.npz",
+      "sha256": "495a5085b756ae6e3cbdeea87ee7d49755bb89590b3660848fb9fdd1de2d48ef"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity10_ring_seed0_b1000.npz",
+      "sha256": "ae5ee786d169c29d5753ed1a458117b77ced840102cb7f8d006724955f79cbf2"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity10_ring_seed0_b10.npz",
+      "sha256": "a59ac91e46a1a796af973d4f679d9d2e8f920decdeb6e47896c32cc12f9412ce"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity10_ring_seed1_b1000.npz",
+      "sha256": "0ad69356eb8a6af6cb784c01680f32008d6c162a55a501fe955c23f8aa39b1cc"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity10_ring_seed1_b10.npz",
+      "sha256": "1ab02d5fcfdaa3327af49b622aa8d5d64e3b1a754d895c8eb511932df4119fcc"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity10_ring_seed2_b1000.npz",
+      "sha256": "fbb6461a2e269105e9840b2c7478b8e30dc54379ca3997b1c1745d9e646d2c68"
+    },
+    "trials/m100_noise1_heterogeneity10_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity10_ring_seed2_b10.npz",
+      "sha256": "e31b7ad0dd2701a4066c78f502c8ee559d4f76ccb293165492d7002a33d7ae84"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity1_ring_seed0_b1000.npz",
+      "sha256": "761c0a99ca4009e71616fa58ffeee725242e7f36c2792c5c8d271ec7b56fa3b9"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity1_ring_seed0_b10.npz",
+      "sha256": "74a183990ae01b610c9ef8c198309a406e30cc67f67d5576e2a7749bf5953d4f"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity1_ring_seed1_b1000.npz",
+      "sha256": "8d9d0a079d2936d3df39125f000d34577e5f1c5b4a4c5a55dd6e9cebcf1facdc"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity1_ring_seed1_b10.npz",
+      "sha256": "9097545cc4de045e9ee3990f2758ffabf1e5f07dddc0446e6b3e4c87a981f430"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity1_ring_seed2_b1000.npz",
+      "sha256": "96a3a34c4f7273b1488a994f54e5d1e6076c9c6c44bf0ba238460ee4b05ac561"
+    },
+    "trials/m100_noise10_heterogeneity1_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity1_ring_seed2_b10.npz",
+      "sha256": "504aafe2ec1ff2517d0d9e2c08ec2fbe3444c3b367d6265055e6f2e9c99eb0f5"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity10_ring_seed0_b1000.npz",
+      "sha256": "cbf4a0542a75f9354079ccfaf8e66531ff6dff8e49c8f75de678af1101ac3a38"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity10_ring_seed0_b10.npz",
+      "sha256": "78445c40a7d62f0a29f7882260df78a9ffbfe3bf943bd6184983a35b0990255a"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity10_ring_seed1_b1000.npz",
+      "sha256": "b5f05254d7e03dfcea8e5c06bef20883d2faf0abfec1a9e3d80b803be1079043"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity10_ring_seed1_b10.npz",
+      "sha256": "555388f082b0d0d0941ee9c4599942ba90ceacaaacdfe52c98d6195442b0251b"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity10_ring_seed2_b1000.npz",
+      "sha256": "689efe3d1009156da13a5be0f63945f691a309292fa756554d49cb202cc16a8a"
+    },
+    "trials/m100_noise10_heterogeneity10_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity10_ring_seed2_b10.npz",
+      "sha256": "695fb2a5d019f1338eb54e9d0b35b372471b653ef8c59cbc91f65f6a40ecbe7a"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity1_torus_unique_seed0_b1000.npz",
+      "sha256": "41f14cfbc12e96e058dbe3abdfc97501e4a1b11eb246312b65703e24e594b84d"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity1_torus_unique_seed0_b10.npz",
+      "sha256": "dbf28ddeaddcee354eeb8675f738939a0ea367f986dbd3df3283995e6e1f625a"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity1_torus_unique_seed1_b1000.npz",
+      "sha256": "a170d674fccb2d65895dda5fb811654fa3530f81f4ecbe87db0842d1fd9aff80"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity1_torus_unique_seed1_b10.npz",
+      "sha256": "ede7155a44bfbb5f6f3873d100541cb4e1b15b769528f50b0794c7792c543c48"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity1_torus_unique_seed2_b1000.npz",
+      "sha256": "eb05da5ecf92fae76744f54f7d2850e92337e2114d2630953964b94edfec971b"
+    },
+    "trials/m100_noise1_heterogeneity1_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity1_torus_unique_seed2_b10.npz",
+      "sha256": "80f97afcef5f24c2d86d4d4e80804cd46d9067a7e83dc5fa740e5dfb4694d4b6"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity10_torus_unique_seed0_b1000.npz",
+      "sha256": "53199956c9d474781480a0b3845777df3904d0237c54243791aed11f98705ae6"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity10_torus_unique_seed0_b10.npz",
+      "sha256": "776c4f10f172efb9b7931598be80b5437d0f6595915eba9e04671e4f35858e77"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity10_torus_unique_seed1_b1000.npz",
+      "sha256": "09e2aa978141634d1dbfdc541445a44697d5433e73ba33b9e3a87c9df7ded105"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity10_torus_unique_seed1_b10.npz",
+      "sha256": "8faf364b56ec3236bb2473684ad13fc78c53a11b1cf3eb0d061405135b953f85"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity10_torus_unique_seed2_b1000.npz",
+      "sha256": "23c382b2d3485c47549aeb11f72ff8f6b647092969138d3b485e215dd7ce420d"
+    },
+    "trials/m100_noise1_heterogeneity10_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise1_heterogeneity10_torus_unique_seed2_b10.npz",
+      "sha256": "4a67b96ccd102415ac060ae7cfb0f96710a885c75b84d53fc162d58ce8d447f7"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity1_torus_unique_seed0_b1000.npz",
+      "sha256": "66db284f6b27216f6f6b6344b07bece26f00d6ad19563c3ffc548c10dec76df0"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity1_torus_unique_seed0_b10.npz",
+      "sha256": "fa99b25d91fc059f111237a29ac12c6d91be4c633b4bf7407b1dd1988bd67918"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity1_torus_unique_seed1_b1000.npz",
+      "sha256": "abbea30ffa6c76453edea8a098b08c84cb7acf3eb9cc0ffef137ee44254c3a98"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity1_torus_unique_seed1_b10.npz",
+      "sha256": "a2a98c6dd8729dde6f4a3771263e691e97baec6919022fd43c563e44dbaa788f"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity1_torus_unique_seed2_b1000.npz",
+      "sha256": "43ceffd35af565686c179c9bcb01eae99c92b58e7d9824766c21629e8a925409"
+    },
+    "trials/m100_noise10_heterogeneity1_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity1_torus_unique_seed2_b10.npz",
+      "sha256": "f2c91bd8c69c8571dbbbbfd7a5dcd4e3d3509efebf46ebfecce36907a2014318"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity10_torus_unique_seed0_b1000.npz",
+      "sha256": "a6e3b55cc59e24b43088fcda95f9f2ccf3d2776c8d76ec4cc22833482b3d3dcc"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity10_torus_unique_seed0_b10.npz",
+      "sha256": "4fc3ba27d7d922b3a7fdd1c8e1ea674bef0352191ea3e4c493acfad5dbb1a94a"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity10_torus_unique_seed1_b1000.npz",
+      "sha256": "7bdf49d07db37fd488aff13ad126d885995a47de55b0da2c0a4cd7fd5b9e9855"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity10_torus_unique_seed1_b10.npz",
+      "sha256": "f479a14af11a94cc5e38b65b7fb9ccec80fc9d98890f0a170b309229c87558d9"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity10_torus_unique_seed2_b1000.npz",
+      "sha256": "9e61f8429f5bf80eb87af1c4fe69b7db9dd9d7056634c61d4555498864196b53"
+    },
+    "trials/m100_noise10_heterogeneity10_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m100_noise10_heterogeneity10_torus_unique_seed2_b10.npz",
+      "sha256": "2c583879984403f69272efbd7474c44b65e0e180efe945fa2838ba0ea9445320"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity1_ring_seed0_b1000.npz",
+      "sha256": "0abcaacba3ed04af2c66fde182d9bac37cb7bea5e985c94a4d37b89853e9e18e"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity1_ring_seed0_b10.npz",
+      "sha256": "ce22f60b479f891cf9861840f17cc84d5bdf10c3736152a7d12b72ecf387fcd9"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity1_ring_seed1_b1000.npz",
+      "sha256": "bb2659a15118081ab16e1c04aaea7de25ab17a9db6608425579f27af8165aeda"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity1_ring_seed1_b10.npz",
+      "sha256": "17cad0ee74c35e2aa62d5b60a876501e6accf1ecbe40553122c758c41d307dd9"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity1_ring_seed2_b1000.npz",
+      "sha256": "9e71f60ae0858e2fee8e66d7cdb30e002802f95346914b6702c27f6ec1946c98"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity1_ring_seed2_b10.npz",
+      "sha256": "7394d232cac0cb3e8c0316a32d5ea39d4712e8fa92dd1ac8f2c70bf9af83ab49"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity10_ring_seed0_b1000.npz",
+      "sha256": "1ff3493bee94e9bb1f5aad71258bfb8e7483aae44431b8a10b64fa42dc922475"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity10_ring_seed0_b10.npz",
+      "sha256": "40e2fc60b13262370ade3096d264763e69c489d12cc71df1a1ccf84f1ab9d0a6"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity10_ring_seed1_b1000.npz",
+      "sha256": "4045fb5f897b1ed740d3e3ba9cbd20764f9f5c34f5e50b868577263b95bd23a0"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity10_ring_seed1_b10.npz",
+      "sha256": "9ac872a029425c17c7cc613a93a44750b60615c80846fce8bd897b29713daa91"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity10_ring_seed2_b1000.npz",
+      "sha256": "b0cf272b271b5d40af2bf2a57874df41c963c85028fece551d00fb99df729d02"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity10_ring_seed2_b10.npz",
+      "sha256": "620566176c084790624f8f1a9872b5460acdfc04d590ba22141f1118dc060ade"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity1_ring_seed0_b1000.npz",
+      "sha256": "57a63d1d9b5b7bb43be4681d2756bbf26d29f5e97e21dcdc607ba23120b3331d"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity1_ring_seed0_b10.npz",
+      "sha256": "93c7dfaf4ea2a9ffee556e6ecfb01fb3afbe0efa9be929cf31763f0de51b8afb"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity1_ring_seed1_b1000.npz",
+      "sha256": "77a85633408245bb90902720c4f65581b063258ddc2d4aa16a00913346b89629"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity1_ring_seed1_b10.npz",
+      "sha256": "89aeb7392c85c740d5179d523f6c3b03a9182e022b59429f855909a8fe2c4a29"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity1_ring_seed2_b1000.npz",
+      "sha256": "c5ef69f13c4122c5521f135e8e0706842adb04282960d9b2b9e34ebd2d8a40b7"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity1_ring_seed2_b10.npz",
+      "sha256": "67b94c20ec7358092914591acb5435372ddc05a1d9ec40daeabd02ce621baa29"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity10_ring_seed0_b1000.npz",
+      "sha256": "f660d6458b76ff0128076cc6392daafa00cccf69ccae8fa50a061c8a1fbcf628"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity10_ring_seed0_b10.npz",
+      "sha256": "2b0cd8169eb6b3ae0e72004fd2b4de8e113df7d6e9ba9d9dd9f047681fb853d5"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity10_ring_seed1_b1000.npz",
+      "sha256": "aef377743aec9926022f0025a2600f5b841462e764d3ed3fcf041d87aa442828"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity10_ring_seed1_b10.npz",
+      "sha256": "446c149625e3ddd58a8084188629fa3fed534f41b96cbbf6fb2c6a9425b0d2b9"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity10_ring_seed2_b1000.npz",
+      "sha256": "673c5b26988000763570e2f7e7fb10a1edc9c288d69ae1f4ab07db2101b61000"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity10_ring_seed2_b10.npz",
+      "sha256": "cdd1d88d8d871cf3f6f4830a723d4e2fe1785f6b2c49a6e01ac442020b82960d"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity1_torus_unique_seed0_b1000.npz",
+      "sha256": "d8efa9fdae4dc99cf5d43a7fd071ebffde02a9559688638c216693ae6400768f"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity1_torus_unique_seed0_b10.npz",
+      "sha256": "9d99e7902f4165b412a074556da0215c27bbadadf5b37ac01d1b6e9026342eed"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity1_torus_unique_seed1_b1000.npz",
+      "sha256": "23490762e49cb9e4481cb5f0770219d060069f01c922ebb9d4f72e60f7651959"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity1_torus_unique_seed1_b10.npz",
+      "sha256": "00d333ffde8784fc64714f31f3c79591900a2494d005f6b523c830908464be42"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity1_torus_unique_seed2_b1000.npz",
+      "sha256": "2f4d4e434a1a75d4fcb931a335017ee9d7b24e05856ece0a536292c4c5e103eb"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity1_torus_unique_seed2_b10.npz",
+      "sha256": "2df21b9041f080f7fc7313c2799328ca5c32860c26a02105d48d9a0e5e3f56af"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity10_torus_unique_seed0_b1000.npz",
+      "sha256": "f6914976393f2d6dbea228c98bdff43d60449d6086302f8a8a6bfd0486463be6"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity10_torus_unique_seed0_b10.npz",
+      "sha256": "9a94ec353066adfc6eb358b83e9f74979794b19222e428f93d9f81d6ddd426e3"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity10_torus_unique_seed1_b1000.npz",
+      "sha256": "cacbd74396b6a94ec275d54d3539c64109a959dae41cacb3499c102c8000bc11"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity10_torus_unique_seed1_b10.npz",
+      "sha256": "cdcd981eba524fd0c3559a38eda28056ae8bd80b50cf52165d1be8e7b86231eb"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity10_torus_unique_seed2_b1000.npz",
+      "sha256": "449789990d7e5b37a9282b7ca6d521dac0fde3252e079b9c1d5f201744645950"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise1_heterogeneity10_torus_unique_seed2_b10.npz",
+      "sha256": "7fb0c11d50c509be3d1c49c2ee4647f2e3c3f376d1d8aa94cbb1086c8195d86c"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity1_torus_unique_seed0_b1000.npz",
+      "sha256": "784ca95a2d2dfced84e70b596536f3bdc7011c7df69d8632c016b1bfa9ce8df5"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity1_torus_unique_seed0_b10.npz",
+      "sha256": "b9630b3c120fed6fd426833f093a37461f617ad845705a584cb11b7fec76f0c9"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity1_torus_unique_seed1_b1000.npz",
+      "sha256": "57f9829f65c81238e2035c559b8aa293c1b48f452167d7ce26be3f36b75648fb"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity1_torus_unique_seed1_b10.npz",
+      "sha256": "fa774dc55d333c58e4b568df7b66ae436a8e524736ed3654a728bb33ea054b34"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity1_torus_unique_seed2_b1000.npz",
+      "sha256": "0f81a31332a97d90692833e2c4c7597c7a5549c82c62f4afa8aaf1a871b1c2a9"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity1_torus_unique_seed2_b10.npz",
+      "sha256": "a4afece08fc17398a01d8366356722db88b7ac2bdab290ca1960b95050f7df8b"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity10_torus_unique_seed0_b1000.npz",
+      "sha256": "eddf977312b2452d191224b5daa17cf1748075b23b32b013d502c8e1d8b28fbd"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity10_torus_unique_seed0_b10.npz",
+      "sha256": "0c3bcb131b937dda66d514a22981df6505da0480f93318bded511dd5d1659d10"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity10_torus_unique_seed1_b1000.npz",
+      "sha256": "25d6e1a5e6f609736e8b65dd224e62aa4523ec5dc5107a8c4e906b0d59aff2be"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity10_torus_unique_seed1_b10.npz",
+      "sha256": "8edb525f4cd8dabc73d5fad2a38ab069e383f1b9439d197525879309ff8f483e"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity10_torus_unique_seed2_b1000.npz",
+      "sha256": "c85a2aa8fdaf8b162cf35e26536fce32a3b731f97d33dfdc13f215d05c7a3002"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m4_noise10_heterogeneity10_torus_unique_seed2_b10.npz",
+      "sha256": "53219da2f77e3e14026dd07f9f082d291b4af7f9f77c73e45ae4cda94b109978"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity1_ring_seed0_b1000.npz",
+      "sha256": "610df9674dc1e6e570d8c97f07275545c38f2c73f561f0d09adf9973b1c2fb17"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity1_ring_seed0_b10.npz",
+      "sha256": "7e5dcc2e70b0e937f7a3282b85393c96f442bb8e951dad3d1139dd881f739212"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity1_ring_seed1_b1000.npz",
+      "sha256": "7092becc0fc11ef50f652957ab90792c090b55d0136ba78bece93a7c30d12aa0"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity1_ring_seed1_b10.npz",
+      "sha256": "7d68bbecfb7972da7e15a4d5a5a59f80d671ced5f273fe62008bf2dbdcf46089"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity1_ring_seed2_b1000.npz",
+      "sha256": "eb8dfd478495e8da72e81633be5b24720892ef6587fc315c7e3c4d65964bee10"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity1_ring_seed2_b10.npz",
+      "sha256": "e9f55e82fdb6a478518abe5c15b40ca1bca3782bb8bde6379bae04f4b18a37f6"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity10_ring_seed0_b1000.npz",
+      "sha256": "6aba6df5c4eea052d799a772fd3c844fa7c5e100273b60d776a5d5fa06123bbd"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity10_ring_seed0_b10.npz",
+      "sha256": "96b92906b1893588e27818c439875ff4b85e8463e1c6c9f17645e1104359bfad"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity10_ring_seed1_b1000.npz",
+      "sha256": "412b51a7fb7c363ed97a06544c6f01ff978131ea22f26700b0ea5031cedc6370"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity10_ring_seed1_b10.npz",
+      "sha256": "bebfc9afe7d2b2acbfe283744a0155cd6771c01d2ac6b0874a63d9d9b542e01f"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity10_ring_seed2_b1000.npz",
+      "sha256": "6b771c2c91f41b5416a8cc87153f0615c7cf2d378fd5865d20c696be5296c24d"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity10_ring_seed2_b10.npz",
+      "sha256": "cb6908572f3703e5696a9672a4f567c971ca11764f1bd22a046f85aa3f999233"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity1_ring_seed0_b1000.npz",
+      "sha256": "9db61777d0fda8633d21aa15c03ad457df8de8896535db6c74c884511eee922b"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity1_ring_seed0_b10.npz",
+      "sha256": "3d7965463c95c305d28a1b251d6e4cae0114e1c9c507ac9c8a202aed2e3a3395"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity1_ring_seed1_b1000.npz",
+      "sha256": "8b936de754a915d7965e6feb7af1d4112477a3155209dd84c97fad64e2165a3d"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity1_ring_seed1_b10.npz",
+      "sha256": "af26ec2e1bdd23581ab44354650558e815ad9ad8c6f99ab595074ebc3d17e3c2"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity1_ring_seed2_b1000.npz",
+      "sha256": "65fde403acedcb7acd4759a9e4ceb2667eb089943e7af6c45f5e9b4b8f783b38"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity1_ring_seed2_b10.npz",
+      "sha256": "d721a26a14beae3ce88396f80d631f423434fd8cc9226d9fb82a8d5c12bd50f7"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity10_ring_seed0_b1000.npz",
+      "sha256": "4a4fb854224ac2996176a2bf73336d2e12c4ff294b6f4e428c0ab8ebfaffbd81"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity10_ring_seed0_b10.npz",
+      "sha256": "66a99a681b1f5114cf6bbff3dd93528f859b421319369d196fd4a3a94532e4e8"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity10_ring_seed1_b1000.npz",
+      "sha256": "5da8bd2838ad3ebfb035c2c7d645d5a3a300ede8633236e8881b5f501300a894"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity10_ring_seed1_b10.npz",
+      "sha256": "67514c116f5e09b1c7b2c70219b47b4efc6cfce517c99681f39262bdc068d3ae"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity10_ring_seed2_b1000.npz",
+      "sha256": "a4b2e87984d5549e492a5002ab281e576efcd718894f4da45a706df3a0e6ea8f"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity10_ring_seed2_b10.npz",
+      "sha256": "44c8ba4e016c81288e63bb22cc02a3903d279c57fc140d8a1d17901d06a1d82c"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity1_torus_unique_seed0_b1000.npz",
+      "sha256": "9763e21ed081c1d33763c70ce5dd2dff742bcb948b5afeff861693e4dd536f42"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity1_torus_unique_seed0_b10.npz",
+      "sha256": "39da36cd4aa4dfcbb99e579fe56a5334c957c43e6b6ccf26d62f183afed93bb9"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity1_torus_unique_seed1_b1000.npz",
+      "sha256": "4a7569aaab7d2f0576a5b6661590aa52bdfbedb6a6c588ad1cb19addbffa9a9c"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity1_torus_unique_seed1_b10.npz",
+      "sha256": "45088e27d7be60257f690fd80745bb554ebd19b515aee338c3409d26373ec4df"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity1_torus_unique_seed2_b1000.npz",
+      "sha256": "daabc0e901bcf302ad8e7fc0f7f5252e9d9fd543234e029bcdccdb16d0ad9849"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity1_torus_unique_seed2_b10.npz",
+      "sha256": "a25831b923d599053215b69b4615fcefdd130ae2868d1117eb897b1a005d12e6"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity10_torus_unique_seed0_b1000.npz",
+      "sha256": "94e143309388cc99c6dff1e040226b5ac17e4741d45c064811b668fdb4d65b01"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity10_torus_unique_seed0_b10.npz",
+      "sha256": "42844cf69fb6f58844a0ec09d3fb2bf63dcc6537a80687a88e51a1ff03338010"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity10_torus_unique_seed1_b1000.npz",
+      "sha256": "15133b02461e5948614a78e5a26ff8133eee2a0f2dddb74e74cdcb59e0ee642d"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity10_torus_unique_seed1_b10.npz",
+      "sha256": "13f220cb83ed9516d7e1debd20c826dc6666d2d6edeed5e4a5319800a709711c"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity10_torus_unique_seed2_b1000.npz",
+      "sha256": "ec9f12113c5c1edc7b77c2654f4ebaa30167d491b5acd6feab6e5a990a1deb0f"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise1_heterogeneity10_torus_unique_seed2_b10.npz",
+      "sha256": "8a62e08ca23db7465b78a0ab744515748f619f710e8fe291659b514ddc57570f"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity1_torus_unique_seed0_b1000.npz",
+      "sha256": "696efed92bb57570c879d868d57244cb3b46375f4ff82feb79a4c45df49980d6"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity1_torus_unique_seed0_b10.npz",
+      "sha256": "03dfc237ec86e44ccf1fd5a2cad16dad4fb13a459a2a2257a73bc3d8dca89d4e"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity1_torus_unique_seed1_b1000.npz",
+      "sha256": "778ee7a5b9bfaca493659fd7856c05370e9a3dee7834c01239e362437b2059b8"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity1_torus_unique_seed1_b10.npz",
+      "sha256": "27b1cbc387252e10d367140ce3e393e84f3cb715ddc243911bd2637840452b19"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity1_torus_unique_seed2_b1000.npz",
+      "sha256": "8472d535c0c5e14e5f878db8bdb917ed5353e4d546cd04c03493be0655927ed2"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity1_torus_unique_seed2_b10.npz",
+      "sha256": "52247013c008f99899a39df90740a6a0c65881b28047281b5b78ff7b89bb10b1"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity10_torus_unique_seed0_b1000.npz",
+      "sha256": "6ad5e5ac3b048d4efafeae01442cde740d531c407d1e55b6ff43ec467d935fc8"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity10_torus_unique_seed0_b10.npz",
+      "sha256": "55f582d096ced2352299084de37d1fe1f74a2ca3060a36a1470dd8ee571a2a12"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity10_torus_unique_seed1_b1000.npz",
+      "sha256": "42e6f7fae95b90b5ad5803d54b318dd2993cd4d92cfcb614c31534d9aaa5d2b6"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity10_torus_unique_seed1_b10.npz",
+      "sha256": "91f4e079d2c51c8ea7fd77d9ade56216ff56bf8794db7aca764ea3dba58facd5"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity10_torus_unique_seed2_b1000.npz",
+      "sha256": "76e5371ce6093cfdf4f7f9065b40124aabfb675a767d81ab49dd2815cd4ebebd"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m9_noise10_heterogeneity10_torus_unique_seed2_b10.npz",
+      "sha256": "db44f3ceba0127f2175a9279e5ebbc8fe8ec3ef0012088b168a98a7455cc2a83"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity1_ring_seed0_b1000.npz",
+      "sha256": "409d750bda78b934d30077538056be0d0de22ce6712af0b0a9e3852c2bd80e9d"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity1_ring_seed0_b10.npz",
+      "sha256": "396078873d7dd572652ab70bc4558f7738075de010c8f69d83bc6d621f787556"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity1_ring_seed1_b1000.npz",
+      "sha256": "fcbf513131b5abb683b500858692065ac02ab78e7b4abf8406b2f334deb5036d"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity1_ring_seed1_b10.npz",
+      "sha256": "5f0ca2cc88384c16b6bcda42abf5fc9e655e4edd4748f46b20f63cc602d73950"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity1_ring_seed2_b1000.npz",
+      "sha256": "b051329f1d6002c92d729a840f7b7aa8b577741f1d290e8b2691c393a716da43"
+    },
+    "trials/m49_noise1_heterogeneity1_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity1_ring_seed2_b10.npz",
+      "sha256": "e44e8e7718f1ae85e97d710c88fcb0907329415815bc8a0fab140e6856b7a7b2"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity10_ring_seed0_b1000.npz",
+      "sha256": "d9197b6812955641c43a1400bc4edbfc6a61768dca5562f49d0e321b151f5d48"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity10_ring_seed0_b10.npz",
+      "sha256": "164edf978b22c1fd475f94b15a88f711a8a10f492e8475cebbdf9b89d0595a3c"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity10_ring_seed1_b1000.npz",
+      "sha256": "bd9df81e7e23deba216998e60e11274ce6c9847cf64e1ba504c07605c1794513"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity10_ring_seed1_b10.npz",
+      "sha256": "2a13066da975b74443c42b570bb795be87baed19907f096da987ee2972065a62"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity10_ring_seed2_b1000.npz",
+      "sha256": "0dc1806b61fba53714ba1efff333732a872d852cf4f91d362937daf69cdaedc9"
+    },
+    "trials/m49_noise1_heterogeneity10_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity10_ring_seed2_b10.npz",
+      "sha256": "ca1f28acc9a4d63bba5fc4f3c64e02342409457896f519fd3013b5b38af66d8f"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity1_ring_seed0_b1000.npz",
+      "sha256": "48d7e3a12ab3f4926fe5ffe777958e81b3cb0c3d2c0439c06eb0a0d6736e7947"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity1_ring_seed0_b10.npz",
+      "sha256": "bf797827c77ed7bceca5a8d8596fa0a2cd8230fede6874159c25ef18f9b7e445"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity1_ring_seed1_b1000.npz",
+      "sha256": "c885fbfb0560ec0afdf06d7518f8adc373472359c5ade47ea114e9b6d7e1a1a8"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity1_ring_seed1_b10.npz",
+      "sha256": "39322e5c923e085f722e921462054f63df1b1ad713f820b212acf7bde867a8ea"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity1_ring_seed2_b1000.npz",
+      "sha256": "c8e71e3e61fbef5af23e77a5edbfbb173164e962b3b36d73edadd4ef50f7a620"
+    },
+    "trials/m49_noise10_heterogeneity1_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity1_ring_seed2_b10.npz",
+      "sha256": "73bc500d1031a4524dcc136cdebe6aa8eaaa5409fad6ad5018ebd363292dc932"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity10_ring_seed0_b1000.npz",
+      "sha256": "a8b4c984d3104ea4db3f65088f3b4974f97fd6de0f7220ab190ca665b0f258c3"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity10_ring_seed0_b10.npz",
+      "sha256": "047022283261fd5897c7e7ab5775cbf00978eb6b19885ac5b812c674105e8ada"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity10_ring_seed1_b1000.npz",
+      "sha256": "d649f6a3e147b6ed44949010e5c21ef9e6c1497f402640495ef56a8b460f66c1"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity10_ring_seed1_b10.npz",
+      "sha256": "fc5fd74366dd4f8333b6f164ba301d370507c200d2ed7876f88604f5eaf5428e"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity10_ring_seed2_b1000.npz",
+      "sha256": "c0d677f9eb223b7bf7ae546a16f87a90b58bc4baf2ad1ca7c4fa0e2aa56e3ebf"
+    },
+    "trials/m49_noise10_heterogeneity10_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity10_ring_seed2_b10.npz",
+      "sha256": "2939e9982dcfff28d2cc74f0eb2e1895079ab1d13252119b85ca7b14b39aa2cb"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity1_torus_unique_seed0_b1000.npz",
+      "sha256": "42a8dd8297c455625bb9b85e6e0c41324c10c520703742a868b5aedd94fa2781"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity1_torus_unique_seed0_b10.npz",
+      "sha256": "fd0a22d52bb894c74430b10c7ddb98c6d4ba89c756eeefc36608cb8dc73652f2"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity1_torus_unique_seed1_b1000.npz",
+      "sha256": "1dc616a2414683ea19d462983deb6185a194cb9abf223630692c70fcaab74918"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity1_torus_unique_seed1_b10.npz",
+      "sha256": "03f261a73ad6a672e60568a196e79b85f3521f57da032a326d9f3c094ae7cfd3"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity1_torus_unique_seed2_b1000.npz",
+      "sha256": "d468427a07e5116add9f17bcb687268505b53a3498a738b6fa898f5b38f2732d"
+    },
+    "trials/m49_noise1_heterogeneity1_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity1_torus_unique_seed2_b10.npz",
+      "sha256": "f792f32598ba1b6d5f90c40d4a145d604e5abd0524355f90359388126de6c304"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity10_torus_unique_seed0_b1000.npz",
+      "sha256": "9bd8a3e24efa76605318592afa9db0dad656bfbebd924ccef625ea0f1fa95021"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity10_torus_unique_seed0_b10.npz",
+      "sha256": "f5ab1274fa11609a3d141cf679c5b468924c676702ea0b35b3acdfdc4d7d02e0"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity10_torus_unique_seed1_b1000.npz",
+      "sha256": "e498c2e841bd11708c728112f008baad440c771552d14d9bd04416080862f40b"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity10_torus_unique_seed1_b10.npz",
+      "sha256": "7fcc3de12be7abe87c50315d8e05b0600a5583b270b0e4431fdba4510a97c0ed"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity10_torus_unique_seed2_b1000.npz",
+      "sha256": "43d06ea4dcbe1cdf3f40e8b19e78e764d93deb32ea1905ba02507f31ef5fce20"
+    },
+    "trials/m49_noise1_heterogeneity10_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise1_heterogeneity10_torus_unique_seed2_b10.npz",
+      "sha256": "94516155c099d58951d98f1dbe289ae28b54ae4d2e5282747f16f259a3e66ce7"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity1_torus_unique_seed0_b1000.npz",
+      "sha256": "742886a2816985fca722db6002fd2a6e81e8dc0d429908508301055cb9acd97b"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity1_torus_unique_seed0_b10.npz",
+      "sha256": "17ebde61b3efe574a51c71548c7a09899dc48d0d2ca47e3523de82e7c7b5655a"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity1_torus_unique_seed1_b1000.npz",
+      "sha256": "e6a3b6527b9ec78a05d3b52017a2246f70dfac87d0e466c49e52dca50433a9a1"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity1_torus_unique_seed1_b10.npz",
+      "sha256": "3c3c91f825b23655bf815786508dec30685611e51ec55173b788aa7fcfcf8ead"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity1_torus_unique_seed2_b1000.npz",
+      "sha256": "95ed87d1a14af6c9df485abd908652819b8b10c4b6157938471e1faaef4d3c6c"
+    },
+    "trials/m49_noise10_heterogeneity1_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity1_torus_unique_seed2_b10.npz",
+      "sha256": "7bab90ec87a1dc321d92b0b6d205313379975cd59fe9e02510e87f2ff4c888b6"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity10_torus_unique_seed0_b1000.npz",
+      "sha256": "8074593acae3cf2e994d11efb84192d1604a6b512ea19a0970a53d1505b20f0d"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity10_torus_unique_seed0_b10.npz",
+      "sha256": "177bea8b2acf9e75f8f241feb9117c4f41e1e959c1107856a029200bd904a652"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity10_torus_unique_seed1_b1000.npz",
+      "sha256": "ed5ec67b23c859462e2c25eb9f373cd31d5b0cc16b90ffb88a5ebeec829ada2f"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity10_torus_unique_seed1_b10.npz",
+      "sha256": "961ed33223eac2a65e61702e59b805343bff6c12e915fc282079ae28740f98d9"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity10_torus_unique_seed2_b1000.npz",
+      "sha256": "480f6a218477fabc6a4615aa01ad533710c4f22c710ba826152fabb0cd20ef2c"
+    },
+    "trials/m49_noise10_heterogeneity10_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m49_noise10_heterogeneity10_torus_unique_seed2_b10.npz",
+      "sha256": "0428f56da4293fec5ed2203a16d70792ae08a7d6fc8bad78c2faa006cfe45764"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity1_ring_seed0_b1000.npz",
+      "sha256": "1856c3dd659d5baf08fb559d06cdf44900463925db853e1cb5a1bdf4835e912f"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity1_ring_seed0_b10.npz",
+      "sha256": "380b8b41f0d816fb4132b3e2d987c98951c1a186508dcdd6f9a2a0f14ea38ed8"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity1_ring_seed1_b1000.npz",
+      "sha256": "68b2b19341aab7e1e1e5c80c6ff6c5a2bb6b89af72eea3f2b03b7288dc118c74"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity1_ring_seed1_b10.npz",
+      "sha256": "441d6ef6319cd83be58ef973117318f88a2c151ebc5c28cb2b96ab19561c836f"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity1_ring_seed2_b1000.npz",
+      "sha256": "002e3337bf73c1cf0897944f5a9c30300a73ccb572add2698ef2907eb5969d86"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity1_ring_seed2_b10.npz",
+      "sha256": "66c45800deba3bff86fe59ad1681642907dfbbf9875772b6f5c216d5820e0dc7"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity10_ring_seed0_b1000.npz",
+      "sha256": "0af7c2b31252677418351cfd6e02c48b7624f8e7ff01ae362c5e091ebfe35b73"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity10_ring_seed0_b10.npz",
+      "sha256": "936bcc4557034fcac4edd629c59cc1d02ff5d4ceb0ac6f9a49e1bbf42ab50d03"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity10_ring_seed1_b1000.npz",
+      "sha256": "e4291efe6d8ce466f7890237fca459de17eb3e2add3816c6d75a7e7818349300"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity10_ring_seed1_b10.npz",
+      "sha256": "992c610c0969e8a28398a64c248bf55ca156032a055d41d1c4e13b5bc616636c"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity10_ring_seed2_b1000.npz",
+      "sha256": "20f2874ca21cbd14895c3365e4780f459631f9f031e969c33d1456ac9de6a93f"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity10_ring_seed2_b10.npz",
+      "sha256": "5b573a6e3d32716ec8bfd0c6cb78e9da673949ad3a6935f86c5226f5b2837581"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity1_ring_seed0_b1000.npz",
+      "sha256": "32238eaabee5b32e959b6a3582ba123c125206b147d9409affbf2d482c20fba2"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity1_ring_seed0_b10.npz",
+      "sha256": "c7ef815cfab8237e4e66f19a2b59898ce7f9d476e2c5d3bd2ec03f4c49d7d0d4"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity1_ring_seed1_b1000.npz",
+      "sha256": "11dca560ec9094c6ac5ff4b4261162345c685af2abdd667eb2d63e25d6107049"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity1_ring_seed1_b10.npz",
+      "sha256": "9bb1bba1ed5aa6a19a9567682985b58469929ed258c5da7aae8e12ebc9088cec"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity1_ring_seed2_b1000.npz",
+      "sha256": "2aaf8100b0819aa1cd3a69114a37a0f4155f8ca2dc26635204b7331a301b2d9d"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity1_ring_seed2_b10.npz",
+      "sha256": "ba45140d8c7efb8fb526b52a393a8d7748157bce1aaf1c29a3ca368c5ad32444"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity10_ring_seed0_b1000.npz",
+      "sha256": "71f392b613bcb330cc09a1f556a09ac1a44f9d6bd00187992553768525d22d48"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity10_ring_seed0_b10.npz",
+      "sha256": "c84eee27d72432c342f503bc2942c7475bc566b8e330b24df1c5520f6e921f04"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity10_ring_seed1_b1000.npz",
+      "sha256": "c3905eb1adff57012bd4d07d568e7a0c8b0e7bbb8703e340a3c63710e456f86e"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity10_ring_seed1_b10.npz",
+      "sha256": "799f1779e9145661674185204cbe061eb95a82409b8ca447d65b42a191462d39"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity10_ring_seed2_b1000.npz",
+      "sha256": "2f675c6b0958cd5ba8dab95152cbd77499729b3a34bd07264090ef7af65655f2"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity10_ring_seed2_b10.npz",
+      "sha256": "e5c05062b0fe7a5cf1731fb0c713847cb1b938f7ad73c55038e22a155156ea00"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity1_torus_unique_seed0_b1000.npz",
+      "sha256": "dd9c2f03e01fdb806a6e631dea76c2fe8f1502bec679c54e893f55c17e30ad3d"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity1_torus_unique_seed0_b10.npz",
+      "sha256": "7547d09aee26c5f16898f187ecc3461ad5510e3b672885827913288b492235a8"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity1_torus_unique_seed1_b1000.npz",
+      "sha256": "90b68c4766335e9b0071c6645d4bccebf4c3aff99f8d1f493c9cc41488401851"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity1_torus_unique_seed1_b10.npz",
+      "sha256": "f24afb0346b54f138899bac6da59e66d7b7353591702dd41405736c4af51f16f"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity1_torus_unique_seed2_b1000.npz",
+      "sha256": "41336bcaa3f2efe2ad54cd0f92d29565f49913113f78aa3b9a45d6644c6b6d08"
+    },
+    "trials/m25_noise1_heterogeneity1_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity1_torus_unique_seed2_b10.npz",
+      "sha256": "07df76ea8d40b63d95f6bfb9816079a347e434cdaa993b21c1e2c56fb455c527"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity10_torus_unique_seed0_b1000.npz",
+      "sha256": "320e15a2aac9c045e67608d0a5159f2c52c12214137bc70425ce1117aa441216"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity10_torus_unique_seed0_b10.npz",
+      "sha256": "62dbdb6efde999cc8207840b91a2fa038c18336c57c03ff7269c8a16cb80ac32"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity10_torus_unique_seed1_b1000.npz",
+      "sha256": "7d29781e016f9ee88955e7c111b066b108a9e1052f048267f3cf56877662de03"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity10_torus_unique_seed1_b10.npz",
+      "sha256": "56f16ea06953f50a87c41e308ade866bffdf5cebfddfb4bd0208d04fd281f8cb"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity10_torus_unique_seed2_b1000.npz",
+      "sha256": "540489b17bdac5e268cf96433f856a31a72b050ab6dcc9affb9dbb66531687c7"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise1_heterogeneity10_torus_unique_seed2_b10.npz",
+      "sha256": "7fcf6d52c6ebddd70ec44a1e63bd9614eb752ba9f64437e4eee6af35266b9ae2"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity1_torus_unique_seed0_b1000.npz",
+      "sha256": "bff57ac78cb7c4df25fa9c08f5f6753076ef174c77e3185df0f809f385007d59"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity1_torus_unique_seed0_b10.npz",
+      "sha256": "9b5b8d0663a76bf28cf537b388349a729b9990eaa9fe4446e57e31c69c2067df"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity1_torus_unique_seed1_b1000.npz",
+      "sha256": "01f44bc3791aeb0dd6dd01e335a44fd37ed37c800c21d2ebc26bf65201926cdd"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity1_torus_unique_seed1_b10.npz",
+      "sha256": "392e57102417307bcf7c11c899e812be059d513b41dbfea709ace9752da636fe"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity1_torus_unique_seed2_b1000.npz",
+      "sha256": "96f35a0fb178e2487f5388c09273b5228f86ddb1189421e42884c47cf6e7db5d"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity1_torus_unique_seed2_b10.npz",
+      "sha256": "042876811655958bdc87f8ec861b624b8f6f683a1591427783c1339b5c1a8f2d"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed0_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity10_torus_unique_seed0_b1000.npz",
+      "sha256": "31ca1201d66b0c9f2755f723f521d5ff787c31cfb855941c232d6ce4f4d6fe55"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed0_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity10_torus_unique_seed0_b10.npz",
+      "sha256": "f32e220fa2e004255b8182dfbb4af0bf8a8796280593796000ffc43f9b5bcef5"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed1_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity10_torus_unique_seed1_b1000.npz",
+      "sha256": "d4584ef9e9bf4acdbaa3ca3dd48c0683992b89fc54d43ef29cdcba8159486704"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed1_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity10_torus_unique_seed1_b10.npz",
+      "sha256": "1dbf1afeac1fa12601e0717c43dafd3a2aea820e5668b01e151f4c9fa3f8b0cd"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed2_b1000.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity10_torus_unique_seed2_b1000.npz",
+      "sha256": "e30f66c1368cf3de03144b1cb97f6dee983326826b210763f03d855c1e9c0ff3"
+    },
+    "trials/m25_noise10_heterogeneity10_torus_unique_seed2_b10.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_decades/trials/m25_noise10_heterogeneity10_torus_unique_seed2_b10.npz",
+      "sha256": "1cb0d15e061717158936d7038c69bd613a3152440e55f8a04a917ccb30bacd37"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise1_heterogeneity1_ring_seed0_b5.npz",
+      "sha256": "72fdc4c58d46cf24116a954a94a8e18f4a42579bdeb6c4f807d20f055fc79f19"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise1_heterogeneity1_ring_seed1_b5.npz",
+      "sha256": "2909be5bd53b7d1287651287737d3f5533e5d386af2b717c63cff46f23d0481e"
+    },
+    "trials/m4_noise1_heterogeneity1_ring_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise1_heterogeneity1_ring_seed2_b5.npz",
+      "sha256": "36af16ea3a09017eaf6b087f91dc16680b061aed23400b9eac67b4762398442f"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise1_heterogeneity10_ring_seed0_b5.npz",
+      "sha256": "a1a6d0c08876bcc36cf4cbc3c22bc1d8a4eb90159647d8d8ffd748e9bda80249"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise1_heterogeneity10_ring_seed1_b5.npz",
+      "sha256": "66d7646e02d87808147686812b37d6da2c5b0f3af242ddae2278eb3caf1fc8ad"
+    },
+    "trials/m4_noise1_heterogeneity10_ring_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise1_heterogeneity10_ring_seed2_b5.npz",
+      "sha256": "d5b64d27b26efe0290ec475dc3d0c524b790c2b302f33a61c52177a02e6496c2"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise10_heterogeneity1_ring_seed0_b5.npz",
+      "sha256": "6c0961f4c3ed557ed02b7bacb2e617f508d354ce0041c07332b7c87521020616"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise10_heterogeneity1_ring_seed1_b5.npz",
+      "sha256": "a965deeffcf92d771550e96959431c04c2c924ebf57fd55ba8aa975968fd87e6"
+    },
+    "trials/m4_noise10_heterogeneity1_ring_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise10_heterogeneity1_ring_seed2_b5.npz",
+      "sha256": "6af796ec289dc2d4cb19e8351328f436b24f389853705b2d8b69f9dec560f8ab"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise10_heterogeneity10_ring_seed0_b5.npz",
+      "sha256": "fb7d150ab0abaa7a2bc70a6a76a2acf256758a3d7a0b42f08f79c04b8a92eb61"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise10_heterogeneity10_ring_seed1_b5.npz",
+      "sha256": "5973d882c88d0806068e67ba8734e8b0deb23852586764cfbdd6d20e8795e53b"
+    },
+    "trials/m4_noise10_heterogeneity10_ring_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise10_heterogeneity10_ring_seed2_b5.npz",
+      "sha256": "da9d125c91fd6220bf860f8ab458ff5c5d056c62b3cf9ac273d45fbfee84c6c1"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise1_heterogeneity1_torus_unique_seed0_b5.npz",
+      "sha256": "253057f17d4efedfb23f540f87f453c2bb3a6a8fd92d7c30b3b5aa6717047b53"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise1_heterogeneity1_torus_unique_seed1_b5.npz",
+      "sha256": "2adb1ba398ed92f89f2124ac2f9b99ff399f3150219916ffee6fd2dbfc26843d"
+    },
+    "trials/m4_noise1_heterogeneity1_torus_unique_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise1_heterogeneity1_torus_unique_seed2_b5.npz",
+      "sha256": "98e8546e865298d99836749a8f082c92bbd669fe95ca27ac8472d4b30c79ff0a"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise1_heterogeneity10_torus_unique_seed0_b5.npz",
+      "sha256": "1b64bcb7f360f8de1726650c749df41cce0bd3feb7c8c8f4aa88ed0ebbca71ba"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise1_heterogeneity10_torus_unique_seed1_b5.npz",
+      "sha256": "c04e5cb79a46e40cf91814a30d9c2268264be2c4e1dd9caa294215ab1af673f6"
+    },
+    "trials/m4_noise1_heterogeneity10_torus_unique_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise1_heterogeneity10_torus_unique_seed2_b5.npz",
+      "sha256": "54020abe6e458c3184b4cc72781982c06d09cf8ce9385cfc9e6215c5e47ad415"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise10_heterogeneity1_torus_unique_seed0_b5.npz",
+      "sha256": "42293feadbf3129b4fdde70e5a02b38eedf8582f25ef1097a7edde3f1dce4730"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise10_heterogeneity1_torus_unique_seed1_b5.npz",
+      "sha256": "943da4d92846d78e91b2d07e128740cc425163d3899cc30589e27ad557c2f590"
+    },
+    "trials/m4_noise10_heterogeneity1_torus_unique_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise10_heterogeneity1_torus_unique_seed2_b5.npz",
+      "sha256": "90236779225992600a02bd35fa66ca0aff1f4d4e78fbaeedeafe42f123427514"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise10_heterogeneity10_torus_unique_seed0_b5.npz",
+      "sha256": "935f478c2cd34a050f52446e86a902361d1e53d342a478402bc320db928da1fd"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise10_heterogeneity10_torus_unique_seed1_b5.npz",
+      "sha256": "31599d45e8eee5a2becfbe0e0abbe0382c7ae219ee2e093633861244daeccd84"
+    },
+    "trials/m4_noise10_heterogeneity10_torus_unique_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m4_noise10_heterogeneity10_torus_unique_seed2_b5.npz",
+      "sha256": "a1c6f1787e9420a2e89e00fb13de733456d6a8e3d0a2d0fbbb2c3666dd1a99d6"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise1_heterogeneity1_ring_seed0_b5.npz",
+      "sha256": "d39e938042854dc2416986552f9bdbc6da0e2d54ddafa6b3bf7b16db91761e49"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise1_heterogeneity1_ring_seed1_b5.npz",
+      "sha256": "f5f976e155ae31cee87689c69dbdc064a8f47b68e5947bac4c433814244d47b3"
+    },
+    "trials/m9_noise1_heterogeneity1_ring_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise1_heterogeneity1_ring_seed2_b5.npz",
+      "sha256": "e13b19338cd85714755803dd77e828048b3031358356f48bf39ff9f4e3fd1d21"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise1_heterogeneity10_ring_seed0_b5.npz",
+      "sha256": "0234c6e3801c4f6f7e5d6b9ea5b84e31036927cb505ccf8a5e4cb32cf10c7562"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise1_heterogeneity10_ring_seed1_b5.npz",
+      "sha256": "889dd875a3fb0b47e734a20397b2d64b3b17418e614092d156ba392e2548bfde"
+    },
+    "trials/m9_noise1_heterogeneity10_ring_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise1_heterogeneity10_ring_seed2_b5.npz",
+      "sha256": "e36495ae9ddfb62d16c44fc46c65492a619ba213e68605cccd984c69845cf5ef"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise10_heterogeneity1_ring_seed0_b5.npz",
+      "sha256": "c6bb3860811272054893cedd0f720458dea5520d6c664d9de45cdf5ce3097ff2"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise10_heterogeneity1_ring_seed1_b5.npz",
+      "sha256": "f50bebe87acd353a14b30c497ae8aa2a262d5eb676d8aafc0ce6609de4cf4ee9"
+    },
+    "trials/m9_noise10_heterogeneity1_ring_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise10_heterogeneity1_ring_seed2_b5.npz",
+      "sha256": "7e9c37c0a63fc178a2137f37cbc2c1d46a0868be3ef0f41aaa2946974f79f7df"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise10_heterogeneity10_ring_seed0_b5.npz",
+      "sha256": "4e04292602e2694efbb890dad67632974585218093ec51867888717b19415a87"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise10_heterogeneity10_ring_seed1_b5.npz",
+      "sha256": "1b1c756f60ed9914669f0130a63415ddbc588a4d81cd8767b2331a759cd1d757"
+    },
+    "trials/m9_noise10_heterogeneity10_ring_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise10_heterogeneity10_ring_seed2_b5.npz",
+      "sha256": "47d5407dee0cbc9b99c8fabaca9abc0bd15b0d83087c864905cf08d738dcb8d5"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise1_heterogeneity1_torus_unique_seed0_b5.npz",
+      "sha256": "26ce5f8da3cb126dd642ea98b9417fdb72a9a310c808de91d430a6e2ba995d82"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise1_heterogeneity1_torus_unique_seed1_b5.npz",
+      "sha256": "b896ec8cb490299bcd1643e5188c4372e7efdc9ba891a001bd552bb041dd1f0a"
+    },
+    "trials/m9_noise1_heterogeneity1_torus_unique_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise1_heterogeneity1_torus_unique_seed2_b5.npz",
+      "sha256": "3d056245c723d67d70b878be64355341294815afc0bb8404666e60ae2a1d8e7a"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise1_heterogeneity10_torus_unique_seed0_b5.npz",
+      "sha256": "1b57cc9a9d15422d5929a224aceb41d0c3f3ed487f51c1a9d0aff7aa55fb2f1e"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise1_heterogeneity10_torus_unique_seed1_b5.npz",
+      "sha256": "203e9805f3e4e1ee0a79521c5f5db795828a2686041b4fdb8c56bc240c0c7d51"
+    },
+    "trials/m9_noise1_heterogeneity10_torus_unique_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise1_heterogeneity10_torus_unique_seed2_b5.npz",
+      "sha256": "a1768c892ccad7aba67385eb51a9409c67c11d68711c8bf5cb6f4405be7a01d9"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise10_heterogeneity1_torus_unique_seed0_b5.npz",
+      "sha256": "6fc204eec3460747bb5d1b747959228acf400cfb710c70ba3712ac92bf1bf205"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise10_heterogeneity1_torus_unique_seed1_b5.npz",
+      "sha256": "aa496b9a93278554ca4e03efa99bfa07ec036f7e79ffd83376c0ac8d33a67d01"
+    },
+    "trials/m9_noise10_heterogeneity1_torus_unique_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise10_heterogeneity1_torus_unique_seed2_b5.npz",
+      "sha256": "71caab6861523ae4a23510a1acd7641b2095585c4f5765a4e402fa940ce03ea1"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise10_heterogeneity10_torus_unique_seed0_b5.npz",
+      "sha256": "3a5fc967048bb32aead4991839e3a70275e3bb4e7cc61d031adf0552fcf6ffac"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise10_heterogeneity10_torus_unique_seed1_b5.npz",
+      "sha256": "e00746c71e957fcfed89e5e1bc6c7682ecb439e2175639609b230cb2e4b592b7"
+    },
+    "trials/m9_noise10_heterogeneity10_torus_unique_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m9_noise10_heterogeneity10_torus_unique_seed2_b5.npz",
+      "sha256": "cb1666a52001227819916123997ac88708acb8d03b87976ae788a797f11e75e4"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise1_heterogeneity1_ring_seed0_b5.npz",
+      "sha256": "caa66c12d14ac21d85237b7dd59c9200efc7464eef71d09134db0da267d91a19"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise1_heterogeneity1_ring_seed1_b5.npz",
+      "sha256": "1f1eb9857327791f8a66d27e155a345f44a2528337634ead3e200678de0ca6d1"
+    },
+    "trials/m25_noise1_heterogeneity1_ring_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise1_heterogeneity1_ring_seed2_b5.npz",
+      "sha256": "90ad149ac3a058fcbbce6e65bdf374d64e39ad0ef247415d3b43debfc4985ce7"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise1_heterogeneity10_ring_seed0_b5.npz",
+      "sha256": "5951d8aad01713d1904be2f030efe866d5ca10c519e829f728c165511ae86a2e"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise1_heterogeneity10_ring_seed1_b5.npz",
+      "sha256": "4e42c68d1e31b9a2268bcc74865b7c7d680c35b0cda8f9c736b25f70a3a93c7a"
+    },
+    "trials/m25_noise1_heterogeneity10_ring_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise1_heterogeneity10_ring_seed2_b5.npz",
+      "sha256": "3644ff4ba7ba257cd0d6c6d20ec328324988fe09907aeb1a2622b12fc8d7cc86"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise10_heterogeneity1_ring_seed0_b5.npz",
+      "sha256": "c021e46fd7c018bed75994503fdeb4103e0b798260b51488fe7208fad608a020"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise10_heterogeneity1_ring_seed1_b5.npz",
+      "sha256": "cf50645afb35ca4566ce10049e66b883623cd8196dbe4320e3d1ada264df3941"
+    },
+    "trials/m25_noise10_heterogeneity1_ring_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise10_heterogeneity1_ring_seed2_b5.npz",
+      "sha256": "de7dd538ad8b52fdd431ff41b95e017b229f3f81479b127071c1e2c649bd5e9f"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise10_heterogeneity10_ring_seed0_b5.npz",
+      "sha256": "97837e7be68acfb92d2acedb1e35d52524c3c2f87a623ff4e6963c605377b6fa"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise10_heterogeneity10_ring_seed1_b5.npz",
+      "sha256": "3334aebef18a344d9688307e11101f22356823f78d6b6dd27927eedcadf729fa"
+    },
+    "trials/m25_noise10_heterogeneity10_ring_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise10_heterogeneity10_ring_seed2_b5.npz",
+      "sha256": "a3d182a34425d3ecdb02a7c8fa07dfc739d01bce70cbb31fb8e8eb30f76e71d4"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise1_heterogeneity10_torus_unique_seed0_b5.npz",
+      "sha256": "9d082449a6a4f3c1ae8aaf2715758f795d3401d8ea38880526af8b96c59b2424"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise1_heterogeneity10_torus_unique_seed1_b5.npz",
+      "sha256": "87141c7e31c26fe5eaa4f43114cb17b8755caa9b6c6b06ed40816e6284f9f9e4"
+    },
+    "trials/m25_noise1_heterogeneity10_torus_unique_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise1_heterogeneity10_torus_unique_seed2_b5.npz",
+      "sha256": "b22183e37cf40fb48de96ffbac4e7d1a3ad5d82115ef530df699fda9fe919819"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed0_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise10_heterogeneity1_torus_unique_seed0_b5.npz",
+      "sha256": "a472e5b2f460d6eaf77df518bd16e5d1b356bef9bdf8c8d9ff1981774c3e67ae"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed1_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise10_heterogeneity1_torus_unique_seed1_b5.npz",
+      "sha256": "ff822b47d365d1d7fb8b20ff7c5c23ab8b9e634b28aabf827663de8b23218ac4"
+    },
+    "trials/m25_noise10_heterogeneity1_torus_unique_seed2_b5.npz": {
+      "source": "_local/experiments/synthetic/results/dda_m09_grid_1_5_20_100_500_2000/trials/m25_noise10_heterogeneity1_torus_unique_seed2_b5.npz",
+      "sha256": "24313e609054ebace1c99d8b00ba8add0dee33154b4dbec9cfa0c485d9b3a9f4"
+    }
+  },
+  "jobs": 4
+}

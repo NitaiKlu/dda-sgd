@@ -1,0 +1,1104 @@
+{
+  "note": "Independent replication and hypotheses; original 3-seed results and defaults remain unchanged.",
+  "configs": {
+    "dat_sgd_local_initialization": {
+      "config": {
+        "algorithm": "dat_sgd",
+        "initialization": "normal_local",
+        "dimension": 50,
+        "iterations": 100000,
+        "workers": [
+          4,
+          9,
+          25,
+          49,
+          100
+        ],
+        "topologies": [
+          "ring",
+          "torus_unique",
+          "exponential",
+          "static_exponential"
+        ],
+        "noise_variances": [
+          1.0,
+          10.0
+        ],
+        "heterogeneity_variances": [
+          1.0,
+          10.0
+        ],
+        "learning_rates": [
+          0.0001,
+          0.0005,
+          0.001,
+          0.005,
+          0.01,
+          0.05,
+          0.1
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "record_points": 300
+      },
+      "algorithm": "DAT-SGD",
+      "paper": "https://arxiv.org/pdf/2506.00961",
+      "python": "3.13.3",
+      "numpy": "2.2.5",
+      "initialization": "normal_local",
+      "evaluated_state": "x (averaged query)",
+      "anytime_weights": "alpha_t = 1",
+      "variance_convention": "Figure 1 labels: sigma^2, zeta^2",
+      "selection": "minimize mean final error across seeds",
+      "rng": "SeedSequence([seed, workers, dimension]).spawn(3): data, gradient noise, initialization",
+      "jobs": 4
+    },
+    "dat_sgd_rate_original_dense": {
+      "config": {
+        "algorithm": "dat_sgd",
+        "initialization": "normal_local",
+        "dimension": 50,
+        "iterations": 100000,
+        "workers": [
+          9,
+          25
+        ],
+        "topologies": [
+          "torus_unique",
+          "exponential",
+          "static_exponential"
+        ],
+        "noise_variances": [
+          1.0
+        ],
+        "heterogeneity_variances": [
+          10.0
+        ],
+        "learning_rates": [
+          0.0001,
+          0.0005,
+          0.001,
+          0.005,
+          0.01,
+          0.05,
+          0.1
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "record_points": 3000
+      },
+      "algorithm": "DAT-SGD",
+      "paper": "https://arxiv.org/pdf/2506.00961",
+      "python": "3.13.3",
+      "numpy": "2.2.5",
+      "initialization": "normal_local",
+      "evaluated_state": "x (averaged query)",
+      "anytime_weights": "alpha_t = 1",
+      "variance_convention": "Figure 1 labels: sigma^2, zeta^2",
+      "selection": "minimize mean final error across seeds",
+      "rng": "SeedSequence([seed, workers, dimension]).spawn(3): data, gradient noise, initialization",
+      "jobs": 4
+    },
+    "dat_sgd_rate_replicates": {
+      "config": {
+        "algorithm": "dat_sgd",
+        "initialization": "normal_local",
+        "dimension": 50,
+        "iterations": 100000,
+        "workers": [
+          9,
+          25
+        ],
+        "topologies": [
+          "torus_unique",
+          "exponential",
+          "static_exponential"
+        ],
+        "noise_variances": [
+          1.0
+        ],
+        "heterogeneity_variances": [
+          10.0
+        ],
+        "learning_rates": [
+          0.0001,
+          0.0005,
+          0.001,
+          0.005,
+          0.01,
+          0.05,
+          0.1
+        ],
+        "seeds": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "record_points": 3000
+      },
+      "algorithm": "DAT-SGD",
+      "paper": "https://arxiv.org/pdf/2506.00961",
+      "python": "3.13.3",
+      "numpy": "2.2.5",
+      "initialization": "normal_local",
+      "evaluated_state": "x (averaged query)",
+      "anytime_weights": "alpha_t = 1",
+      "variance_convention": "Figure 1 labels: sigma^2, zeta^2",
+      "selection": "minimize mean final error across seeds",
+      "rng": "SeedSequence([seed, workers, dimension]).spawn(3): data, gradient noise, initialization",
+      "jobs": 4
+    },
+    "dat_sgd_four_worker_replicates": {
+      "config": {
+        "algorithm": "dat_sgd",
+        "initialization": "normal_local",
+        "dimension": 50,
+        "iterations": 100000,
+        "workers": [
+          4
+        ],
+        "topologies": [
+          "ring"
+        ],
+        "noise_variances": [
+          1.0,
+          10.0
+        ],
+        "heterogeneity_variances": [
+          1.0,
+          10.0
+        ],
+        "learning_rates": [
+          0.0001,
+          0.0005,
+          0.001,
+          0.005,
+          0.01,
+          0.05,
+          0.1
+        ],
+        "seeds": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "record_points": 300
+      },
+      "algorithm": "DAT-SGD",
+      "paper": "https://arxiv.org/pdf/2506.00961",
+      "python": "3.13.3",
+      "numpy": "2.2.5",
+      "initialization": "normal_local",
+      "evaluated_state": "x (averaged query)",
+      "anytime_weights": "alpha_t = 1",
+      "variance_convention": "Figure 1 labels: sigma^2, zeta^2",
+      "selection": "minimize mean final error across seeds",
+      "rng": "SeedSequence([seed, workers, dimension]).spawn(3): data, gradient noise, initialization",
+      "jobs": 2
+    },
+    "dsgd_four_worker_original_grid": {
+      "config": {
+        "algorithm": "dsgd",
+        "initialization": "normal_local",
+        "dimension": 50,
+        "iterations": 100000,
+        "workers": [
+          4
+        ],
+        "topologies": [
+          "ring"
+        ],
+        "noise_variances": [
+          1.0,
+          10.0
+        ],
+        "heterogeneity_variances": [
+          1.0,
+          10.0
+        ],
+        "learning_rates": [
+          0.0001,
+          0.0005,
+          0.001,
+          0.005,
+          0.01,
+          0.05,
+          0.1
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "record_points": 300
+      },
+      "algorithm": "DSGD",
+      "paper": "https://arxiv.org/pdf/2506.00961",
+      "python": "3.13.3",
+      "numpy": "2.2.5",
+      "initialization": "normal_local",
+      "evaluated_state": "w",
+      "anytime_weights": null,
+      "variance_convention": "Figure 1 labels: sigma^2, zeta^2",
+      "selection": "minimize mean final error across seeds",
+      "rng": "SeedSequence([seed, workers, dimension]).spawn(3): data, gradient noise, initialization",
+      "jobs": 2
+    },
+    "dsgd_four_worker_replicates": {
+      "config": {
+        "algorithm": "dsgd",
+        "initialization": "normal_local",
+        "dimension": 50,
+        "iterations": 100000,
+        "workers": [
+          4
+        ],
+        "topologies": [
+          "ring"
+        ],
+        "noise_variances": [
+          1.0,
+          10.0
+        ],
+        "heterogeneity_variances": [
+          1.0,
+          10.0
+        ],
+        "learning_rates": [
+          0.0001,
+          0.0005,
+          0.001,
+          0.005,
+          0.01,
+          0.05,
+          0.1
+        ],
+        "seeds": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "record_points": 300
+      },
+      "algorithm": "DSGD",
+      "paper": "https://arxiv.org/pdf/2506.00961",
+      "python": "3.13.3",
+      "numpy": "2.2.5",
+      "initialization": "normal_local",
+      "evaluated_state": "w",
+      "anytime_weights": null,
+      "variance_convention": "Figure 1 labels: sigma^2, zeta^2",
+      "selection": "minimize mean final error across seeds",
+      "rng": "SeedSequence([seed, workers, dimension]).spawn(3): data, gradient noise, initialization",
+      "jobs": 2
+    }
+  },
+  "validations": {
+    "dat_sgd_local_initialization": {
+      "configurations": 80,
+      "seed_batches": 240,
+      "individual_trials": 1680,
+      "completed_full_budget": 1680,
+      "rejected_unstable": 0
+    },
+    "dat_sgd_rate_original_dense": {
+      "configurations": 6,
+      "seed_batches": 18,
+      "individual_trials": 126,
+      "completed_full_budget": 126,
+      "rejected_unstable": 0
+    },
+    "dat_sgd_rate_replicates": {
+      "configurations": 6,
+      "seed_batches": 102,
+      "individual_trials": 714,
+      "completed_full_budget": 714,
+      "rejected_unstable": 0
+    },
+    "dat_sgd_four_worker_replicates": {
+      "configurations": 4,
+      "seed_batches": 68,
+      "individual_trials": 476,
+      "completed_full_budget": 476,
+      "rejected_unstable": 0
+    },
+    "dsgd_four_worker_original_grid": {
+      "configurations": 4,
+      "seed_batches": 12,
+      "individual_trials": 84,
+      "completed_full_budget": 60,
+      "rejected_unstable": 24
+    },
+    "dsgd_four_worker_replicates": {
+      "configurations": 4,
+      "seed_batches": 68,
+      "individual_trials": 476,
+      "completed_full_budget": 340,
+      "rejected_unstable": 136
+    }
+  },
+  "verified_original_dense_seed_batches": 18,
+  "additional_trial_totals": {
+    "individual_trials": 1876,
+    "completed_full_budget": 1716,
+    "rejected_unstable": 160
+  },
+  "dat_sgd_replication": [
+    {
+      "algorithm": "DAT-SGD",
+      "workers": 9,
+      "topology": "torus_unique",
+      "noise_variance": 1,
+      "heterogeneity_variance": 10,
+      "num_seeds": 20,
+      "original_selected_rate": 0.001,
+      "replicated_selected_rate": 0.005,
+      "original_error": 4.932842256261947e-06,
+      "replicated_error": 4.602365037051898e-06,
+      "paper_error": 4.9440172344910064e-06,
+      "replicated_ratio": 0.9308958320259006,
+      "three_seed_subset_q025": 3.369623365094856e-06,
+      "three_seed_subset_median": 4.283511804573313e-06,
+      "three_seed_subset_q975": 5.341022728389169e-06,
+      "paper_inside_central_95_percent": true
+    },
+    {
+      "algorithm": "DAT-SGD",
+      "workers": 25,
+      "topology": "torus_unique",
+      "noise_variance": 1,
+      "heterogeneity_variance": 10,
+      "num_seeds": 20,
+      "original_selected_rate": 0.001,
+      "replicated_selected_rate": 0.005,
+      "original_error": 1.4719873808791129e-06,
+      "replicated_error": 1.6095921961550522e-06,
+      "paper_error": 1.6699557217863237e-06,
+      "replicated_ratio": 0.9638532178765186,
+      "three_seed_subset_q025": 1.3233095691045582e-06,
+      "three_seed_subset_median": 1.5930602236715056e-06,
+      "three_seed_subset_q975": 1.913853046130864e-06,
+      "paper_inside_central_95_percent": true
+    },
+    {
+      "algorithm": "DAT-SGD",
+      "workers": 9,
+      "topology": "exponential",
+      "noise_variance": 1,
+      "heterogeneity_variance": 10,
+      "num_seeds": 20,
+      "original_selected_rate": 0.001,
+      "replicated_selected_rate": 0.005,
+      "original_error": 4.958155054406803e-06,
+      "replicated_error": 4.700906186428284e-06,
+      "paper_error": 4.949045128988399e-06,
+      "replicated_ratio": 0.9498612487676313,
+      "three_seed_subset_q025": 3.4048146707958646e-06,
+      "three_seed_subset_median": 4.366018768182389e-06,
+      "three_seed_subset_q975": 5.445526022990592e-06,
+      "paper_inside_central_95_percent": true
+    },
+    {
+      "algorithm": "DAT-SGD",
+      "workers": 25,
+      "topology": "exponential",
+      "noise_variance": 1,
+      "heterogeneity_variance": 10,
+      "num_seeds": 20,
+      "original_selected_rate": 0.001,
+      "replicated_selected_rate": 0.005,
+      "original_error": 1.4779961172430697e-06,
+      "replicated_error": 1.643236467246753e-06,
+      "paper_error": 1.6872316104106814e-06,
+      "replicated_ratio": 0.973924656880261,
+      "three_seed_subset_q025": 1.3525038865123693e-06,
+      "three_seed_subset_median": 1.6220217365418355e-06,
+      "three_seed_subset_q975": 1.9414335373009624e-06,
+      "paper_inside_central_95_percent": true
+    },
+    {
+      "algorithm": "DAT-SGD",
+      "workers": 9,
+      "topology": "static_exponential",
+      "noise_variance": 1,
+      "heterogeneity_variance": 10,
+      "num_seeds": 20,
+      "original_selected_rate": 0.001,
+      "replicated_selected_rate": 0.005,
+      "original_error": 4.895156639934739e-06,
+      "replicated_error": 4.589740954515693e-06,
+      "paper_error": 4.949045128988399e-06,
+      "replicated_ratio": 0.9273992931751364,
+      "three_seed_subset_q025": 3.3731783015103853e-06,
+      "three_seed_subset_median": 4.273806368372985e-06,
+      "three_seed_subset_q975": 5.336998547779475e-06,
+      "paper_inside_central_95_percent": true
+    },
+    {
+      "algorithm": "DAT-SGD",
+      "workers": 25,
+      "topology": "static_exponential",
+      "noise_variance": 1,
+      "heterogeneity_variance": 10,
+      "num_seeds": 20,
+      "original_selected_rate": 0.001,
+      "replicated_selected_rate": 0.005,
+      "original_error": 1.4660110133149347e-06,
+      "replicated_error": 1.6031770754753972e-06,
+      "paper_error": 1.6872316104106814e-06,
+      "replicated_ratio": 0.9501819818828401,
+      "three_seed_subset_q025": 1.314691303008096e-06,
+      "three_seed_subset_median": 1.5819939416125581e-06,
+      "three_seed_subset_q975": 1.91952605869664e-06,
+      "paper_inside_central_95_percent": true
+    }
+  ],
+  "rate_selection_frequencies": [
+    {
+      "workers": 9,
+      "topology": "torus_unique",
+      "selection_frequencies": {
+        "0.0001": 0.0,
+        "0.0005": 0.0,
+        "0.001": 0.38070175438596493,
+        "0.005": 0.6192982456140351,
+        "0.01": 0.0,
+        "0.05": 0.0,
+        "0.1": 0.0
+      }
+    },
+    {
+      "workers": 25,
+      "topology": "torus_unique",
+      "selection_frequencies": {
+        "0.0001": 0.0,
+        "0.0005": 0.0,
+        "0.001": 0.08947368421052632,
+        "0.005": 0.9105263157894737,
+        "0.01": 0.0,
+        "0.05": 0.0,
+        "0.1": 0.0
+      }
+    },
+    {
+      "workers": 9,
+      "topology": "exponential",
+      "selection_frequencies": {
+        "0.0001": 0.0,
+        "0.0005": 0.0,
+        "0.001": 0.3973684210526316,
+        "0.005": 0.6026315789473684,
+        "0.01": 0.0,
+        "0.05": 0.0,
+        "0.1": 0.0
+      }
+    },
+    {
+      "workers": 25,
+      "topology": "exponential",
+      "selection_frequencies": {
+        "0.0001": 0.0,
+        "0.0005": 0.0,
+        "0.001": 0.09912280701754386,
+        "0.005": 0.9008771929824562,
+        "0.01": 0.0,
+        "0.05": 0.0,
+        "0.1": 0.0
+      }
+    },
+    {
+      "workers": 9,
+      "topology": "static_exponential",
+      "selection_frequencies": {
+        "0.0001": 0.0,
+        "0.0005": 0.0,
+        "0.001": 0.37719298245614036,
+        "0.005": 0.6228070175438597,
+        "0.01": 0.0,
+        "0.05": 0.0,
+        "0.1": 0.0
+      }
+    },
+    {
+      "workers": 25,
+      "topology": "static_exponential",
+      "selection_frequencies": {
+        "0.0001": 0.0,
+        "0.0005": 0.0,
+        "0.001": 0.09035087719298246,
+        "0.005": 0.9096491228070176,
+        "0.01": 0.0,
+        "0.05": 0.0,
+        "0.1": 0.0
+      }
+    }
+  ],
+  "original_max_intermediate_factor": 17.46051929443204,
+  "replicated_max_intermediate_factor": 1.4529113125070925,
+  "four_worker_replication": [
+    {
+      "algorithm": "DSGD",
+      "workers": 4,
+      "topology": "ring",
+      "noise_variance": 1,
+      "heterogeneity_variance": 1,
+      "num_seeds": 20,
+      "original_selected_rate": 0.0001,
+      "replicated_selected_rate": 0.0001,
+      "original_error": 4.841371555368171e-06,
+      "replicated_error": 5.64517716675157e-06,
+      "paper_error": 3.069316925325333e-06,
+      "replicated_ratio": 1.8392291523147966,
+      "three_seed_subset_q025": 4.805594256300875e-06,
+      "three_seed_subset_median": 5.654353774639411e-06,
+      "three_seed_subset_q975": 6.535469699198896e-06,
+      "paper_inside_central_95_percent": false
+    },
+    {
+      "algorithm": "DSGD",
+      "workers": 4,
+      "topology": "ring",
+      "noise_variance": 1,
+      "heterogeneity_variance": 10,
+      "num_seeds": 20,
+      "original_selected_rate": 0.0001,
+      "replicated_selected_rate": 0.0001,
+      "original_error": 4.700929311707628e-05,
+      "replicated_error": 5.307624900238198e-05,
+      "paper_error": 8.17686131605965e-05,
+      "replicated_ratio": 0.6491029620147564,
+      "three_seed_subset_q025": 4.518544831331542e-05,
+      "three_seed_subset_median": 5.297415576494482e-05,
+      "three_seed_subset_q975": 6.161100640661085e-05,
+      "paper_inside_central_95_percent": false
+    },
+    {
+      "algorithm": "DSGD",
+      "workers": 4,
+      "topology": "ring",
+      "noise_variance": 10,
+      "heterogeneity_variance": 1,
+      "num_seeds": 20,
+      "original_selected_rate": 0.0001,
+      "replicated_selected_rate": 0.0001,
+      "original_error": 7.438396693591637e-06,
+      "replicated_error": 8.925417922770714e-06,
+      "paper_error": 1.1672883065336438e-05,
+      "replicated_ratio": 0.7646284018106425,
+      "three_seed_subset_q025": 7.559725158601665e-06,
+      "three_seed_subset_median": 8.928877889628088e-06,
+      "three_seed_subset_q975": 1.029970117821386e-05,
+      "paper_inside_central_95_percent": false
+    },
+    {
+      "algorithm": "DSGD",
+      "workers": 4,
+      "topology": "ring",
+      "noise_variance": 10,
+      "heterogeneity_variance": 10,
+      "num_seeds": 20,
+      "original_selected_rate": 0.0001,
+      "replicated_selected_rate": 0.0001,
+      "original_error": 4.8413715553680895e-05,
+      "replicated_error": 5.6451771667513084e-05,
+      "paper_error": 8.489727908928486e-05,
+      "replicated_ratio": 0.6649420602531186,
+      "three_seed_subset_q025": 4.805594256300191e-05,
+      "three_seed_subset_median": 5.6543537746394584e-05,
+      "three_seed_subset_q975": 6.535469699198264e-05,
+      "paper_inside_central_95_percent": false
+    },
+    {
+      "algorithm": "DAT-SGD",
+      "workers": 4,
+      "topology": "ring",
+      "noise_variance": 1,
+      "heterogeneity_variance": 1,
+      "num_seeds": 20,
+      "original_selected_rate": 0.001,
+      "replicated_selected_rate": 0.005,
+      "original_error": 9.551054449468696e-06,
+      "replicated_error": 1.174562772933822e-05,
+      "paper_error": 1.2597385562822561e-05,
+      "replicated_ratio": 0.9323861424073538,
+      "three_seed_subset_q025": 8.60613161402958e-06,
+      "three_seed_subset_median": 1.1034292322023629e-05,
+      "three_seed_subset_q975": 1.4026286379328835e-05,
+      "paper_inside_central_95_percent": true
+    },
+    {
+      "algorithm": "DAT-SGD",
+      "workers": 4,
+      "topology": "ring",
+      "noise_variance": 1,
+      "heterogeneity_variance": 10,
+      "num_seeds": 20,
+      "original_selected_rate": 0.005,
+      "replicated_selected_rate": 0.005,
+      "original_error": 1.1640214682795923e-05,
+      "replicated_error": 1.2072025331102798e-05,
+      "paper_error": 1.265534501305157e-05,
+      "replicated_ratio": 0.9539072477797176,
+      "three_seed_subset_q025": 9.044188969814977e-06,
+      "three_seed_subset_median": 1.205736697107541e-05,
+      "three_seed_subset_q975": 1.5131237849660313e-05,
+      "paper_inside_central_95_percent": true
+    },
+    {
+      "algorithm": "DAT-SGD",
+      "workers": 4,
+      "topology": "ring",
+      "noise_variance": 10,
+      "heterogeneity_variance": 1,
+      "num_seeds": 20,
+      "original_selected_rate": 0.001,
+      "replicated_selected_rate": 0.001,
+      "original_error": 2.9969527225888768e-05,
+      "replicated_error": 3.1658942808717504e-05,
+      "paper_error": 3.7535252030010535e-05,
+      "replicated_ratio": 0.8434455903854129,
+      "three_seed_subset_q025": 2.4672550550914262e-05,
+      "three_seed_subset_median": 3.1559534531197205e-05,
+      "three_seed_subset_q975": 3.834002050986204e-05,
+      "paper_inside_central_95_percent": true
+    },
+    {
+      "algorithm": "DAT-SGD",
+      "workers": 4,
+      "topology": "ring",
+      "noise_variance": 10,
+      "heterogeneity_variance": 10,
+      "num_seeds": 20,
+      "original_selected_rate": 0.001,
+      "replicated_selected_rate": 0.001,
+      "original_error": 3.634196223920855e-05,
+      "replicated_error": 3.560020355601705e-05,
+      "paper_error": 4.753737776006909e-05,
+      "replicated_ratio": 0.7488886689480138,
+      "three_seed_subset_q025": 2.7726363083272715e-05,
+      "three_seed_subset_median": 3.5503538482569836e-05,
+      "three_seed_subset_q975": 4.362055761480686e-05,
+      "paper_inside_central_95_percent": false
+    }
+  ],
+  "stationary_graphs": [
+    {
+      "workers": "4",
+      "hypothesis": "one_peer",
+      "bias_at_endpoint_phase": "8.76476227180452e-06",
+      "minimum_phase_bias": "7.620343715577374e-06",
+      "maximum_phase_bias": "8.76476227180452e-06",
+      "cycle_average_bias": "4.752756996821386e-06",
+      "network_average_bias": "1.3121679698852073e-06",
+      "paper_error": "5.495717279512082e-06",
+      "endpoint_bias_over_paper": "1.5948350007885903"
+    },
+    {
+      "workers": "4",
+      "hypothesis": "one_peer_floor",
+      "bias_at_endpoint_phase": "8.76476227180452e-06",
+      "minimum_phase_bias": "7.620343715577374e-06",
+      "maximum_phase_bias": "8.76476227180452e-06",
+      "cycle_average_bias": "4.752756996821386e-06",
+      "network_average_bias": "1.3121679698852073e-06",
+      "paper_error": "5.495717279512082e-06",
+      "endpoint_bias_over_paper": "1.5948350007885903"
+    },
+    {
+      "workers": "4",
+      "hypothesis": "one_peer_bidirectional",
+      "bias_at_endpoint_phase": "3.956171917449103e-06",
+      "minimum_phase_bias": "2.4201510106135607e-06",
+      "maximum_phase_bias": "3.956171917449103e-06",
+      "cycle_average_bias": "1.6670810824156663e-07",
+      "network_average_bias": "4.0440821732756904e-08",
+      "paper_error": "5.495717279512082e-06",
+      "endpoint_bias_over_paper": "0.719864526546449"
+    },
+    {
+      "workers": "4",
+      "hypothesis": "static_directed",
+      "bias_at_endpoint_phase": "4.173114825157793e-06",
+      "minimum_phase_bias": "4.173114825157793e-06",
+      "maximum_phase_bias": "4.173114825157793e-06",
+      "cycle_average_bias": "4.173114825157793e-06",
+      "network_average_bias": "1.0499339405441058e-06",
+      "paper_error": "5.495717279512082e-06",
+      "endpoint_bias_over_paper": "0.7593394297619852"
+    },
+    {
+      "workers": "4",
+      "hypothesis": "static_symmetric",
+      "bias_at_endpoint_phase": "0.0",
+      "minimum_phase_bias": "0.0",
+      "maximum_phase_bias": "0.0",
+      "cycle_average_bias": "0.0",
+      "network_average_bias": "0.0",
+      "paper_error": "5.495717279512082e-06",
+      "endpoint_bias_over_paper": "0.0"
+    },
+    {
+      "workers": "4",
+      "hypothesis": "cycle_gossip",
+      "bias_at_endpoint_phase": "0.0",
+      "minimum_phase_bias": "0.0",
+      "maximum_phase_bias": "0.0",
+      "cycle_average_bias": "0.0",
+      "network_average_bias": "0.0",
+      "paper_error": "5.495717279512082e-06",
+      "endpoint_bias_over_paper": "0.0"
+    },
+    {
+      "workers": "9",
+      "hypothesis": "one_peer",
+      "bias_at_endpoint_phase": "4.354467207501718e-05",
+      "minimum_phase_bias": "4.249675928903542e-05",
+      "maximum_phase_bias": "7.453268990494393e-05",
+      "cycle_average_bias": "3.2822457710595715e-05",
+      "network_average_bias": "3.213918933528032e-06",
+      "paper_error": "5.918921159661533e-06",
+      "endpoint_bias_over_paper": "7.356859620260128"
+    },
+    {
+      "workers": "9",
+      "hypothesis": "one_peer_floor",
+      "bias_at_endpoint_phase": "3.985836277810814e-05",
+      "minimum_phase_bias": "3.7583442351481605e-05",
+      "maximum_phase_bias": "4.2875750781901864e-05",
+      "cycle_average_bias": "2.549925564999599e-05",
+      "network_average_bias": "2.4562030087275206e-06",
+      "paper_error": "5.918921159661533e-06",
+      "endpoint_bias_over_paper": "6.734058741946041"
+    },
+    {
+      "workers": "9",
+      "hypothesis": "one_peer_bidirectional",
+      "bias_at_endpoint_phase": "8.2436468858098e-06",
+      "minimum_phase_bias": "8.2436468858098e-06",
+      "maximum_phase_bias": "1.886566910652746e-05",
+      "cycle_average_bias": "4.025966806777034e-06",
+      "network_average_bias": "4.2589129403114624e-07",
+      "paper_error": "5.918921159661533e-06",
+      "endpoint_bias_over_paper": "1.3927617319844827"
+    },
+    {
+      "workers": "9",
+      "hypothesis": "static_directed",
+      "bias_at_endpoint_phase": "6.612204440160388e-06",
+      "minimum_phase_bias": "6.612204440160388e-06",
+      "maximum_phase_bias": "6.612204440160388e-06",
+      "cycle_average_bias": "6.612204440160388e-06",
+      "network_average_bias": "7.08644376640093e-07",
+      "paper_error": "5.918921159661533e-06",
+      "endpoint_bias_over_paper": "1.1171300076141748"
+    },
+    {
+      "workers": "9",
+      "hypothesis": "static_symmetric",
+      "bias_at_endpoint_phase": "1.3753893489405413e-06",
+      "minimum_phase_bias": "1.3753893489405413e-06",
+      "maximum_phase_bias": "1.3753893489405413e-06",
+      "cycle_average_bias": "1.3753893489405413e-06",
+      "network_average_bias": "1.4870894543607058e-07",
+      "paper_error": "5.918921159661533e-06",
+      "endpoint_bias_over_paper": "0.23237162851805773"
+    },
+    {
+      "workers": "9",
+      "hypothesis": "cycle_gossip",
+      "bias_at_endpoint_phase": "3.0057520959504265e-07",
+      "minimum_phase_bias": "3.0057520959504265e-07",
+      "maximum_phase_bias": "3.0057520959504265e-07",
+      "cycle_average_bias": "3.0057520959504265e-07",
+      "network_average_bias": "3.3821881620307494e-08",
+      "paper_error": "5.918921159661533e-06",
+      "endpoint_bias_over_paper": "0.05078209381187816"
+    },
+    {
+      "workers": "25",
+      "hypothesis": "one_peer",
+      "bias_at_endpoint_phase": "7.867122276456091e-05",
+      "minimum_phase_bias": "7.867122276456091e-05",
+      "maximum_phase_bias": "0.0001045505855214264",
+      "cycle_average_bias": "5.645362640913049e-05",
+      "network_average_bias": "1.7768239065329192e-06",
+      "paper_error": "9.897867813515977e-06",
+      "endpoint_bias_over_paper": "7.948300002262292"
+    },
+    {
+      "workers": "25",
+      "hypothesis": "one_peer_floor",
+      "bias_at_endpoint_phase": "7.498754383807732e-05",
+      "minimum_phase_bias": "7.37756683004651e-05",
+      "maximum_phase_bias": "7.929935316736781e-05",
+      "cycle_average_bias": "5.013235343157045e-05",
+      "network_average_bias": "1.6423528582186533e-06",
+      "paper_error": "9.897867813515977e-06",
+      "endpoint_bias_over_paper": "7.576131066902965"
+    },
+    {
+      "workers": "25",
+      "hypothesis": "one_peer_bidirectional",
+      "bias_at_endpoint_phase": "1.9063366645335258e-05",
+      "minimum_phase_bias": "1.9063366645335258e-05",
+      "maximum_phase_bias": "2.9208390414830072e-05",
+      "cycle_average_bias": "1.030136611310755e-05",
+      "network_average_bias": "3.636415495203333e-07",
+      "paper_error": "9.897867813515977e-06",
+      "endpoint_bias_over_paper": "1.9260073992202023"
+    },
+    {
+      "workers": "25",
+      "hypothesis": "static_directed",
+      "bias_at_endpoint_phase": "1.0327154443575548e-05",
+      "minimum_phase_bias": "1.0327154443575548e-05",
+      "maximum_phase_bias": "1.0327154443575548e-05",
+      "cycle_average_bias": "1.0327154443575548e-05",
+      "network_average_bias": "4.1129040689161347e-07",
+      "paper_error": "9.897867813515977e-06",
+      "endpoint_bias_over_paper": "1.0433716269147746"
+    },
+    {
+      "workers": "25",
+      "hypothesis": "static_symmetric",
+      "bias_at_endpoint_phase": "4.471353783334509e-06",
+      "minimum_phase_bias": "4.471353783334509e-06",
+      "maximum_phase_bias": "4.471353783334509e-06",
+      "cycle_average_bias": "4.471353783334509e-06",
+      "network_average_bias": "1.7529871534325577e-07",
+      "paper_error": "9.897867813515977e-06",
+      "endpoint_bias_over_paper": "0.45174919160151616"
+    },
+    {
+      "workers": "25",
+      "hypothesis": "cycle_gossip",
+      "bias_at_endpoint_phase": "2.970029282134346e-07",
+      "minimum_phase_bias": "2.970029282134346e-07",
+      "maximum_phase_bias": "2.970029282134346e-07",
+      "cycle_average_bias": "2.970029282134346e-07",
+      "network_average_bias": "1.155374228289738e-08",
+      "paper_error": "9.897867813515977e-06",
+      "endpoint_bias_over_paper": "0.030006758405872413"
+    },
+    {
+      "workers": "49",
+      "hypothesis": "one_peer",
+      "bias_at_endpoint_phase": "0.00010823513965047509",
+      "minimum_phase_bias": "9.911671239186866e-05",
+      "maximum_phase_bias": "0.00012178729894021316",
+      "cycle_average_bias": "6.574934706015026e-05",
+      "network_average_bias": "1.475221308318568e-06",
+      "paper_error": "1.2857686847767137e-05",
+      "endpoint_bias_over_paper": "8.417932473543729"
+    },
+    {
+      "workers": "49",
+      "hypothesis": "one_peer_floor",
+      "bias_at_endpoint_phase": "9.77543510209911e-05",
+      "minimum_phase_bias": "9.376380553997793e-05",
+      "maximum_phase_bias": "9.791727904999053e-05",
+      "cycle_average_bias": "5.954715665561276e-05",
+      "network_average_bias": "1.350884409463137e-06",
+      "paper_error": "1.2857686847767137e-05",
+      "endpoint_bias_over_paper": "7.602794513382249"
+    },
+    {
+      "workers": "49",
+      "hypothesis": "one_peer_bidirectional",
+      "bias_at_endpoint_phase": "3.648316057769214e-05",
+      "minimum_phase_bias": "2.9827527825530476e-05",
+      "maximum_phase_bias": "3.931553476315314e-05",
+      "cycle_average_bias": "1.5844505427173966e-05",
+      "network_average_bias": "3.341771434595637e-07",
+      "paper_error": "1.2857686847767137e-05",
+      "endpoint_bias_over_paper": "2.8374591020645203"
+    },
+    {
+      "workers": "49",
+      "hypothesis": "static_directed",
+      "bias_at_endpoint_phase": "1.209267151915046e-05",
+      "minimum_phase_bias": "1.209267151915046e-05",
+      "maximum_phase_bias": "1.209267151915046e-05",
+      "cycle_average_bias": "1.209267151915046e-05",
+      "network_average_bias": "2.584604255922146e-07",
+      "paper_error": "1.2857686847767137e-05",
+      "endpoint_bias_over_paper": "0.9405013251859117"
+    },
+    {
+      "workers": "49",
+      "hypothesis": "static_symmetric",
+      "bias_at_endpoint_phase": "6.937966239143025e-06",
+      "minimum_phase_bias": "6.937966239143025e-06",
+      "maximum_phase_bias": "6.937966239143025e-06",
+      "cycle_average_bias": "6.937966239143025e-06",
+      "network_average_bias": "1.5823494719299008e-07",
+      "paper_error": "1.2857686847767137e-05",
+      "endpoint_bias_over_paper": "0.5395967658325627"
+    },
+    {
+      "workers": "49",
+      "hypothesis": "cycle_gossip",
+      "bias_at_endpoint_phase": "1.3535285514012637e-07",
+      "minimum_phase_bias": "1.3535285514012637e-07",
+      "maximum_phase_bias": "1.3535285514012637e-07",
+      "cycle_average_bias": "1.3535285514012637e-07",
+      "network_average_bias": "2.720901179670238e-09",
+      "paper_error": "1.2857686847767137e-05",
+      "endpoint_bias_over_paper": "0.010526998887333433"
+    },
+    {
+      "workers": "100",
+      "hypothesis": "one_peer",
+      "bias_at_endpoint_phase": "0.000133286949211827",
+      "minimum_phase_bias": "0.00012458217418251242",
+      "maximum_phase_bias": "0.00013554078448091642",
+      "cycle_average_bias": "7.558521765653688e-05",
+      "network_average_bias": "8.646086279977776e-07",
+      "paper_error": "1.5949875743853244e-05",
+      "endpoint_bias_over_paper": "8.3566136409052"
+    },
+    {
+      "workers": "100",
+      "hypothesis": "one_peer_floor",
+      "bias_at_endpoint_phase": "0.00011971068566728482",
+      "minimum_phase_bias": "0.00011802709629601265",
+      "maximum_phase_bias": "0.00012220203695655408",
+      "cycle_average_bias": "7.192657110394255e-05",
+      "network_average_bias": "7.665500206802889e-07",
+      "paper_error": "1.5949875743853244e-05",
+      "endpoint_bias_over_paper": "7.505430612111124"
+    },
+    {
+      "workers": "100",
+      "hypothesis": "one_peer_bidirectional",
+      "bias_at_endpoint_phase": "4.433307595174291e-05",
+      "minimum_phase_bias": "3.851283713021403e-05",
+      "maximum_phase_bias": "5.0790735088417314e-05",
+      "cycle_average_bias": "1.9150579213716887e-05",
+      "network_average_bias": "2.2416162576609372e-07",
+      "paper_error": "1.5949875743853244e-05",
+      "endpoint_bias_over_paper": "2.779524847949237"
+    },
+    {
+      "workers": "100",
+      "hypothesis": "static_directed",
+      "bias_at_endpoint_phase": "1.693389907798204e-05",
+      "minimum_phase_bias": "1.693389907798204e-05",
+      "maximum_phase_bias": "1.693389907798204e-05",
+      "cycle_average_bias": "1.693389907798204e-05",
+      "network_average_bias": "1.610615385187027e-07",
+      "paper_error": "1.5949875743853244e-05",
+      "endpoint_bias_over_paper": "1.0616947335472513"
+    },
+    {
+      "workers": "100",
+      "hypothesis": "static_symmetric",
+      "bias_at_endpoint_phase": "1.1616129944391415e-05",
+      "minimum_phase_bias": "1.1616129944391415e-05",
+      "maximum_phase_bias": "1.1616129944391415e-05",
+      "cycle_average_bias": "1.1616129944391415e-05",
+      "network_average_bias": "1.132607724082162e-07",
+      "paper_error": "1.5949875743853244e-05",
+      "endpoint_bias_over_paper": "0.7282896826872168"
+    },
+    {
+      "workers": "100",
+      "hypothesis": "cycle_gossip",
+      "bias_at_endpoint_phase": "7.894566520885471e-08",
+      "minimum_phase_bias": "7.894566520885471e-08",
+      "maximum_phase_bias": "7.894566520885471e-08",
+      "cycle_average_bias": "7.894566520885471e-08",
+      "network_average_bias": "8.645251949303537e-10",
+      "paper_error": "1.5949875743853244e-05",
+      "endpoint_bias_over_paper": "0.0049496100456631305"
+    }
+  ],
+  "stationary_max_cycle_residual": 1.0648184133404678e-12,
+  "implementation_sha256": {
+    "synthetic/run.py": "027640a6cc7bde18e8fdb38676b63a325331285a8f97fa445fa1f96adb3ad9e0",
+    "synthetic/plot.py": "8e1ec87691a063a076c671a48462a92ec9607d42a1f8cdcbbb7a21fde8693956",
+    "synthetic/check_phase.py": "918c02de4700c1536f9082324a2c476cd692b24e41f9221bbf4b3c092827930e",
+    "synthetic/stationary_graphs.py": "e2e27336a9fc4ca6279d08bf3afdbbb47a62336e924cca641bb566afa2254054",
+    "synthetic/extract_reference.py": "1d1f97a39e2c9ba9d3531bd17a1d33add65412aa7732a8249bf4ef4932195e8b",
+    "synthetic/__init__.py": "4f17b36b3cddf093ac04f237b82d7af0f7fe3b69a573d4ecb79811f565fe34fe",
+    "synthetic/investigate_reproduction.py": "8e97eb7b0ee60bb7ef500e788e423ae75b39ecbc3fdde23f42116f2ca1f45225",
+    "synthetic/problem.py": "316beeb727b9ce6fe42d8eae45d8d3894bc71c24ca57d13ebd40fa854f564e38",
+    "synthetic/diagnose_exponential.py": "915c656facb56ad18bec1035834bc3db2841653f3b2a8f1157970fe581b8ddd1",
+    "synthetic/compare_algorithms.py": "883b47c5f90de5e6effefeb6a0dc6b790b60aee363f35002ef163e8fe2f3a5d5",
+    "synthetic/check_reference_versions.py": "6bf8b2d83d7ebcde44e878101ca3a692a9773c3ec7bc7db8b665fee4513e4f5a",
+    "synthetic/compare.py": "ff8f0c7e2317207452f283f65b5b28b70014373c05b31ce3bdedab4ee35218ee",
+    "synthetic/record_selected.py": "8415f7256b4c5a71f84de498a948cd662db56ba82da19942bd7c7f2462a837db",
+    "common/topologies.py": "eff1f7c7867f8176efc5590227af4e273a74eaf60286ba334e55cc199508df74",
+    "common/__init__.py": "6df9807558527d4992673255f2b11d9552e88d5053879b515f31f48e59e6e70c",
+    "common/dat_sgd.py": "2f5c2ec69981586311c8b890a64cf9ae3217c5b2cb653891e77a8d119762da6b",
+    "common/dsgd.py": "5e26c4b2c682dc4db8571af2112fcbe126f7f0dde47d4dc907da7ed6cbcfe6fd"
+  },
+  "reference_sha256": {
+    "paper.pdf": "b9f13073db2bf000a31ea13c19766fafc67833fb557d8815581777d72793d996",
+    "conference-paper.pdf": "0a614ae075bc309f5ca2021df88d1d4213ab2e00b8b87a64c570205389620700",
+    "appendix_dsgd_curves.csv": "f229610bc4f32fa417798d2778a3fc7d37bea678212078f35e8bf0c78d48f4fb",
+    "figure1_dsgd.csv": "f59a080b3626634bd980bdea8fc9e777d26c394cc93566cab8d275d250f45696",
+    "figure1_dat_sgd.csv": "72f26a81641b138a6efe94ded5ad48a68ec16459cb15b908bded8f673ec7337a",
+    "conference_reference_check.json": "552978c3088c885aa5c9b436fb1040d062a3839e19c60163dc15630244fc3e56",
+    "appendix_dat_sgd_curves.csv": "ef90c1688ad1e18ebfbf5000e1793afcdb7d174dd3f58eb052997800057bc7fd"
+  },
+  "conference_reference_check": {
+    "figure": "Figure 1",
+    "data_polylines_checked": 24,
+    "maximum_coordinate_difference_points": 0.0,
+    "arxiv_pdf": "paper.pdf",
+    "conference_pdf": "conference-paper.pdf",
+    "pdf_sha256": {
+      "paper.pdf": "b9f13073db2bf000a31ea13c19766fafc67833fb557d8815581777d72793d996",
+      "conference-paper.pdf": "0a614ae075bc309f5ca2021df88d1d4213ab2e00b8b87a64c570205389620700"
+    }
+  }
+}

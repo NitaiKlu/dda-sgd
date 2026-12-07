@@ -1,0 +1,589 @@
+{
+  "verdict": "Partial reproduction: reported assumptions are unresolved; inspect separately labeled topology and initialization diagnostics",
+  "dsgd": {
+    "metadata": {
+      "config": {
+        "algorithm": "dsgd",
+        "initialization": "normal",
+        "dimension": 50,
+        "iterations": 100000,
+        "workers": [
+          4,
+          9,
+          25,
+          49,
+          100
+        ],
+        "topologies": [
+          "ring",
+          "torus_unique",
+          "static_exponential"
+        ],
+        "noise_variances": [
+          1.0,
+          10.0
+        ],
+        "heterogeneity_variances": [
+          1.0,
+          10.0
+        ],
+        "learning_rates": [
+          0.0001
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "record_points": 300
+      },
+      "algorithm": "DSGD",
+      "paper": "https://arxiv.org/pdf/2506.00961",
+      "python": "3.13.3",
+      "numpy": "2.2.5",
+      "initialization": "normal",
+      "evaluated_state": "w",
+      "anytime_weights": null,
+      "variance_convention": "Figure 1 labels: sigma^2, zeta^2",
+      "selection": "minimize mean final error across seeds",
+      "rng": "SeedSequence([seed, workers, dimension]).spawn(3): data, gradient noise, shared initialization",
+      "jobs": 4
+    },
+    "validation": {
+      "configurations": 60,
+      "seed_batches": 180,
+      "individual_trials": 180,
+      "completed_full_budget": 180,
+      "rejected_unstable": 0
+    },
+    "final_statistics": {
+      "ring": {
+        "points": 20,
+        "median_relative_difference": 0.16788642741099025,
+        "max_relative_difference": 0.5773449510610518,
+        "within_20_percent": 12,
+        "within_factor_two": 20,
+        "median_factor_difference": 1.1678864274109904,
+        "selected_rates": [
+          0.0001
+        ]
+      },
+      "torus_unique": {
+        "points": 20,
+        "median_relative_difference": 0.09378933642470033,
+        "max_relative_difference": 0.14767057899169866,
+        "within_20_percent": 20,
+        "within_factor_two": 20,
+        "median_factor_difference": 1.0937893364247002,
+        "selected_rates": [
+          0.0001
+        ]
+      },
+      "static_exponential": {
+        "points": 20,
+        "median_relative_difference": 0.11389611008953443,
+        "max_relative_difference": 0.19338799828476372,
+        "within_20_percent": 20,
+        "within_factor_two": 20,
+        "median_factor_difference": 1.1256898583659254,
+        "selected_rates": [
+          0.0001
+        ]
+      }
+    },
+    "curve_statistics": {
+      "ring": {
+        "0": {
+          "median_factor_difference": 1.045940733390933,
+          "min_ratio": 1.0020630919977276,
+          "max_ratio": 1.103502576296142
+        },
+        "100": {
+          "median_factor_difference": 15.406940825007108,
+          "min_ratio": 5.460891722804391,
+          "max_ratio": 20.199161947842484
+        },
+        "1000": {
+          "median_factor_difference": 2.430274707057881,
+          "min_ratio": 0.9801004571550965,
+          "max_ratio": 7.7670838962569135
+        },
+        "10000": {
+          "median_factor_difference": 1.1643186123885023,
+          "min_ratio": 0.9570596367044253,
+          "max_ratio": 1.260801829120843
+        },
+        "100000": {
+          "median_factor_difference": 1.1678864586642361,
+          "min_ratio": 0.9569531015279387,
+          "max_ratio": 1.2618738977989763
+        }
+      },
+      "torus_unique": {
+        "0": {
+          "median_factor_difference": 1.0459374584579995,
+          "min_ratio": 1.002064703086293,
+          "max_ratio": 1.103503721989573
+        },
+        "100": {
+          "median_factor_difference": 17.158436971129067,
+          "min_ratio": 5.456732335340583,
+          "max_ratio": 45.224331458171264
+        },
+        "1000": {
+          "median_factor_difference": 8.953123340282293,
+          "min_ratio": 2.0148913007403277,
+          "max_ratio": 21.032957552384612
+        },
+        "10000": {
+          "median_factor_difference": 1.0098629113204347,
+          "min_ratio": 1.000311618693341,
+          "max_ratio": 1.10072700257367
+        },
+        "100000": {
+          "median_factor_difference": 1.0094940042142246,
+          "min_ratio": 1.0050212474879,
+          "max_ratio": 1.1034950381866253
+        }
+      },
+      "static_exponential": {
+        "0": {
+          "median_factor_difference": 1.0528286221677596,
+          "min_ratio": 1.002065483153123,
+          "max_ratio": 1.1045639619549095
+        },
+        "100": {
+          "median_factor_difference": 17.189291244209205,
+          "min_ratio": 5.453287843108759,
+          "max_ratio": 45.31823136859007
+        },
+        "1000": {
+          "median_factor_difference": 17.97566695254276,
+          "min_ratio": 8.050100490985367,
+          "max_ratio": 41.00890129739748
+        },
+        "10000": {
+          "median_factor_difference": 1.1208005636096046,
+          "min_ratio": 0.8535282552730296,
+          "max_ratio": 1.1492342059079301
+        },
+        "100000": {
+          "median_factor_difference": 1.1510096674457877,
+          "min_ratio": 0.8599351624654894,
+          "max_ratio": 1.1672046682615405
+        }
+      }
+    },
+    "extracted_endpoint_max_relative_difference": 5.094199824973167e-06
+  },
+  "dat_sgd": {
+    "metadata": {
+      "config": {
+        "algorithm": "dat_sgd",
+        "initialization": "normal",
+        "dimension": 50,
+        "iterations": 100000,
+        "workers": [
+          4,
+          9,
+          25,
+          49,
+          100
+        ],
+        "topologies": [
+          "ring",
+          "torus_unique",
+          "exponential",
+          "static_exponential"
+        ],
+        "noise_variances": [
+          1.0,
+          10.0
+        ],
+        "heterogeneity_variances": [
+          1.0,
+          10.0
+        ],
+        "learning_rates": [
+          0.0001,
+          0.0005,
+          0.001,
+          0.005,
+          0.01,
+          0.05,
+          0.1
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "record_points": 300
+      },
+      "algorithm": "DAT-SGD",
+      "paper": "https://arxiv.org/pdf/2506.00961",
+      "python": "3.13.3",
+      "numpy": "2.2.5",
+      "initialization": "normal",
+      "evaluated_state": "x (averaged query)",
+      "anytime_weights": "alpha_t = 1",
+      "variance_convention": "Figure 1 labels: sigma^2, zeta^2",
+      "selection": "minimize mean final error across seeds",
+      "rng": "SeedSequence([seed, workers, dimension]).spawn(3): data, gradient noise, shared initialization",
+      "jobs": 4
+    },
+    "validation": {
+      "configurations": 80,
+      "seed_batches": 240,
+      "individual_trials": 1680,
+      "completed_full_budget": 1680,
+      "rejected_unstable": 0
+    },
+    "final_statistics": {
+      "ring": {
+        "points": 20,
+        "median_relative_difference": 1.5846630535321582,
+        "max_relative_difference": 11.370994304325311,
+        "within_20_percent": 2,
+        "within_factor_two": 6,
+        "median_factor_difference": 2.584663053532158,
+        "selected_rates": [
+          0.0001,
+          0.0005,
+          0.001,
+          0.005
+        ]
+      },
+      "torus_unique": {
+        "points": 20,
+        "median_relative_difference": 1.08787641117004,
+        "max_relative_difference": 3.108353776054267,
+        "within_20_percent": 2,
+        "within_factor_two": 8,
+        "median_factor_difference": 2.08787641117004,
+        "selected_rates": [
+          0.001,
+          0.005,
+          0.01
+        ]
+      },
+      "exponential": {
+        "points": 20,
+        "median_relative_difference": 1.3224374086871873,
+        "max_relative_difference": 3.3143201582157253,
+        "within_20_percent": 2,
+        "within_factor_two": 7,
+        "median_factor_difference": 2.322437408687187,
+        "selected_rates": [
+          0.001,
+          0.005,
+          0.01
+        ]
+      },
+      "static_exponential": {
+        "points": 20,
+        "median_relative_difference": 1.2761157005817116,
+        "max_relative_difference": 3.2102371502432367,
+        "within_20_percent": 2,
+        "within_factor_two": 7,
+        "median_factor_difference": 2.2761157005817116,
+        "selected_rates": [
+          0.001,
+          0.005,
+          0.01
+        ]
+      }
+    },
+    "curve_statistics": {
+      "ring": {
+        "0": {
+          "median_factor_difference": 1.045940733390933,
+          "min_ratio": 1.0020630919977276,
+          "max_ratio": 1.103502576296142
+        },
+        "100": {
+          "median_factor_difference": 3.584008099051194,
+          "min_ratio": 0.7291296528815232,
+          "max_ratio": 20.84659817470248
+        },
+        "1000": {
+          "median_factor_difference": 4.611299583370337,
+          "min_ratio": 0.44784249754650896,
+          "max_ratio": 17.75494710737384
+        },
+        "10000": {
+          "median_factor_difference": 4.8527674479625365,
+          "min_ratio": 0.5678180596540928,
+          "max_ratio": 9.050906739720602
+        },
+        "100000": {
+          "median_factor_difference": 3.6126526347183354,
+          "min_ratio": 1.3319940695102739,
+          "max_ratio": 12.37085616672666
+        }
+      },
+      "torus_unique": {
+        "0": {
+          "median_factor_difference": 1.0459374584579995,
+          "min_ratio": 1.002064703086293,
+          "max_ratio": 1.103503721989573
+        },
+        "100": {
+          "median_factor_difference": 2.795405293023988,
+          "min_ratio": 0.4304262381645874,
+          "max_ratio": 6.448841027738004
+        },
+        "1000": {
+          "median_factor_difference": 3.8179646079086895,
+          "min_ratio": 0.22129063695103002,
+          "max_ratio": 6.6794379059473235
+        },
+        "10000": {
+          "median_factor_difference": 3.407146904753289,
+          "min_ratio": 0.2375672751099759,
+          "max_ratio": 7.355762266550977
+        },
+        "100000": {
+          "median_factor_difference": 2.627602239424051,
+          "min_ratio": 1.441089675542148,
+          "max_ratio": 4.108167305047666
+        }
+      },
+      "exponential": {
+        "0": {
+          "median_factor_difference": 1.0528286221677596,
+          "min_ratio": 1.002065483153123,
+          "max_ratio": 1.1045639619549095
+        },
+        "100": {
+          "median_factor_difference": 3.870801168695168,
+          "min_ratio": 0.9157288312759467,
+          "max_ratio": 18.1597325084087
+        },
+        "1000": {
+          "median_factor_difference": 3.5329065512257163,
+          "min_ratio": 0.5772803479982374,
+          "max_ratio": 10.27300528712805
+        },
+        "10000": {
+          "median_factor_difference": 3.4951837326575497,
+          "min_ratio": 0.38390733430846524,
+          "max_ratio": 8.137991172258538
+        },
+        "100000": {
+          "median_factor_difference": 2.756809310745636,
+          "min_ratio": 1.4702930450343212,
+          "max_ratio": 4.313919547245231
+        }
+      },
+      "static_exponential": {
+        "0": {
+          "median_factor_difference": 1.0528286221677596,
+          "min_ratio": 1.002065483153123,
+          "max_ratio": 1.1045639619549095
+        },
+        "100": {
+          "median_factor_difference": 2.861716307071367,
+          "min_ratio": 0.8580616833343787,
+          "max_ratio": 12.763435489181491
+        },
+        "1000": {
+          "median_factor_difference": 2.993712127826809,
+          "min_ratio": 0.505384368433429,
+          "max_ratio": 7.177245367737946
+        },
+        "10000": {
+          "median_factor_difference": 3.3120356226472003,
+          "min_ratio": 0.35405917284214466,
+          "max_ratio": 7.280779062672067
+        },
+        "100000": {
+          "median_factor_difference": 2.7866565105895935,
+          "min_ratio": 1.437437138386183,
+          "max_ratio": 4.209846204015576
+        }
+      }
+    },
+    "extracted_endpoint_max_relative_difference": 3.7449034281378246e-06
+  },
+  "dat_sgd_scaling": [
+    {
+      "topology": "ring",
+      "noise_variance": 1,
+      "heterogeneity_variance": 1,
+      "measured_best_workers": 9,
+      "paper_best_workers": 25,
+      "measured_M100_over_M4": 49.84376359286955,
+      "paper_M100_over_M4": 4.285565348032865
+    },
+    {
+      "topology": "ring",
+      "noise_variance": 1,
+      "heterogeneity_variance": 10,
+      "measured_best_workers": 9,
+      "paper_best_workers": 25,
+      "measured_M100_over_M4": 73.34557819007503,
+      "paper_M100_over_M4": 31.4586013299018
+    },
+    {
+      "topology": "ring",
+      "noise_variance": 10,
+      "heterogeneity_variance": 1,
+      "measured_best_workers": 25,
+      "paper_best_workers": 25,
+      "measured_M100_over_M4": 10.74518083850137,
+      "paper_M100_over_M4": 1.4365288992269074
+    },
+    {
+      "topology": "ring",
+      "noise_variance": 10,
+      "heterogeneity_variance": 10,
+      "measured_best_workers": 25,
+      "paper_best_workers": 25,
+      "measured_M100_over_M4": 14.785689974729594,
+      "paper_M100_over_M4": 8.373457079288247
+    },
+    {
+      "topology": "torus_unique",
+      "noise_variance": 1,
+      "heterogeneity_variance": 1,
+      "measured_best_workers": 100,
+      "paper_best_workers": 100,
+      "measured_M100_over_M4": 0.06796265534727282,
+      "paper_M100_over_M4": 0.02657279091301804
+    },
+    {
+      "topology": "torus_unique",
+      "noise_variance": 1,
+      "heterogeneity_variance": 10,
+      "measured_best_workers": 100,
+      "paper_best_workers": 100,
+      "measured_M100_over_M4": 0.10244389547807044,
+      "paper_M100_over_M4": 0.035996947201394285
+    },
+    {
+      "topology": "torus_unique",
+      "noise_variance": 10,
+      "heterogeneity_variance": 1,
+      "measured_best_workers": 100,
+      "paper_best_workers": 100,
+      "measured_M100_over_M4": 0.07463090935418941,
+      "paper_M100_over_M4": 0.03260427950632433
+    },
+    {
+      "topology": "torus_unique",
+      "noise_variance": 10,
+      "heterogeneity_variance": 10,
+      "measured_best_workers": 100,
+      "paper_best_workers": 100,
+      "measured_M100_over_M4": 0.07031624068848193,
+      "paper_M100_over_M4": 0.027597153513028168
+    },
+    {
+      "topology": "exponential",
+      "noise_variance": 1,
+      "heterogeneity_variance": 1,
+      "measured_best_workers": 100,
+      "paper_best_workers": 100,
+      "measured_M100_over_M4": 0.08116599228039476,
+      "paper_M100_over_M4": 0.02945257435880386
+    },
+    {
+      "topology": "exponential",
+      "noise_variance": 1,
+      "heterogeneity_variance": 10,
+      "measured_best_workers": 100,
+      "paper_best_workers": 100,
+      "measured_M100_over_M4": 0.08002519252631408,
+      "paper_M100_over_M4": 0.02490374056218981
+    },
+    {
+      "topology": "exponential",
+      "noise_variance": 10,
+      "heterogeneity_variance": 1,
+      "measured_best_workers": 100,
+      "paper_best_workers": 100,
+      "measured_M100_over_M4": 0.08403031022059697,
+      "paper_M100_over_M4": 0.032404449515219605
+    },
+    {
+      "topology": "exponential",
+      "noise_variance": 10,
+      "heterogeneity_variance": 10,
+      "measured_best_workers": 100,
+      "paper_best_workers": 100,
+      "measured_M100_over_M4": 0.07718877280804708,
+      "paper_M100_over_M4": 0.0272260273270531
+    },
+    {
+      "topology": "static_exponential",
+      "noise_variance": 1,
+      "heterogeneity_variance": 1,
+      "measured_best_workers": 100,
+      "paper_best_workers": 100,
+      "measured_M100_over_M4": 0.08420984979567842,
+      "paper_M100_over_M4": 0.02945257435880386
+    },
+    {
+      "topology": "static_exponential",
+      "noise_variance": 1,
+      "heterogeneity_variance": 10,
+      "measured_best_workers": 100,
+      "paper_best_workers": 100,
+      "measured_M100_over_M4": 0.0823730884218706,
+      "paper_M100_over_M4": 0.02490374056218981
+    },
+    {
+      "topology": "static_exponential",
+      "noise_variance": 10,
+      "heterogeneity_variance": 1,
+      "measured_best_workers": 100,
+      "paper_best_workers": 100,
+      "measured_M100_over_M4": 0.08207457795806691,
+      "paper_M100_over_M4": 0.032404449515219605
+    },
+    {
+      "topology": "static_exponential",
+      "noise_variance": 10,
+      "heterogeneity_variance": 10,
+      "measured_best_workers": 100,
+      "paper_best_workers": 100,
+      "measured_M100_over_M4": 0.07543546940610768,
+      "paper_M100_over_M4": 0.0272260273270531
+    }
+  ],
+  "torus4_full_grid_check": {
+    "configurations": 4,
+    "seed_batches": 12,
+    "individual_trials": 84,
+    "completed_full_budget": 60,
+    "rejected_unstable": 24
+  },
+  "transient_diagnostic": {
+    "validation": {
+      "configurations": 9,
+      "seed_batches": 27,
+      "individual_trials": 189,
+      "completed_full_budget": 135,
+      "rejected_unstable": 54
+    },
+    "checkpoint_median_factor_differences": {
+      "100": {
+        "selected_ratio": 19.551547732492004,
+        "grid_minimum_ratio": 65.16424774553892
+      },
+      "1000": {
+        "selected_ratio": 9.674412379078007,
+        "grid_minimum_ratio": 3.12704335580233
+      },
+      "10000": {
+        "selected_ratio": 1.063264469099891,
+        "grid_minimum_ratio": 1.063264469099891
+      },
+      "100000": {
+        "selected_ratio": 1.0620043156468448,
+        "grid_minimum_ratio": 1.0620043156468448
+      }
+    }
+  }
+}

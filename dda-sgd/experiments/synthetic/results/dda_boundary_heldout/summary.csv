@@ -1,0 +1,2 @@
+workers,topology,noise_variance,heterogeneity_variance,dda_block_length,dda_sgd_mean_error,dsgd_mean_error,dat_sgd_mean_error,dda_sgd_sample_sd,dsgd_sample_sd,dat_sgd_sample_sd,dsgd_over_dda,dat_over_dda,dda_beats_dsgd_seeds,dda_beats_dat_seeds,num_seeds
+100,ring,1.0,1.0,1000,8.232207034135153e-05,0.04091895462099889,0.0005730944551131466,9.826325539966429e-06,0.0037411487379348293,0.00014255228517743738,497.05934813503745,6.961613729304779,5,5,5

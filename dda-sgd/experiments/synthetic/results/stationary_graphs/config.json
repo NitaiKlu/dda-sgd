@@ -1,0 +1,28 @@
+{
+  "source": "_local/experiments/synthetic/results/dsgd_local_initialization",
+  "dimension": 50,
+  "workers": [
+    4,
+    9,
+    25,
+    49,
+    100
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "heterogeneity_variance": 1,
+  "noise_variance": 0,
+  "learning_rate": 0.0001,
+  "hypotheses": [
+    "one_peer",
+    "one_peer_floor",
+    "one_peer_bidirectional",
+    "static_directed",
+    "static_symmetric",
+    "cycle_gossip"
+  ],
+  "note": "Noiseless periodic limiting biases; cycle_gossip uses ceil(log2 M) communication rounds per gradient."
+}

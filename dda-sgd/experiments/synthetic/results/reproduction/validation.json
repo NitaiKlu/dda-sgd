@@ -1,0 +1,48 @@
+{
+  "dsgd": {
+    "configurations": 80,
+    "seed_batches": 240,
+    "individual_trials": 240,
+    "completed_full_budget": 240,
+    "rejected_unstable": 0
+  },
+  "dat_sgd": {
+    "configurations": 80,
+    "seed_batches": 240,
+    "individual_trials": 1680,
+    "completed_full_budget": 1680,
+    "rejected_unstable": 0,
+    "dense_selected_reruns": {
+      "verified_seed_trajectories": 144,
+      "requested_record_points": 3000,
+      "workers": [
+        9,
+        25,
+        100
+      ],
+      "checks": "all original metrics/checkpoints and final states"
+    }
+  },
+  "implementation_sha256": {
+    "common/topologies.py": "eff1f7c7867f8176efc5590227af4e273a74eaf60286ba334e55cc199508df74",
+    "common/__init__.py": "6df9807558527d4992673255f2b11d9552e88d5053879b515f31f48e59e6e70c",
+    "common/dat_sgd.py": "2f5c2ec69981586311c8b890a64cf9ae3217c5b2cb653891e77a8d119762da6b",
+    "common/dsgd.py": "5e26c4b2c682dc4db8571af2112fcbe126f7f0dde47d4dc907da7ed6cbcfe6fd",
+    "synthetic/run.py": "027640a6cc7bde18e8fdb38676b63a325331285a8f97fa445fa1f96adb3ad9e0",
+    "synthetic/plot.py": "8e1ec87691a063a076c671a48462a92ec9607d42a1f8cdcbbb7a21fde8693956",
+    "synthetic/check_phase.py": "918c02de4700c1536f9082324a2c476cd692b24e41f9221bbf4b3c092827930e",
+    "synthetic/extract_reference.py": "1d1f97a39e2c9ba9d3531bd17a1d33add65412aa7732a8249bf4ef4932195e8b",
+    "synthetic/__init__.py": "4f17b36b3cddf093ac04f237b82d7af0f7fe3b69a573d4ecb79811f565fe34fe",
+    "synthetic/problem.py": "316beeb727b9ce6fe42d8eae45d8d3894bc71c24ca57d13ebd40fa854f564e38",
+    "synthetic/diagnose_exponential.py": "915c656facb56ad18bec1035834bc3db2841653f3b2a8f1157970fe581b8ddd1",
+    "synthetic/compare_algorithms.py": "883b47c5f90de5e6effefeb6a0dc6b790b60aee363f35002ef163e8fe2f3a5d5",
+    "synthetic/compare.py": "ff8f0c7e2317207452f283f65b5b28b70014373c05b31ce3bdedab4ee35218ee",
+    "synthetic/record_selected.py": "8415f7256b4c5a71f84de498a948cd662db56ba82da19942bd7c7f2462a837db"
+  },
+  "reference_csv_sha256": {
+    "appendix_dsgd_curves.csv": "f229610bc4f32fa417798d2778a3fc7d37bea678212078f35e8bf0c78d48f4fb",
+    "figure1_dsgd.csv": "f59a080b3626634bd980bdea8fc9e777d26c394cc93566cab8d275d250f45696",
+    "figure1_dat_sgd.csv": "72f26a81641b138a6efe94ded5ad48a68ec16459cb15b908bded8f673ec7337a",
+    "appendix_dat_sgd_curves.csv": "ef90c1688ad1e18ebfbf5000e1793afcdb7d174dd3f58eb052997800057bc7fd"
+  }
+}

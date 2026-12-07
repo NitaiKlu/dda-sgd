@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.mpl-cache/
+.pytest_cache/
+.DS_Store
+*.npz
+*.zip
+experiments/synthetic/share/
+experiments/synthetic/reference/source/
+experiments/synthetic/reference/paper.txt
+experiments/synthetic/reference/conference-paper.txt
+experiments/synthetic/reference/*.png
+experiments/synthetic/results/reproduced/
+*.pdf
+.vscode/

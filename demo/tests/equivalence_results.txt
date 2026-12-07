@@ -1,0 +1,190 @@
+PART A: engine vs original simulate()/simulate_dda(), identical inputs
+  dsgd    ring         M=4   s2=1    z2=1    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd ring         M=4   s2=1    z2=1    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dda     ring         M=4   s2=1    z2=1    seed=0 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     ring         M=4   s2=1    z2=1    seed=0 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     ring         M=4   s2=1    z2=1    seed=0 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     ring         M=4   s2=1    z2=1    seed=0 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    ring         M=4   s2=10   z2=1    seed=1 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd ring         M=4   s2=10   z2=1    seed=1 rounds=3000                              max rel diff = 0.0e+00
+  dda     ring         M=4   s2=10   z2=1    seed=1 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     ring         M=4   s2=10   z2=1    seed=1 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     ring         M=4   s2=10   z2=1    seed=1 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     ring         M=4   s2=10   z2=1    seed=1 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    ring         M=4   s2=1    z2=10   seed=2 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd ring         M=4   s2=1    z2=10   seed=2 rounds=3000                              max rel diff = 0.0e+00
+  dda     ring         M=4   s2=1    z2=10   seed=2 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     ring         M=4   s2=1    z2=10   seed=2 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     ring         M=4   s2=1    z2=10   seed=2 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     ring         M=4   s2=1    z2=10   seed=2 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    ring         M=4   s2=0.3  z2=3    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd ring         M=4   s2=0.3  z2=3    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dda     ring         M=4   s2=0.3  z2=3    seed=0 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     ring         M=4   s2=0.3  z2=3    seed=0 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     ring         M=4   s2=0.3  z2=3    seed=0 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     ring         M=4   s2=0.3  z2=3    seed=0 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    ring         M=25  s2=1    z2=1    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd ring         M=25  s2=1    z2=1    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dda     ring         M=25  s2=1    z2=1    seed=0 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     ring         M=25  s2=1    z2=1    seed=0 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     ring         M=25  s2=1    z2=1    seed=0 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     ring         M=25  s2=1    z2=1    seed=0 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    ring         M=25  s2=10   z2=1    seed=1 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd ring         M=25  s2=10   z2=1    seed=1 rounds=3000                              max rel diff = 0.0e+00
+  dda     ring         M=25  s2=10   z2=1    seed=1 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     ring         M=25  s2=10   z2=1    seed=1 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     ring         M=25  s2=10   z2=1    seed=1 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     ring         M=25  s2=10   z2=1    seed=1 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    ring         M=25  s2=1    z2=10   seed=2 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd ring         M=25  s2=1    z2=10   seed=2 rounds=3000                              max rel diff = 0.0e+00
+  dda     ring         M=25  s2=1    z2=10   seed=2 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     ring         M=25  s2=1    z2=10   seed=2 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     ring         M=25  s2=1    z2=10   seed=2 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     ring         M=25  s2=1    z2=10   seed=2 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    ring         M=25  s2=0.3  z2=3    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd ring         M=25  s2=0.3  z2=3    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dda     ring         M=25  s2=0.3  z2=3    seed=0 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     ring         M=25  s2=0.3  z2=3    seed=0 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     ring         M=25  s2=0.3  z2=3    seed=0 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     ring         M=25  s2=0.3  z2=3    seed=0 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    torus_unique M=4   s2=1    z2=1    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd torus_unique M=4   s2=1    z2=1    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=1    z2=1    seed=0 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=1    z2=1    seed=0 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=1    z2=1    seed=0 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=1    z2=1    seed=0 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    torus_unique M=4   s2=10   z2=1    seed=1 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd torus_unique M=4   s2=10   z2=1    seed=1 rounds=3000                              max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=10   z2=1    seed=1 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=10   z2=1    seed=1 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=10   z2=1    seed=1 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=10   z2=1    seed=1 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    torus_unique M=4   s2=1    z2=10   seed=2 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd torus_unique M=4   s2=1    z2=10   seed=2 rounds=3000                              max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=1    z2=10   seed=2 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=1    z2=10   seed=2 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=1    z2=10   seed=2 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=1    z2=10   seed=2 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    torus_unique M=4   s2=0.3  z2=3    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd torus_unique M=4   s2=0.3  z2=3    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=0.3  z2=3    seed=0 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=0.3  z2=3    seed=0 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=0.3  z2=3    seed=0 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     torus_unique M=4   s2=0.3  z2=3    seed=0 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    torus_unique M=25  s2=1    z2=1    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd torus_unique M=25  s2=1    z2=1    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=1    z2=1    seed=0 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=1    z2=1    seed=0 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=1    z2=1    seed=0 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=1    z2=1    seed=0 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    torus_unique M=25  s2=10   z2=1    seed=1 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd torus_unique M=25  s2=10   z2=1    seed=1 rounds=3000                              max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=10   z2=1    seed=1 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=10   z2=1    seed=1 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=10   z2=1    seed=1 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=10   z2=1    seed=1 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    torus_unique M=25  s2=1    z2=10   seed=2 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd torus_unique M=25  s2=1    z2=10   seed=2 rounds=3000                              max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=1    z2=10   seed=2 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=1    z2=10   seed=2 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=1    z2=10   seed=2 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=1    z2=10   seed=2 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    torus_unique M=25  s2=0.3  z2=3    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd torus_unique M=25  s2=0.3  z2=3    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=0.3  z2=3    seed=0 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=0.3  z2=3    seed=0 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=0.3  z2=3    seed=0 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     torus_unique M=25  s2=0.3  z2=3    seed=0 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    ring         M=100 s2=1    z2=1    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd ring         M=100 s2=1    z2=1    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dda     ring         M=100 s2=1    z2=1    seed=0 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     ring         M=100 s2=1    z2=1    seed=0 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     ring         M=100 s2=1    z2=1    seed=0 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     ring         M=100 s2=1    z2=1    seed=0 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    ring         M=100 s2=10   z2=1    seed=1 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd ring         M=100 s2=10   z2=1    seed=1 rounds=3000                              max rel diff = 0.0e+00
+  dda     ring         M=100 s2=10   z2=1    seed=1 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     ring         M=100 s2=10   z2=1    seed=1 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     ring         M=100 s2=10   z2=1    seed=1 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     ring         M=100 s2=10   z2=1    seed=1 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    ring         M=100 s2=1    z2=10   seed=2 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd ring         M=100 s2=1    z2=10   seed=2 rounds=3000                              max rel diff = 0.0e+00
+  dda     ring         M=100 s2=1    z2=10   seed=2 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     ring         M=100 s2=1    z2=10   seed=2 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     ring         M=100 s2=1    z2=10   seed=2 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     ring         M=100 s2=1    z2=10   seed=2 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    ring         M=100 s2=0.3  z2=3    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd ring         M=100 s2=0.3  z2=3    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dda     ring         M=100 s2=0.3  z2=3    seed=0 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     ring         M=100 s2=0.3  z2=3    seed=0 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     ring         M=100 s2=0.3  z2=3    seed=0 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     ring         M=100 s2=0.3  z2=3    seed=0 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    torus_unique M=49  s2=1    z2=1    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd torus_unique M=49  s2=1    z2=1    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=1    z2=1    seed=0 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=1    z2=1    seed=0 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=1    z2=1    seed=0 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=1    z2=1    seed=0 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    torus_unique M=49  s2=10   z2=1    seed=1 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd torus_unique M=49  s2=10   z2=1    seed=1 rounds=3000                              max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=10   z2=1    seed=1 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=10   z2=1    seed=1 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=10   z2=1    seed=1 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=10   z2=1    seed=1 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    torus_unique M=49  s2=1    z2=10   seed=2 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd torus_unique M=49  s2=1    z2=10   seed=2 rounds=3000                              max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=1    z2=10   seed=2 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=1    z2=10   seed=2 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=1    z2=10   seed=2 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=1    z2=10   seed=2 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+  dsgd    torus_unique M=49  s2=0.3  z2=3    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dat_sgd torus_unique M=49  s2=0.3  z2=3    seed=0 rounds=3000                              max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=0.3  z2=3    seed=0 rounds=10000 B=500 polynomial constant   max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=0.3  z2=3    seed=0 rounds=10000 B=250 explicit paper        max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=0.3  z2=3    seed=0 rounds=10000 B=10 polynomial constant    max rel diff = 0.0e+00
+  dda     torus_unique M=49  s2=0.3  z2=3    seed=0 rounds=10000 B=1000 polynomial paper     max rel diff = 0.0e+00
+PART A: 144 cases (7 step sizes each), worst relative difference 0.00e+00
+PART C: Metropolis/generic graph path vs original Topology
+  dsgd    ring         M=9   |P_generic - P_original|max = 5.6e-17  history rel diff = 8.1e-14
+  dat_sgd ring         M=9   |P_generic - P_original|max = 5.6e-17  history rel diff = 8.2e-13
+  dda     ring         M=9   |P_generic - P_original|max = 5.6e-17  history rel diff = 9.4e-11
+  dsgd    ring         M=25  |P_generic - P_original|max = 5.6e-17  history rel diff = 4.4e-14
+  dat_sgd ring         M=25  |P_generic - P_original|max = 5.6e-17  history rel diff = 7.5e-14
+  dda     ring         M=25  |P_generic - P_original|max = 5.6e-17  history rel diff = 3.4e-11
+  dsgd    torus_unique M=9   |P_generic - P_original|max = 5.6e-17  history rel diff = 1.3e-12
+  dat_sgd torus_unique M=9   |P_generic - P_original|max = 5.6e-17  history rel diff = 1.3e-11
+  dda     torus_unique M=9   |P_generic - P_original|max = 5.6e-17  history rel diff = 1.4e-11
+  dsgd    torus_unique M=25  |P_generic - P_original|max = 5.6e-17  history rel diff = 1.3e-12
+  dat_sgd torus_unique M=25  |P_generic - P_original|max = 5.6e-17  history rel diff = 1.3e-12
+  dda     torus_unique M=25  |P_generic - P_original|max = 5.6e-17  history rel diff = 4.5e-12
+PART C: worst history relative difference 9.40e-11 (round-off only: matrix product vs np.roll)
+PART B: full 10^5-round runs vs archived final errors (paper hyperparameters)
+  dsgd         ring         M=4   s2=1    z2=10   seed=0 eta=0.0001  B=None  demo=4.148141e-05 archive=4.148141e-05 rel diff=4.6e-14 (4.3s)
+  dsgd         ring         M=9   s2=10   z2=1    seed=2 eta=0.0001  B=None  demo=2.080613e-04 archive=2.080613e-04 rel diff=3.1e-14 (4.8s)
+  dsgd         ring         M=25  s2=1    z2=1    seed=0 eta=0.0001  B=None  demo=6.781969e-03 archive=6.781969e-03 rel diff=1.2e-15 (5.9s)
+  dsgd         ring         M=100 s2=1    z2=1    seed=1 eta=0.0001  B=None  demo=4.234263e-02 archive=4.234263e-02 rel diff=0.0e+00 (12.0s)
+  dsgd         torus_unique M=25  s2=1    z2=1    seed=1 eta=0.0001  B=None  demo=5.685375e-05 archive=5.685375e-05 rel diff=2.6e-14 (7.6s)
+  dsgd         torus_unique M=49  s2=1    z2=10   seed=0 eta=0.0001  B=None  demo=1.174434e-03 archive=1.174434e-03 rel diff=5.5e-16 (9.6s)
+  dsgd         torus_unique M=100 s2=10   z2=10   seed=2 eta=0.0001  B=None  demo=3.602773e-03 archive=3.602773e-03 rel diff=2.4e-16 (14.2s)
+  dat_sgd      ring         M=4   s2=1    z2=10   seed=0 eta=0.005   B=None  demo=1.769022e-05 archive=1.769022e-05 rel diff=9.8e-13 (5.8s)
+  dat_sgd      ring         M=9   s2=10   z2=1    seed=2 eta=0.001   B=None  demo=3.642064e-05 archive=3.642064e-05 rel diff=2.1e-13 (6.5s)
+  dat_sgd      ring         M=25  s2=1    z2=1    seed=0 eta=0.005   B=None  demo=6.840000e-06 archive=6.840000e-06 rel diff=1.4e-13 (8.2s)
+  dat_sgd      ring         M=100 s2=1    z2=1    seed=1 eta=0.0001  B=None  demo=7.263420e-04 archive=7.263420e-04 rel diff=2.7e-15 (14.2s)
+  dat_sgd      torus_unique M=25  s2=1    z2=1    seed=1 eta=0.01    B=None  demo=3.270516e-06 archive=3.270516e-06 rel diff=8.3e-13 (10.0s)
+  dat_sgd      torus_unique M=49  s2=1    z2=10   seed=0 eta=0.01    B=None  demo=1.541647e-06 archive=1.541647e-06 rel diff=1.8e-13 (11.9s)
+  dat_sgd      torus_unique M=100 s2=10   z2=10   seed=2 eta=0.005   B=None  demo=3.762601e-06 archive=3.762601e-06 rel diff=2.4e-13 (13.9s)
+  dda_constant ring         M=4   s2=1    z2=10   seed=0 eta=0.0005  B=500   demo=3.689470e-08 archive=3.689470e-08 rel diff=3.4e-10 (0.2s)
+  dda_constant ring         M=9   s2=10   z2=1    seed=2 eta=0.0001  B=250   demo=3.867180e-08 archive=3.867180e-08 rel diff=5.3e-13 (0.3s)
+  dda_constant ring         M=25  s2=1    z2=1    seed=0 eta=0.0001  B=400   demo=1.089527e-09 archive=1.089527e-09 rel diff=3.6e-12 (0.8s)
+  dda_constant ring         M=100 s2=1    z2=1    seed=1 eta=0.001   B=1000  demo=9.195943e-05 archive=9.195943e-05 rel diff=5.7e-13 (3.1s)
+  dda_constant torus_unique M=25  s2=1    z2=1    seed=1 eta=0.0001  B=400   demo=8.020542e-10 archive=8.020542e-10 rel diff=5.4e-12 (0.8s)
+  dda_constant torus_unique M=49  s2=1    z2=10   seed=0 eta=0.0001  B=400   demo=5.352629e-10 archive=5.352629e-10 rel diff=1.4e-11 (1.5s)
+  dda_constant torus_unique M=100 s2=10   z2=10   seed=2 eta=0.0001  B=400   demo=2.870692e-09 archive=2.870692e-09 rel diff=1.2e-12 (3.1s)
+  dda_theorem  ring         M=4   s2=1    z2=10   seed=0 eta=0.001   B=200   demo=6.261302e-07 archive=6.261302e-07 rel diff=1.9e-10 (0.2s)
+  dda_theorem  ring         M=9   s2=10   z2=1    seed=2 eta=0.001   B=400   demo=7.841440e-07 archive=7.841440e-07 rel diff=2.0e-12 (0.3s)
+  dda_theorem  ring         M=25  s2=1    z2=1    seed=0 eta=0.001   B=400   demo=3.474594e-08 archive=3.474594e-08 rel diff=2.4e-12 (0.8s)
+  dda_theorem  ring         M=100 s2=1    z2=1    seed=1 eta=0.001   B=625   demo=9.312473e-07 archive=9.312473e-07 rel diff=1.3e-12 (3.0s)
+  dda_theorem  torus_unique M=25  s2=1    z2=1    seed=1 eta=0.001   B=400   demo=2.049470e-08 archive=2.049470e-08 rel diff=2.4e-11 (0.8s)
+  dda_theorem  torus_unique M=49  s2=1    z2=10   seed=0 eta=0.001   B=400   demo=1.645152e-08 archive=1.645152e-08 rel diff=1.5e-12 (1.5s)
+  dda_theorem  torus_unique M=100 s2=10   z2=10   seed=2 eta=0.001   B=400   demo=5.407432e-08 archive=5.407432e-08 rel diff=1.1e-11 (2.9s)
+PART B: 28 runs, worst relative difference 3.38e-10

@@ -1,0 +1,48 @@
+{
+  "config": {
+    "algorithm": "dsgd",
+    "initialization": "normal_local",
+    "dimension": 50,
+    "iterations": 100000,
+    "workers": [
+      4
+    ],
+    "topologies": [
+      "torus_unique"
+    ],
+    "noise_variances": [
+      1.0,
+      10.0
+    ],
+    "heterogeneity_variances": [
+      1.0,
+      10.0
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0005,
+      0.001,
+      0.005,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "record_points": 300
+  },
+  "algorithm": "DSGD",
+  "paper": "https://arxiv.org/pdf/2506.00961",
+  "python": "3.13.3",
+  "numpy": "2.2.5",
+  "initialization": "normal_local",
+  "evaluated_state": "w",
+  "anytime_weights": null,
+  "variance_convention": "Figure 1 labels: sigma^2, zeta^2",
+  "selection": "minimize mean final error across seeds",
+  "rng": "SeedSequence([seed, workers, dimension]).spawn(3): data, gradient noise, initialization",
+  "jobs": 1
+}

@@ -1,0 +1,76 @@
+{
+  "config": {
+    "algorithm": "dda_sgd",
+    "initialization": "normal",
+    "dimension": 50,
+    "iterations": 100000,
+    "workers": [
+      4,
+      9,
+      25,
+      49,
+      100
+    ],
+    "topologies": [
+      "ring",
+      "torus_unique"
+    ],
+    "noise_variances": [
+      1.0,
+      10.0
+    ],
+    "heterogeneity_variances": [
+      1.0,
+      10.0
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0005,
+      0.001,
+      0.005,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "record_points": 300,
+    "block_lengths": [
+      1,
+      4,
+      16,
+      100,
+      500
+    ],
+    "optimization_momentum": 0.9,
+    "gossip_momentum": 0.9,
+    "gossip_stepsize": 0.5
+  },
+  "dda_audit": {
+    "completed_full_budget_candidates": 1720,
+    "divergent_candidates": 2480,
+    "seed_block_files_checked": 600,
+    "joint_selection_verified": 40
+  },
+  "baseline_audit": {
+    "DSGD": "all saved final outputs and mean-based learning-rate selections verified",
+    "DAT-SGD": "all saved final outputs and mean-based learning-rate selections verified"
+  },
+  "paired_configurations": 40,
+  "dda_lower_error_counts": {
+    "dsgd": 40,
+    "dat": 36
+  },
+  "selected_block_lengths": {
+    "500": 40
+  },
+  "source_config_sha256": {
+    "dda": "e1d246083261c8c4c24b0343ec8925790257aba9bc3b7fe5631fc1409207e4b9",
+    "dsgd": "f8a9817194c98c495cf3f064388a354bc0d39471e4c1be5883789a966fab46f7",
+    "dat": "fe9560dddcab9d346bbfda88b22f3d9a7828aa098a2b9230694efc0789eb7f70"
+  },
+  "verified_macro_trajectories": 18
+}

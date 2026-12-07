@@ -1,0 +1,5 @@
+workers,topology,noise_variance,heterogeneity_variance,learning_rate,mean_final_error,std_final_error,num_seeds,status
+4,torus_unique,1.0,1.0,0.0001,5.795738579976399e-06,3.756720176941772e-07,3,ok
+4,torus_unique,1.0,10.0,0.0001,5.4468777990617446e-05,3.177875721498587e-06,3,ok
+4,torus_unique,10.0,1.0,0.0001,9.051052211180697e-06,9.178954293834049e-07,3,ok
+4,torus_unique,10.0,10.0,0.0001,5.795738579976328e-05,3.7567201769331833e-06,3,ok

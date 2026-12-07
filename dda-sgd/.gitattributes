@@ -1,0 +1,2 @@
+# Preserve archived CSV bytes; Python's CSV writer uses CRLF line endings.
+*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

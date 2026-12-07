@@ -1,0 +1,248 @@
+{
+  "verdict": "partial reproduction; full quantitative match not established",
+  "statistics": {
+    "ring": {
+      "points": 20,
+      "within_factor_two": 20,
+      "median_factor_difference": 1.167886427410991,
+      "min_ratio": 0.5702622754583829,
+      "max_ratio": 1.5773449510610213
+    },
+    "torus": {
+      "points": 20,
+      "within_factor_two": 17,
+      "median_factor_difference": 1.1034829700619673,
+      "min_ratio": 0.3888903147766147,
+      "max_ratio": 1.1034931638164371
+    },
+    "exponential": {
+      "points": 20,
+      "within_factor_two": 4,
+      "median_factor_difference": 7.566953998975567,
+      "min_ratio": 1.37495922177179,
+      "max_ratio": 8.60646485739652
+    }
+  },
+  "published_endpoint_crosscheck_max_relative_difference": 5.094199824973167e-06,
+  "baseline_groups": 60,
+  "baseline_individual_trials": 1260,
+  "diagnostic_static_exponential": [
+    {
+      "workers": 4,
+      "paper_exponential_error": 5.495717279512082e-06,
+      "baseline_one_peer_error": 8.947031959922025e-06,
+      "static_diagnostic_error": 4.544721379622855e-06,
+      "ratio_static_to_paper": 0.8269569099861597
+    },
+    {
+      "workers": 9,
+      "paper_exponential_error": 5.918921159661533e-06,
+      "baseline_one_peer_error": 4.3880155581081885e-05,
+      "static_diagnostic_error": 6.792296110147699e-06,
+      "ratio_static_to_paper": 1.1475564426230858
+    },
+    {
+      "workers": 25,
+      "paper_exponential_error": 9.897867813515977e-06,
+      "baseline_one_peer_error": 7.870098560511723e-05,
+      "static_diagnostic_error": 1.0358359187784262e-05,
+      "ratio_static_to_paper": 1.046524300278032
+    },
+    {
+      "workers": 49,
+      "paper_exponential_error": 1.2857686847767137e-05,
+      "baseline_one_peer_error": 0.00010823684036694678,
+      "static_diagnostic_error": 1.2107719545404887e-05,
+      "ratio_static_to_paper": 0.9416716777098604
+    },
+    {
+      "workers": 100,
+      "paper_exponential_error": 1.5949875743853244e-05,
+      "baseline_one_peer_error": 0.00013332441128399114,
+      "static_diagnostic_error": 1.693881508344014e-05,
+      "ratio_static_to_paper": 1.0620029494567074
+    }
+  ],
+  "static_all_variances": [
+    {
+      "workers": 4,
+      "noise_variance": 1.0,
+      "heterogeneity_variance": 1.0,
+      "paper_error": 5.495717279512082e-06,
+      "measured_static_error": 4.544721379622855e-06,
+      "ratio_static_to_paper": 0.8269569099861597,
+      "relative_difference": 0.17304309001384033
+    },
+    {
+      "workers": 4,
+      "noise_variance": 1.0,
+      "heterogeneity_variance": 10.0,
+      "paper_error": 5.225609069939642e-05,
+      "measured_static_error": 4.215038992085361e-05,
+      "ratio_static_to_paper": 0.8066120017152463,
+      "relative_difference": 0.19338799828475373
+    },
+    {
+      "workers": 4,
+      "noise_variance": 10.0,
+      "heterogeneity_variance": 1.0,
+      "paper_error": 8.541985979980235e-06,
+      "measured_static_error": 7.738544910531222e-06,
+      "ratio_static_to_paper": 0.9059421226712349,
+      "relative_difference": 0.09405787732876514
+    },
+    {
+      "workers": 4,
+      "noise_variance": 10.0,
+      "heterogeneity_variance": 10.0,
+      "paper_error": 5.495722306803992e-05,
+      "measured_static_error": 4.5447213796183184e-05,
+      "ratio_static_to_paper": 0.8269561535144735,
+      "relative_difference": 0.1730438464855265
+    },
+    {
+      "workers": 9,
+      "noise_variance": 1.0,
+      "heterogeneity_variance": 1.0,
+      "paper_error": 5.918921159661533e-06,
+      "measured_static_error": 6.792296110147699e-06,
+      "ratio_static_to_paper": 1.1475564426230858,
+      "relative_difference": 0.14755644262308576
+    },
+    {
+      "workers": 9,
+      "noise_variance": 1.0,
+      "heterogeneity_variance": 10.0,
+      "paper_error": 5.745308576066016e-05,
+      "measured_static_error": 6.645742809099766e-05,
+      "ratio_static_to_paper": 1.1567251299233616,
+      "relative_difference": 0.15672512992336163
+    },
+    {
+      "workers": 9,
+      "noise_variance": 10.0,
+      "heterogeneity_variance": 1.0,
+      "paper_error": 6.82711940889026e-06,
+      "measured_static_error": 7.922044656199628e-06,
+      "ratio_static_to_paper": 1.1603788042557976,
+      "relative_difference": 0.16037880425579765
+    },
+    {
+      "workers": 9,
+      "noise_variance": 10.0,
+      "heterogeneity_variance": 10.0,
+      "paper_error": 5.8192406968877897e-05,
+      "measured_static_error": 6.792296110144851e-05,
+      "ratio_static_to_paper": 1.167213467175789,
+      "relative_difference": 0.167213467175789
+    },
+    {
+      "workers": 25,
+      "noise_variance": 1.0,
+      "heterogeneity_variance": 1.0,
+      "paper_error": 9.897867813515977e-06,
+      "measured_static_error": 1.0358359187784262e-05,
+      "ratio_static_to_paper": 1.046524300278032,
+      "relative_difference": 0.046524300278032005
+    },
+    {
+      "workers": 25,
+      "noise_variance": 1.0,
+      "heterogeneity_variance": 10.0,
+      "paper_error": 0.00012009751161091207,
+      "measured_static_error": 0.0001032759399544185,
+      "ratio_static_to_paper": 0.8599340533300013,
+      "relative_difference": 0.14006594666999872
+    },
+    {
+      "workers": 25,
+      "noise_variance": 10.0,
+      "heterogeneity_variance": 1.0,
+      "paper_error": 1.2379551252099026e-05,
+      "measured_static_error": 1.0723980100618229e-05,
+      "ratio_static_to_paper": 0.8662656571497221,
+      "relative_difference": 0.13373434285027785
+    },
+    {
+      "workers": 25,
+      "noise_variance": 10.0,
+      "heterogeneity_variance": 10.0,
+      "paper_error": 0.00012045040373265859,
+      "measured_static_error": 0.00010358359187782678,
+      "ratio_static_to_paper": 0.8599688225847051,
+      "relative_difference": 0.14003117741529492
+    },
+    {
+      "workers": 49,
+      "noise_variance": 1.0,
+      "heterogeneity_variance": 1.0,
+      "paper_error": 1.2857686847767137e-05,
+      "measured_static_error": 1.2107719545404887e-05,
+      "ratio_static_to_paper": 0.9416716777098604,
+      "relative_difference": 0.05832832229013962
+    },
+    {
+      "workers": 49,
+      "noise_variance": 1.0,
+      "heterogeneity_variance": 10.0,
+      "paper_error": 0.00012837409068624977,
+      "measured_static_error": 0.00012092141214658484,
+      "ratio_static_to_paper": 0.9419456176879218,
+      "relative_difference": 0.05805438231207816
+    },
+    {
+      "workers": 49,
+      "noise_variance": 10.0,
+      "heterogeneity_variance": 1.0,
+      "paper_error": 1.3057579877106248e-05,
+      "measured_static_error": 1.2307507519406252e-05,
+      "ratio_static_to_paper": 0.942556556057138,
+      "relative_difference": 0.05744344394286205
+    },
+    {
+      "workers": 49,
+      "noise_variance": 10.0,
+      "heterogeneity_variance": 10.0,
+      "paper_error": 0.00012857651310200385,
+      "measured_static_error": 0.00012107719545404193,
+      "ratio_static_to_paper": 0.9416742804184426,
+      "relative_difference": 0.05832571958155741
+    },
+    {
+      "workers": 100,
+      "noise_variance": 1.0,
+      "heterogeneity_variance": 1.0,
+      "paper_error": 1.5949875743853244e-05,
+      "measured_static_error": 1.693881508344014e-05,
+      "ratio_static_to_paper": 1.0620029494567074,
+      "relative_difference": 0.06200294945670737
+    },
+    {
+      "workers": 100,
+      "noise_variance": 1.0,
+      "heterogeneity_variance": 10.0,
+      "paper_error": 0.00015487730821397397,
+      "measured_static_error": 0.00016932905652945588,
+      "ratio_static_to_paper": 1.093310947111218,
+      "relative_difference": 0.0933109471112179
+    },
+    {
+      "workers": 100,
+      "noise_variance": 10.0,
+      "heterogeneity_variance": 1.0,
+      "paper_error": 1.562152944244726e-05,
+      "measured_static_error": 1.703001976481841e-05,
+      "ratio_static_to_paper": 1.0901634073385902,
+      "relative_difference": 0.09016340733859018
+    },
+    {
+      "workers": 100,
+      "noise_variance": 10.0,
+      "heterogeneity_variance": 10.0,
+      "paper_error": 0.00015501576787504457,
+      "measured_static_error": 0.0001693881508344014,
+      "ratio_static_to_paper": 1.0927156195551806,
+      "relative_difference": 0.0927156195551806
+    }
+  ]
+}

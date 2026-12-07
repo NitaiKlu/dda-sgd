@@ -1,0 +1,44 @@
+{
+  "python": "3.13.3",
+  "numpy": "2.2.5",
+  "runs": {
+    "paper": {
+      "selected_configurations": 60,
+      "individual_candidates": 1260,
+      "seed_batches": 180,
+      "divergent_candidates": 360,
+      "selected_learning_rates": [
+        "0.0001"
+      ]
+    },
+    "static_exponential_full": {
+      "selected_configurations": 20,
+      "individual_candidates": 420,
+      "seed_batches": 60,
+      "divergent_candidates": 120,
+      "selected_learning_rates": [
+        "0.0001"
+      ]
+    }
+  },
+  "implementation_sha256": {
+    "__init__.py": "e5ce14d09ff8e35b2fea61e105651278d29e3e03df04074027ddd5d4c72add47",
+    "common/topologies.py": "9ce30a751e211f4dff0ef68f9f401de43cc070bf89d76bc1255d980ff74edcc0",
+    "common/__init__.py": "6df9807558527d4992673255f2b11d9552e88d5053879b515f31f48e59e6e70c",
+    "common/dsgd.py": "5e26c4b2c682dc4db8571af2112fcbe126f7f0dde47d4dc907da7ed6cbcfe6fd",
+    "synthetic/run.py": "306f5ff398b1e2fec255fad8ac366f19f44b7afc18f927ac72b1b07994a9fcc2",
+    "synthetic/plot.py": "d55c219ce7f0a51b00c215a544d0b4c79f8bb97381d6007ca435bf3d0d8cb685",
+    "synthetic/extract_reference.py": "54417e727b405f7dae756e2ef2fc2ae89e8dd0a78dff270cf37a7292e35e0418",
+    "synthetic/__init__.py": "4f17b36b3cddf093ac04f237b82d7af0f7fe3b69a573d4ecb79811f565fe34fe",
+    "synthetic/problem.py": "316beeb727b9ce6fe42d8eae45d8d3894bc71c24ca57d13ebd40fa854f564e38",
+    "synthetic/diagnose_exponential.py": "915c656facb56ad18bec1035834bc3db2841653f3b2a8f1157970fe581b8ddd1",
+    "synthetic/compare.py": "ff8f0c7e2317207452f283f65b5b28b70014373c05b31ce3bdedab4ee35218ee",
+    "synthetic/tests/test_synthetic.py": "22cb8645c2048b5416419e8ebd25d7fe4a0e682955fe0bbd01c74a9e33cb7f98"
+  },
+  "published_figure_sha256": {
+    "least_squares_curves_ring.pdf": "94f3e9f7591100c35ff9f7a0fa67149d55f7f01a8fca9e2e86664ca4186db4b9",
+    "least_squares_curves_exponential.pdf": "ea8df52a1fb56f097fef7a9378af42537ec7abc292104dc7cd2eaa10a5fcab42",
+    "least_squares_curves_torus.pdf": "5fc21145e4cb981692f799d42ae8335cc8b4a618b01d8e8e23dfe9f95e45ed46",
+    "plot_n_nodes_ablation.pdf": "fe6ed5a293c21dccf08d83e75e696719615885c01216fef6ccffc429510adf9d"
+  }
+}

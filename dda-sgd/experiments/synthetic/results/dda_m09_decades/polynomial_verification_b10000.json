@@ -1,0 +1,14 @@
+{
+  "protocol": "Full 100000-round explicit recurrence compared to archived polynomial trajectory; M100 ring, seed0, sigma2=zeta2=1, B10000, eta0.001",
+  "source_npz_sha256": "235cdc582b5b9c282c5ca9dd4424d93a791ecb29466f36d437435f9bd1e6f94a",
+  "max_absolute_differences": {
+    "error": 9.831779834712506e-11,
+    "average_error": 9.830358749240986e-11,
+    "consensus": 1.9340085088970227e-12,
+    "excess_loss": 2.41016095969826e-09,
+    "final_parameters": 1.3371526108585385e-12,
+    "final_primal_parameters": 2.384314967684986e-12,
+    "final_dual_parameters": 5.276445946833519e-12,
+    "final_query_parameters": 4.2105763320421374e-12
+  }
+}

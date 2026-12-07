@@ -1,0 +1,42 @@
+{
+  "source": "_local/experiments/synthetic/results/dsgd_local_initialization",
+  "source_config": {
+    "algorithm": "dsgd",
+    "initialization": "normal_local",
+    "dimension": 50,
+    "iterations": 100000,
+    "workers": [
+      4,
+      9,
+      25,
+      49,
+      100
+    ],
+    "topologies": [
+      "ring",
+      "torus_unique",
+      "exponential",
+      "static_exponential"
+    ],
+    "noise_variances": [
+      1.0,
+      10.0
+    ],
+    "heterogeneity_variances": [
+      1.0,
+      10.0
+    ],
+    "learning_rates": [
+      0.0001
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "record_points": 300
+  },
+  "scope": "sigma^2=zeta^2=1; all worker counts and source seeds",
+  "protocol": "continue each saved final state for one complete one-peer cycle; exact gradients with zero added noise in this short tail",
+  "limitation": "The tail is a clock-phase diagnostic, not a replacement for the stochastic baseline or a new rate search"
+}

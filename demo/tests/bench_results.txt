@@ -1,0 +1,6 @@
+default: ring 25, paper setting                      first frame  0.11s  all computed   4.7s  finals {'dsgd': 0.00678197, 'dat_sgd': 6.84e-06, 'dda': 1.08953e-09}
+torus 100, paper setting                             first frame  0.12s  all computed  10.1s  finals {'dsgd': 0.000340317, 'dat_sgd': 1.0099e-06, 'dda': 2.64573e-10}
+ring 100, paper setting (theorem schedule)           first frame  0.12s  all computed   8.5s  finals {'dsgd': 0.041251, 'dat_sgd': 0.000695236, 'dda': 3.62461e-07}
+worst live tuning: complete 25, sigma2=3             first frame  5.23s  all computed   9.4s  finals {'dsgd': 1.5031e-07, 'dat_sgd': 5.24219e-06, 'dda': 3.15069e-09}
+worst borrowed: complete 100, zeta2=3                first frame  0.13s  all computed   8.4s  finals {'dsgd': 1.16614e-08, 'dat_sgd': 1.25142e-06, 'dda': 2.64988e-10}
+worst DDA backend: ring 100, B=10 (explicit gossip)  first frame  0.12s  all computed   8.7s  finals {'dsgd': 0.041251, 'dat_sgd': 0.000695236, 'dda': None}

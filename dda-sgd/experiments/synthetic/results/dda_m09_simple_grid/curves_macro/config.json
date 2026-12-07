@@ -1,0 +1,95 @@
+{
+  "source_config": {
+    "algorithm": "dda_sgd",
+    "initialization": "normal",
+    "dimension": 50,
+    "iterations": 100000,
+    "workers": [
+      4,
+      9,
+      25,
+      49,
+      100
+    ],
+    "topologies": [
+      "ring",
+      "torus_unique"
+    ],
+    "noise_variances": [
+      1.0,
+      10.0
+    ],
+    "heterogeneity_variances": [
+      1.0,
+      10.0
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0005,
+      0.001,
+      0.005,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "record_points": 300,
+    "block_lengths": [
+      1,
+      5,
+      10,
+      50,
+      100,
+      500,
+      1000,
+      5000
+    ],
+    "optimization_momentum": 0.9,
+    "gossip_momentum": 0.9,
+    "gossip_stepsize": 0.5
+  },
+  "groups": [
+    [
+      9,
+      "ring",
+      1.0,
+      1.0
+    ],
+    [
+      9,
+      "torus_unique",
+      1.0,
+      1.0
+    ],
+    [
+      25,
+      "ring",
+      1.0,
+      1.0
+    ],
+    [
+      25,
+      "torus_unique",
+      1.0,
+      1.0
+    ],
+    [
+      100,
+      "ring",
+      1.0,
+      1.0
+    ],
+    [
+      100,
+      "torus_unique",
+      1.0,
+      1.0
+    ]
+  ],
+  "recording": "all original micro checkpoints plus every completed macro block",
+  "protocol": "selected B and rate unchanged; original checkpoints and all four final states verified"
+}

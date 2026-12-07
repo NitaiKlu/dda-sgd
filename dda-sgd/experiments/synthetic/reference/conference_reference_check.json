@@ -1,0 +1,11 @@
+{
+  "figure": "Figure 1",
+  "data_polylines_checked": 24,
+  "maximum_coordinate_difference_points": 0.0,
+  "arxiv_pdf": "paper.pdf",
+  "conference_pdf": "conference-paper.pdf",
+  "pdf_sha256": {
+    "paper.pdf": "b9f13073db2bf000a31ea13c19766fafc67833fb557d8815581777d72793d996",
+    "conference-paper.pdf": "0a614ae075bc309f5ca2021df88d1d4213ab2e00b8b87a64c570205389620700"
+  }
+}

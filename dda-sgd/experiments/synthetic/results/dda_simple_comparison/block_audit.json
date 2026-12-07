@@ -1,0 +1,23 @@
+{
+  "new_grid_audit": {
+    "completed_full_budget_candidates": 3744,
+    "divergent_candidates": 2976,
+    "seed_block_files_checked": 960,
+    "joint_selection_verified": 40
+  },
+  "previous_grid_audit": {
+    "completed_full_budget_candidates": 1720,
+    "divergent_candidates": 2480,
+    "seed_block_files_checked": 600,
+    "joint_selection_verified": 40
+  },
+  "selected_block_lengths": {
+    "500": 36,
+    "1000": 4
+  },
+  "reused_files_checked": 666,
+  "previous_lower_error_count": 0,
+  "new_lower_error_count": 4,
+  "new_beats_dat_count": 40,
+  "new_beats_dsgd_count": 40
+}

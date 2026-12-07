@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDA-SGD live demo</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="title">DDA-SGD</span><span class="subtitle">decentralized SGD, computed live</span></div>
+  <div class="presets" id="presets" aria-label="Quick presets"></div>
+  <div class="caption off" id="caption" role="status" aria-live="polite"></div>
+  <div class="actions">
+    <div class="seg" id="modeSeg" role="group" aria-label="Mode">
+      <button data-mode="story" class="on">Story</button><button data-mode="explore">Explore</button>
+    </div>
+    <button class="btn" id="settingsBtn" title="Settings (E)">⚙ Settings</button>
+    <button class="btn" id="resetBtn" title="Reset (R)">↺ Reset</button>
+    <button class="btn primary" id="playBtn" title="Play / pause (Space)">▶ Play</button>
+  </div>
+</header>
+
+<main>
+  <section class="nets" id="nets"></section>
+  <section class="bottom">
+    <div class="card" id="chartCard">
+      <h3>How far each worker is from the true answer <small>· mean of ‖x<sub>i</sub> − x*‖² over workers, log scale · DDA-SGD measured when each block ends, as in the paper</small></h3>
+      <div style="position:relative;min-height:0"><svg id="chart" role="img" aria-label="Error versus rounds for the three algorithms"></svg><div class="tip" id="tip"></div></div>
+      <div class="progress" id="progress"><span id="roundLabel">round 0 of 100,000</span><div class="bar"><i id="computeBar"></i></div><span id="computeLabel">ready</span></div>
+      <div class="idle" id="idle">
+        <p><b>Same network, same data, same noise.</b><br>Which algorithm gets its workers closest to the answer in 100,000 rounds?</p>
+        <button class="btn primary big" id="bigPlay">▶ Play</button>
+        <span class="hint">Every number is computed live by the paper's code on this laptop.</span>
+      </div>
+    </div>
+    <div class="card" id="side">
+      <h3 id="sideTitle">What you are looking at</h3>
+      <div class="side-body" id="sideBody"></div>
+      <div></div>
+    </div>
+  </section>
+
+  <aside class="drawer" id="drawer" aria-label="Settings">
+    <h3>Settings <button class="btn" id="closeDrawer" aria-label="Close settings">✕</button></h3>
+    <h4>Network</h4>
+    <div class="row" id="presetRow"></div>
+    <p class="note" id="presetNote"></p>
+    <h4>Number of workers: <span id="nodesVal"></span></h4>
+    <input type="range" id="nodes" min="4" max="100" step="1" aria-label="Number of workers">
+    <div class="row" style="margin-top:.4em">
+      <button class="chip" id="editBtn">✎ Edit links</button>
+      <button class="chip" id="restoreBtn">Restore preset</button>
+    </div>
+    <p class="note" id="editNote">Edit links: click a worker, then another, to add or remove the link between them.</p>
+    <h4>Gradient noise σ²</h4>
+    <div class="row" id="sigmaRow"></div>
+    <h4>How different the workers' data is (heterogeneity ζ²)</h4>
+    <div class="row" id="zetaRow"></div>
+    <h4>Random seed</h4>
+    <div class="row" id="seedRow"></div>
+    <h4>DDA-SGD momentum schedule</h4>
+    <div class="row" id="schedRow"></div>
+    <details id="advanced">
+      <summary>Advanced: DDA-SGD block length B</summary>
+      <div class="row" style="margin-top:.4em"><select id="blockSel" aria-label="Block length"></select></div>
+      <p class="note">B is the minibatch size <i>and</i> the number of gossip rounds per update. Too short: the workers never agree. Too long: too few updates. The paper tunes it; "Auto" uses the tuned value.</p>
+    </details>
+    <h4>Problem readouts</h4>
+    <dl class="readouts" id="readouts"></dl>
+    <div id="planBox" class="note"></div>
+    <details>
+      <summary>Presenter keys</summary>
+      <div class="keys">
+        <kbd>Space</kbd> play/pause · <kbd>R</kbd> reset · <kbd>S</kbd> story/explore · <kbd>E</kbd> settings · <kbd>F</kbd> fullscreen<br>
+        <kbd>1</kbd> ring 25 · <kbd>2</kbd> torus 100 · <kbd>3</kbd> ring 100 · <kbd>4</kbd> torus 9 · <kbd>5</kbd> ring 25, ζ²=10
+      </div>
+    </details>
+    <details>
+      <summary>Notes on fairness</summary>
+      <p class="note">Every method's step size is tuned on this run, on the same grid 10⁻⁶ … 10⁻¹ (wider than the paper's {10⁻⁴, …, 0.1}). Paper settings (ring/torus, 4–100 workers, σ², ζ² ∈ {1, 10}) use the block length B the paper selected for DDA-SGD (mean of three seeds). DDA-SGD gets more tuning options, as the paper states. Other settings are exploratory: B tuned live on this run (≤25 workers) or borrowed from the nearest paper setting. D-SGD returns its last iterate, DAT-SGD its averaged iterate, DDA-SGD its mixed copy. DAT-SGD sends two vectors per round, the others one.</p>
+    </details>
+  </aside>
+</main>
+
+<footer class="legend">
+  <span class="scale">Worker colour: below average <span class="grad"></span> above average · <b>pale = workers agree</b></span>
+  <span id="badge" class="badge paper">Paper setting</span>
+  <span class="src" id="srcLine"></span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+{
+  "source_config": {
+    "algorithm": "dda_sgd",
+    "initialization": "normal",
+    "dimension": 50,
+    "iterations": 100000,
+    "workers": [
+      4,
+      9,
+      25,
+      49,
+      100
+    ],
+    "topologies": [
+      "ring",
+      "torus_unique"
+    ],
+    "noise_variances": [
+      1.0,
+      10.0
+    ],
+    "heterogeneity_variances": [
+      1.0,
+      10.0
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0005,
+      0.001,
+      0.005,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "record_points": 300,
+    "block_lengths": [
+      1,
+      4,
+      16,
+      100,
+      500
+    ],
+    "optimization_momentum": 0.9,
+    "gossip_momentum": 0.9,
+    "gossip_stepsize": 0.5
+  },
+  "evaluation_seeds": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "groups": [
+    [
+      9,
+      "ring",
+      1.0,
+      1.0
+    ],
+    [
+      9,
+      "torus_unique",
+      1.0,
+      1.0
+    ],
+    [
+      25,
+      "ring",
+      1.0,
+      1.0
+    ],
+    [
+      25,
+      "torus_unique",
+      1.0,
+      1.0
+    ],
+    [
+      100,
+      "ring",
+      1.0,
+      1.0
+    ],
+    [
+      100,
+      "torus_unique",
+      1.0,
+      1.0
+    ]
+  ],
+  "protocol": "all parameters frozen before evaluating fresh data, initialization and noise seeds",
+  "simulation": "explicit gossip recurrence or numerically verified cached static polynomials; backend recorded in new NPZ files",
+  "frozen_parameters": {
+    "dda_sgd": [
+      {
+        "group": [
+          9,
+          "ring",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0005,
+        "block_length": 500
+      },
+      {
+        "group": [
+          9,
+          "torus_unique",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0005,
+        "block_length": 500
+      },
+      {
+        "group": [
+          25,
+          "ring",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0005,
+        "block_length": 500
+      },
+      {
+        "group": [
+          25,
+          "torus_unique",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0005,
+        "block_length": 500
+      },
+      {
+        "group": [
+          100,
+          "ring",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0001,
+        "block_length": 500
+      },
+      {
+        "group": [
+          100,
+          "torus_unique",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0005,
+        "block_length": 500
+      }
+    ],
+    "dsgd": [
+      {
+        "group": [
+          9,
+          "ring",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0001,
+        "block_length": 1
+      },
+      {
+        "group": [
+          9,
+          "torus_unique",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0001,
+        "block_length": 1
+      },
+      {
+        "group": [
+          25,
+          "ring",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0001,
+        "block_length": 1
+      },
+      {
+        "group": [
+          25,
+          "torus_unique",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0001,
+        "block_length": 1
+      },
+      {
+        "group": [
+          100,
+          "ring",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0001,
+        "block_length": 1
+      },
+      {
+        "group": [
+          100,
+          "torus_unique",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0001,
+        "block_length": 1
+      }
+    ],
+    "dat_sgd": [
+      {
+        "group": [
+          9,
+          "ring",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.005,
+        "block_length": 1
+      },
+      {
+        "group": [
+          9,
+          "torus_unique",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.005,
+        "block_length": 1
+      },
+      {
+        "group": [
+          25,
+          "ring",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.005,
+        "block_length": 1
+      },
+      {
+        "group": [
+          25,
+          "torus_unique",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.01,
+        "block_length": 1
+      },
+      {
+        "group": [
+          100,
+          "ring",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.0001,
+        "block_length": 1
+      },
+      {
+        "group": [
+          100,
+          "torus_unique",
+          1.0,
+          1.0
+        ],
+        "learning_rate": 0.01,
+        "block_length": 1
+      }
+    ]
+  },
+  "selection_sha256": "e9ab8de85e910bb59ce0656c54c5f2288e0dea613c8cb0e2c3be31f8ada6afb0"
+}

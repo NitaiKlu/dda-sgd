@@ -1,0 +1,16 @@
+workers,topology,noise_variance,heterogeneity_variance,seed,algorithm,learning_rate,block_length,final_error,trial_file
+100,ring,1.0,1.0,3,dat_sgd,0.0001,1,0.0003540392970058588,trials/dat_sgd_m100_noise1_heterogeneity1_ring_seed3.npz
+100,ring,1.0,1.0,3,dda_sgd,0.001,1000,6.809053539518662e-05,trials/dda_sgd_m100_noise1_heterogeneity1_ring_seed3.npz
+100,ring,1.0,1.0,3,dsgd,0.0001,1,0.03638709094005945,trials/dsgd_m100_noise1_heterogeneity1_ring_seed3.npz
+100,ring,1.0,1.0,4,dat_sgd,0.0001,1,0.0005084485008216908,trials/dat_sgd_m100_noise1_heterogeneity1_ring_seed4.npz
+100,ring,1.0,1.0,4,dda_sgd,0.001,1000,8.592105042198769e-05,trials/dda_sgd_m100_noise1_heterogeneity1_ring_seed4.npz
+100,ring,1.0,1.0,4,dsgd,0.0001,1,0.04350321338207647,trials/dsgd_m100_noise1_heterogeneity1_ring_seed4.npz
+100,ring,1.0,1.0,5,dat_sgd,0.0001,1,0.0006685071192514517,trials/dat_sgd_m100_noise1_heterogeneity1_ring_seed5.npz
+100,ring,1.0,1.0,5,dda_sgd,0.001,1000,9.50125411592357e-05,trials/dda_sgd_m100_noise1_heterogeneity1_ring_seed5.npz
+100,ring,1.0,1.0,5,dsgd,0.0001,1,0.045809771334917926,trials/dsgd_m100_noise1_heterogeneity1_ring_seed5.npz
+100,ring,1.0,1.0,6,dat_sgd,0.0001,1,0.0006333970777339442,trials/dat_sgd_m100_noise1_heterogeneity1_ring_seed6.npz
+100,ring,1.0,1.0,6,dda_sgd,0.001,1000,7.934736169874607e-05,trials/dda_sgd_m100_noise1_heterogeneity1_ring_seed6.npz
+100,ring,1.0,1.0,6,dsgd,0.0001,1,0.03893879302933457,trials/dsgd_m100_noise1_heterogeneity1_ring_seed6.npz
+100,ring,1.0,1.0,7,dat_sgd,0.0001,1,0.0007010802807527874,trials/dat_sgd_m100_noise1_heterogeneity1_ring_seed7.npz
+100,ring,1.0,1.0,7,dda_sgd,0.001,1000,8.323886303160158e-05,trials/dda_sgd_m100_noise1_heterogeneity1_ring_seed7.npz
+100,ring,1.0,1.0,7,dsgd,0.0001,1,0.03995590441860604,trials/dsgd_m100_noise1_heterogeneity1_ring_seed7.npz

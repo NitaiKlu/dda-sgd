@@ -1,0 +1,2 @@
+# Only needed to regenerate numerical references from the published vector PDFs.
+pymupdf>=1.24

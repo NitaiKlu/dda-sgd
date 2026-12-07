@@ -1,0 +1,542 @@
+[
+  {
+    "workers": 4,
+    "topology": "ring",
+    "block_length": 1,
+    "spectral_gap": 0.6666666666666665,
+    "gossip_disagreement_operator_norm": 0.6666666666666666,
+    "minimum_polynomial_eigenvalue": 0.3333333333333333,
+    "maximum_polynomial_eigenvalue": 0.6666666666666666
+  },
+  {
+    "workers": 4,
+    "topology": "ring",
+    "block_length": 4,
+    "spectral_gap": 0.6666666666666665,
+    "gossip_disagreement_operator_norm": 0.2611358024691359,
+    "minimum_polynomial_eigenvalue": -0.2611358024691359,
+    "maximum_polynomial_eigenvalue": -0.072320987654321
+  },
+  {
+    "workers": 4,
+    "topology": "ring",
+    "block_length": 16,
+    "spectral_gap": 0.6666666666666665,
+    "gossip_disagreement_operator_norm": 0.016004626138493277,
+    "minimum_polynomial_eigenvalue": -0.016004626138493277,
+    "maximum_polynomial_eigenvalue": -5.836055420899364e-05
+  },
+  {
+    "workers": 4,
+    "topology": "ring",
+    "block_length": 100,
+    "spectral_gap": 0.6666666666666665,
+    "gossip_disagreement_operator_norm": 1.2768400403589295e-13,
+    "minimum_polynomial_eigenvalue": 2.9448496563040883e-27,
+    "maximum_polynomial_eigenvalue": 1.2768400403589295e-13
+  },
+  {
+    "workers": 4,
+    "topology": "ring",
+    "block_length": 500,
+    "spectral_gap": 0.6666666666666665,
+    "gossip_disagreement_operator_norm": 1.2741851957852715e-56,
+    "minimum_polynomial_eigenvalue": 1.7634760405753481e-131,
+    "maximum_polynomial_eigenvalue": 1.2741851957852715e-56
+  },
+  {
+    "workers": 4,
+    "topology": "ring",
+    "block_length": 1000,
+    "spectral_gap": 0.6666666666666665,
+    "gossip_disagreement_operator_norm": 8.06385402208289e-112,
+    "minimum_polynomial_eigenvalue": -8.06385402208289e-112,
+    "maximum_polynomial_eigenvalue": 2.6707640662663265e-262
+  },
+  {
+    "workers": 4,
+    "topology": "torus_unique",
+    "block_length": 1,
+    "spectral_gap": 0.6666666666666665,
+    "gossip_disagreement_operator_norm": 0.6666666666666666,
+    "minimum_polynomial_eigenvalue": 0.3333333333333333,
+    "maximum_polynomial_eigenvalue": 0.6666666666666666
+  },
+  {
+    "workers": 4,
+    "topology": "torus_unique",
+    "block_length": 4,
+    "spectral_gap": 0.6666666666666665,
+    "gossip_disagreement_operator_norm": 0.2611358024691359,
+    "minimum_polynomial_eigenvalue": -0.2611358024691359,
+    "maximum_polynomial_eigenvalue": -0.072320987654321
+  },
+  {
+    "workers": 4,
+    "topology": "torus_unique",
+    "block_length": 16,
+    "spectral_gap": 0.6666666666666665,
+    "gossip_disagreement_operator_norm": 0.016004626138493277,
+    "minimum_polynomial_eigenvalue": -0.016004626138493277,
+    "maximum_polynomial_eigenvalue": -5.836055420899364e-05
+  },
+  {
+    "workers": 4,
+    "topology": "torus_unique",
+    "block_length": 100,
+    "spectral_gap": 0.6666666666666665,
+    "gossip_disagreement_operator_norm": 1.2768400403589295e-13,
+    "minimum_polynomial_eigenvalue": 2.9448496563040883e-27,
+    "maximum_polynomial_eigenvalue": 1.2768400403589295e-13
+  },
+  {
+    "workers": 4,
+    "topology": "torus_unique",
+    "block_length": 500,
+    "spectral_gap": 0.6666666666666665,
+    "gossip_disagreement_operator_norm": 1.2741851957852715e-56,
+    "minimum_polynomial_eigenvalue": 1.7634760405753481e-131,
+    "maximum_polynomial_eigenvalue": 1.2741851957852715e-56
+  },
+  {
+    "workers": 4,
+    "topology": "torus_unique",
+    "block_length": 1000,
+    "spectral_gap": 0.6666666666666665,
+    "gossip_disagreement_operator_norm": 8.06385402208289e-112,
+    "minimum_polynomial_eigenvalue": -8.06385402208289e-112,
+    "maximum_polynomial_eigenvalue": 2.6707640662663265e-262
+  },
+  {
+    "workers": 9,
+    "topology": "ring",
+    "block_length": 1,
+    "spectral_gap": 0.15597037125401458,
+    "gossip_disagreement_operator_norm": 0.9220148143729926,
+    "minimum_polynomial_eigenvalue": 0.3534357930713637,
+    "maximum_polynomial_eigenvalue": 0.9220148143729926
+  },
+  {
+    "workers": 9,
+    "topology": "ring",
+    "block_length": 4,
+    "spectral_gap": 0.15597037125401458,
+    "gossip_disagreement_operator_norm": 0.4182519907493767,
+    "minimum_polynomial_eigenvalue": -0.22113816977134076,
+    "maximum_polynomial_eigenvalue": 0.4182519907493767
+  },
+  {
+    "workers": 9,
+    "topology": "ring",
+    "block_length": 16,
+    "spectral_gap": 0.15597037125401458,
+    "gossip_disagreement_operator_norm": 0.09804913790429398,
+    "minimum_polynomial_eigenvalue": -0.09804913790429398,
+    "maximum_polynomial_eigenvalue": 0.0016791253746319948
+  },
+  {
+    "workers": 9,
+    "topology": "ring",
+    "block_length": 100,
+    "spectral_gap": 0.15597037125401458,
+    "gossip_disagreement_operator_norm": 7.276246537383813e-05,
+    "minimum_polynomial_eigenvalue": -7.276246537383813e-05,
+    "maximum_polynomial_eigenvalue": 7.537880037295606e-26
+  },
+  {
+    "workers": 9,
+    "topology": "ring",
+    "block_length": 500,
+    "spectral_gap": 0.15597037125401458,
+    "gossip_disagreement_operator_norm": 4.351929194429065e-21,
+    "minimum_polynomial_eigenvalue": -1.4763824997173053e-87,
+    "maximum_polynomial_eigenvalue": 4.351929194429065e-21
+  },
+  {
+    "workers": 9,
+    "topology": "ring",
+    "block_length": 1000,
+    "spectral_gap": 0.15597037125401458,
+    "gossip_disagreement_operator_norm": 1.180707718032513e-43,
+    "minimum_polynomial_eigenvalue": -1.321417795395123e-93,
+    "maximum_polynomial_eigenvalue": 1.180707718032513e-43
+  },
+  {
+    "workers": 9,
+    "topology": "torus_unique",
+    "block_length": 1,
+    "spectral_gap": 0.5999999999999996,
+    "gossip_disagreement_operator_norm": 0.7000000000000001,
+    "minimum_polynomial_eigenvalue": 0.3999999999999999,
+    "maximum_polynomial_eigenvalue": 0.7000000000000001
+  },
+  {
+    "workers": 9,
+    "topology": "torus_unique",
+    "block_length": 4,
+    "spectral_gap": 0.5999999999999996,
+    "gossip_disagreement_operator_norm": 0.24372110000000027,
+    "minimum_polynomial_eigenvalue": -0.24372110000000027,
+    "maximum_polynomial_eigenvalue": -0.12162559999999999
+  },
+  {
+    "workers": 9,
+    "topology": "torus_unique",
+    "block_length": 16,
+    "spectral_gap": 0.5999999999999996,
+    "gossip_disagreement_operator_norm": 0.024026580378509275,
+    "minimum_polynomial_eigenvalue": -0.024026580378509275,
+    "maximum_polynomial_eigenvalue": 5.963148848608718e-06
+  },
+  {
+    "workers": 9,
+    "topology": "torus_unique",
+    "block_length": 100,
+    "spectral_gap": 0.5999999999999996,
+    "gossip_disagreement_operator_norm": 4.0316961142373e-11,
+    "minimum_polynomial_eigenvalue": 5.779928035663616e-23,
+    "maximum_polynomial_eigenvalue": 4.0316961142373e-11
+  },
+  {
+    "workers": 9,
+    "topology": "torus_unique",
+    "block_length": 500,
+    "spectral_gap": 0.5999999999999996,
+    "gossip_disagreement_operator_norm": 6.44974947541992e-51,
+    "minimum_polynomial_eigenvalue": -1.0242884578876258e-111,
+    "maximum_polynomial_eigenvalue": 6.44974947541992e-51
+  },
+  {
+    "workers": 9,
+    "topology": "torus_unique",
+    "block_length": 1000,
+    "spectral_gap": 0.5999999999999996,
+    "gossip_disagreement_operator_norm": 3.828581163246492e-101,
+    "minimum_polynomial_eigenvalue": 7.314167717406307e-223,
+    "maximum_polynomial_eigenvalue": 3.828581163246492e-101
+  },
+  {
+    "workers": 25,
+    "topology": "ring",
+    "block_length": 1,
+    "spectral_gap": 0.02094455924757943,
+    "gossip_disagreement_operator_norm": 0.9895277203762102,
+    "minimum_polynomial_eigenvalue": 0.3359617662285076,
+    "maximum_polynomial_eigenvalue": 0.9895277203762102
+  },
+  {
+    "workers": 25,
+    "topology": "ring",
+    "block_length": 4,
+    "spectral_gap": 0.02094455924757943,
+    "gossip_disagreement_operator_norm": 0.9076205680207734,
+    "minimum_polynomial_eigenvalue": -0.2611929412299063,
+    "maximum_polynomial_eigenvalue": 0.9076205680207734
+  },
+  {
+    "workers": 25,
+    "topology": "ring",
+    "block_length": 16,
+    "spectral_gap": 0.02094455924757943,
+    "gossip_disagreement_operator_norm": 0.3090028433233641,
+    "minimum_polynomial_eigenvalue": -0.3090028433233641,
+    "maximum_polynomial_eigenvalue": 0.29708397713493434
+  },
+  {
+    "workers": 25,
+    "topology": "ring",
+    "block_length": 100,
+    "spectral_gap": 0.02094455924757943,
+    "gossip_disagreement_operator_norm": 0.0014062415567006686,
+    "minimum_polynomial_eigenvalue": -0.0014062415567006686,
+    "maximum_polynomial_eigenvalue": 0.0005125355246321839
+  },
+  {
+    "workers": 25,
+    "topology": "ring",
+    "block_length": 500,
+    "spectral_gap": 0.02094455924757943,
+    "gossip_disagreement_operator_norm": 2.641197898301002e-13,
+    "minimum_polynomial_eigenvalue": -3.751718122309031e-17,
+    "maximum_polynomial_eigenvalue": 2.641197898301002e-13
+  },
+  {
+    "workers": 25,
+    "topology": "ring",
+    "block_length": 1000,
+    "spectral_gap": 0.02094455924757943,
+    "gossip_disagreement_operator_norm": 6.973416364673903e-26,
+    "minimum_polynomial_eigenvalue": -8.603943975935975e-33,
+    "maximum_polynomial_eigenvalue": 6.973416364673903e-26
+  },
+  {
+    "workers": 25,
+    "topology": "torus_unique",
+    "block_length": 1,
+    "spectral_gap": 0.27639320225002095,
+    "gossip_disagreement_operator_norm": 0.8618033988749895,
+    "minimum_polynomial_eigenvalue": 0.2763932022500207,
+    "maximum_polynomial_eigenvalue": 0.8618033988749895
+  },
+  {
+    "workers": 25,
+    "topology": "torus_unique",
+    "block_length": 4,
+    "spectral_gap": 0.27639320225002095,
+    "gossip_disagreement_operator_norm": 0.2657588652918228,
+    "minimum_polynomial_eigenvalue": -0.2657588652918228,
+    "maximum_polynomial_eigenvalue": 0.1164913652918228
+  },
+  {
+    "workers": 25,
+    "topology": "torus_unique",
+    "block_length": 16,
+    "spectral_gap": 0.27639320225002095,
+    "gossip_disagreement_operator_norm": 0.12286907459516717,
+    "minimum_polynomial_eigenvalue": -0.02506738456494497,
+    "maximum_polynomial_eigenvalue": 0.12286907459516717
+  },
+  {
+    "workers": 25,
+    "topology": "torus_unique",
+    "block_length": 100,
+    "spectral_gap": 0.27639320225002095,
+    "gossip_disagreement_operator_norm": 3.0518651346321452e-06,
+    "minimum_polynomial_eigenvalue": -4.4999463342943726e-18,
+    "maximum_polynomial_eigenvalue": 3.0518651346321452e-06
+  },
+  {
+    "workers": 25,
+    "topology": "torus_unique",
+    "block_length": 500,
+    "spectral_gap": 0.27639320225002095,
+    "gossip_disagreement_operator_norm": 2.6011493540654587e-28,
+    "minimum_polynomial_eigenvalue": -1.476382499717312e-87,
+    "maximum_polynomial_eigenvalue": 2.6011493540654587e-28
+  },
+  {
+    "workers": 25,
+    "topology": "torus_unique",
+    "block_length": 1000,
+    "spectral_gap": 0.27639320225002095,
+    "gossip_disagreement_operator_norm": 6.471441761100385e-56,
+    "minimum_polynomial_eigenvalue": -8.24166306879968e-95,
+    "maximum_polynomial_eigenvalue": 6.471441761100385e-56
+  },
+  {
+    "workers": 49,
+    "topology": "ring",
+    "block_length": 1,
+    "spectral_gap": 0.005473324117835743,
+    "gossip_disagreement_operator_norm": 0.997263337941082,
+    "minimum_polynomial_eigenvalue": 0.33401820241655444,
+    "maximum_polynomial_eigenvalue": 0.997263337941082
+  },
+  {
+    "workers": 49,
+    "topology": "ring",
+    "block_length": 4,
+    "spectral_gap": 0.005473324117835743,
+    "gossip_disagreement_operator_norm": 0.9753999627608445,
+    "minimum_polynomial_eigenvalue": -0.265758254923059,
+    "maximum_polynomial_eigenvalue": 0.9753999627608445
+  },
+  {
+    "workers": 49,
+    "topology": "ring",
+    "block_length": 16,
+    "spectral_gap": 0.005473324117835743,
+    "gossip_disagreement_operator_norm": 0.7780897759800307,
+    "minimum_polynomial_eigenvalue": -0.3088870105707045,
+    "maximum_polynomial_eigenvalue": 0.7780897759800307
+  },
+  {
+    "workers": 49,
+    "topology": "ring",
+    "block_length": 100,
+    "spectral_gap": 0.005473324117835743,
+    "gossip_disagreement_operator_norm": 0.030263640070238258,
+    "minimum_polynomial_eigenvalue": -0.00211874105635452,
+    "maximum_polynomial_eigenvalue": 0.030263640070238258
+  },
+  {
+    "workers": 49,
+    "topology": "ring",
+    "block_length": 500,
+    "spectral_gap": 0.005473324117835743,
+    "gossip_disagreement_operator_norm": 1.6673945042434677e-10,
+    "minimum_polynomial_eigenvalue": -2.6098429718834154e-15,
+    "maximum_polynomial_eigenvalue": 1.6673945042434677e-10
+  },
+  {
+    "workers": 49,
+    "topology": "ring",
+    "block_length": 1000,
+    "spectral_gap": 0.005473324117835743,
+    "gossip_disagreement_operator_norm": 5.537029403187113e-21,
+    "minimum_polynomial_eigenvalue": -2.2586701662149223e-26,
+    "maximum_polynomial_eigenvalue": 5.537029403187113e-21
+  },
+  {
+    "workers": 49,
+    "topology": "torus_unique",
+    "block_length": 1,
+    "spectral_gap": 0.15060407925650565,
+    "gossip_disagreement_operator_norm": 0.924697960371747,
+    "minimum_polynomial_eigenvalue": 0.23961245283903201,
+    "maximum_polynomial_eigenvalue": 0.924697960371747
+  },
+  {
+    "workers": 49,
+    "topology": "torus_unique",
+    "block_length": 4,
+    "spectral_gap": 0.15060407925650565,
+    "gossip_disagreement_operator_norm": 0.4344499416342396,
+    "minimum_polynomial_eigenvalue": -0.2645078009710305,
+    "maximum_polynomial_eigenvalue": 0.4344499416342396
+  },
+  {
+    "workers": 49,
+    "topology": "torus_unique",
+    "block_length": 16,
+    "spectral_gap": 0.15060407925650565,
+    "gossip_disagreement_operator_norm": 0.11816068428132795,
+    "minimum_polynomial_eigenvalue": -0.11816068428132795,
+    "maximum_polynomial_eigenvalue": 0.1171339391169269
+  },
+  {
+    "workers": 49,
+    "topology": "torus_unique",
+    "block_length": 100,
+    "spectral_gap": 0.15060407925650565,
+    "gossip_disagreement_operator_norm": 4.246867811945879e-05,
+    "minimum_polynomial_eigenvalue": -4.246867811945879e-05,
+    "maximum_polynomial_eigenvalue": 1.8391968419499249e-09
+  },
+  {
+    "workers": 49,
+    "topology": "torus_unique",
+    "block_length": 500,
+    "spectral_gap": 0.15060407925650565,
+    "gossip_disagreement_operator_norm": 3.555235026921547e-21,
+    "minimum_polynomial_eigenvalue": -3.555235026921547e-21,
+    "maximum_polynomial_eigenvalue": 1.2563920787085864e-42
+  },
+  {
+    "workers": 49,
+    "topology": "torus_unique",
+    "block_length": 1000,
+    "spectral_gap": 0.15060407925650565,
+    "gossip_disagreement_operator_norm": 1.2215952652725368e-40,
+    "minimum_polynomial_eigenvalue": -1.2215952652725368e-40,
+    "maximum_polynomial_eigenvalue": 3.562492547226579e-59
+  },
+  {
+    "workers": 100,
+    "topology": "ring",
+    "block_length": 1,
+    "spectral_gap": 0.00131551438115185,
+    "gossip_disagreement_operator_norm": 0.999342242809424,
+    "minimum_polynomial_eigenvalue": 0.3333333333333333,
+    "maximum_polynomial_eigenvalue": 0.999342242809424
+  },
+  {
+    "workers": 100,
+    "topology": "ring",
+    "block_length": 4,
+    "spectral_gap": 0.00131551438115185,
+    "gossip_disagreement_operator_norm": 0.9940574488497551,
+    "minimum_polynomial_eigenvalue": -0.2653553214617993,
+    "maximum_polynomial_eigenvalue": 0.9940574488497551
+  },
+  {
+    "workers": 100,
+    "topology": "ring",
+    "block_length": 16,
+    "spectral_gap": 0.00131551438115185,
+    "gossip_disagreement_operator_norm": 0.9438928673646884,
+    "minimum_polynomial_eigenvalue": -0.30900284332336453,
+    "maximum_polynomial_eigenvalue": 0.9438928673646884
+  },
+  {
+    "workers": 100,
+    "topology": "ring",
+    "block_length": 100,
+    "spectral_gap": 0.00131551438115185,
+    "gossip_disagreement_operator_norm": 0.5324427759742794,
+    "minimum_polynomial_eigenvalue": -0.0014062415566998621,
+    "maximum_polynomial_eigenvalue": 0.5324427759742794
+  },
+  {
+    "workers": 100,
+    "topology": "ring",
+    "block_length": 500,
+    "spectral_gap": 0.00131551438115185,
+    "gossip_disagreement_operator_norm": 0.032356852751129817,
+    "minimum_polynomial_eigenvalue": -6.29728397856356e-13,
+    "maximum_polynomial_eigenvalue": 0.032356852751129817
+  },
+  {
+    "workers": 100,
+    "topology": "ring",
+    "block_length": 1000,
+    "spectral_gap": 0.00131551438115185,
+    "gossip_disagreement_operator_norm": 0.0009762909024018583,
+    "minimum_polynomial_eigenvalue": -3.84144448650689e-27,
+    "maximum_polynomial_eigenvalue": 0.0009762909024018583
+  },
+  {
+    "workers": 100,
+    "topology": "torus_unique",
+    "block_length": 1,
+    "spectral_gap": 0.07639320225002066,
+    "gossip_disagreement_operator_norm": 0.9618033988749896,
+    "minimum_polynomial_eigenvalue": 0.2000000000000001,
+    "maximum_polynomial_eigenvalue": 0.9618033988749896
+  },
+  {
+    "workers": 100,
+    "topology": "torus_unique",
+    "block_length": 4,
+    "spectral_gap": 0.07639320225002066,
+    "gossip_disagreement_operator_norm": 0.6852510826747351,
+    "minimum_polynomial_eigenvalue": -0.2657588652918228,
+    "maximum_polynomial_eigenvalue": 0.6852510826747351
+  },
+  {
+    "workers": 100,
+    "topology": "torus_unique",
+    "block_length": 16,
+    "spectral_gap": 0.07639320225002066,
+    "gossip_disagreement_operator_norm": 0.30410644555605626,
+    "minimum_polynomial_eigenvalue": -0.30410644555605626,
+    "maximum_polynomial_eigenvalue": 0.12286907459516713
+  },
+  {
+    "workers": 100,
+    "topology": "torus_unique",
+    "block_length": 100,
+    "spectral_gap": 0.07639320225002066,
+    "gossip_disagreement_operator_norm": 0.000753179557134898,
+    "minimum_polynomial_eigenvalue": -5.804125035959359e-05,
+    "maximum_polynomial_eigenvalue": 0.000753179557134898
+  },
+  {
+    "workers": 100,
+    "topology": "torus_unique",
+    "block_length": 500,
+    "spectral_gap": 0.07639320225002066,
+    "gossip_disagreement_operator_norm": 2.133897205871919e-16,
+    "minimum_polynomial_eigenvalue": -3.883787442227902e-45,
+    "maximum_polynomial_eigenvalue": 2.133897205871919e-16
+  },
+  {
+    "workers": 100,
+    "topology": "torus_unique",
+    "block_length": 1000,
+    "spectral_gap": 0.07639320225002066,
+    "gossip_disagreement_operator_norm": 3.1544562967714536e-32,
+    "minimum_polynomial_eigenvalue": -9.60480303041546e-66,
+    "maximum_polynomial_eigenvalue": 3.1544562967714536e-32
+  }
+]

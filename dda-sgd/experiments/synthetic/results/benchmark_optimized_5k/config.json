@@ -1,0 +1,45 @@
+{
+  "config": {
+    "dimension": 50,
+    "iterations": 5000,
+    "workers": [
+      4,
+      9,
+      25,
+      49,
+      100
+    ],
+    "topologies": [
+      "ring",
+      "torus",
+      "exponential"
+    ],
+    "noise_variances": [
+      1.0
+    ],
+    "heterogeneity_variances": [
+      1.0
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0005,
+      0.001,
+      0.005,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "seeds": [
+      0
+    ],
+    "record_points": 300
+  },
+  "algorithm": "DSGD",
+  "paper": "https://arxiv.org/pdf/2506.00961",
+  "python": "3.13.3",
+  "numpy": "2.2.5",
+  "initialization": "zeros",
+  "variance_convention": "Figure 1 labels: sigma^2, zeta^2",
+  "selection": "one learning rate per (M, topology, noise, heterogeneity), minimizing mean final error across seeds",
+  "rng": "SeedSequence([seed, workers, dimension]).spawn(2): data, gradient noise; shared across topologies and rates"
+}

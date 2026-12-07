@@ -1,0 +1,21 @@
+{
+  "main": {
+    "completed_full_budget_candidates": 1720,
+    "divergent_candidates": 2480,
+    "seed_block_files_checked": 600,
+    "joint_selection_verified": 40
+  },
+  "control": {
+    "completed_full_budget_candidates": 459,
+    "divergent_candidates": 171,
+    "seed_block_files_checked": 90,
+    "joint_selection_verified": 6
+  },
+  "boundary": {
+    "completed_full_budget_candidates": 84,
+    "divergent_candidates": 0,
+    "seed_block_files_checked": 12,
+    "joint_selection_verified": 4
+  },
+  "protocol": "separate diagnostics; original grid and selected hyperparameters retained"
+}

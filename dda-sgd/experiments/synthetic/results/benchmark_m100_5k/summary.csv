@@ -1,0 +1,4 @@
+workers,topology,noise_variance,heterogeneity_variance,learning_rate,mean_final_error,std_final_error,num_seeds,status
+100,ring,1.0,1.0,0.0001,0.04124143798914661,0.0,1,ok
+100,torus,1.0,1.0,0.0001,0.0003401888164024689,0.0,1,ok
+100,exponential,1.0,1.0,0.0001,0.00011859568591656137,0.0,1,ok

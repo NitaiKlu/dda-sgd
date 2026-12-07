@@ -1,0 +1,44 @@
+{
+  "config": {
+    "dimension": 50,
+    "iterations": 100000,
+    "workers": [
+      4,
+      9,
+      25,
+      49,
+      100
+    ],
+    "topologies": [
+      "static_exponential"
+    ],
+    "noise_variances": [
+      1.0,
+      10.0
+    ],
+    "heterogeneity_variances": [
+      1.0,
+      10.0
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0005,
+      0.001,
+      0.005,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "record_points": 300
+  },
+  "algorithm": "DSGD",
+  "initialization": "zeros",
+  "diagnostic": "static directed exponential graph; distinct from stated one-peer baseline",
+  "variance_convention": "Figure 1 labels: sigma^2, zeta^2",
+  "jobs": 4
+}

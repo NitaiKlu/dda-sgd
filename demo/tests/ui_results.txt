@@ -1,0 +1,21 @@
+saved 01_idle_story
+saved 02_running_colours
+saved 03_running_slow_motion_block
+saved 04_running_finish_approach
+default (ring 25, story): Play -> results screen in 13.9s
+saved 05_results_ring25
+saved 06_explore_settings_drawer
+saved 07_explore_settings_readouts
+ring 100 (theorem schedule): Play -> results in 13.7s
+saved 08_results_ring100_theorem
+torus 100: Play -> results in 13.7s
+saved 09_results_torus100
+saved 10_explore_random_graph_setup
+saved 11_explore_live_tuning
+random 20 (live tuning, exploratory): Play -> results in 22.3s
+saved 12_results_random20_exploratory
+disconnected graph disables Play: True
+saved 13_explore_disconnected
+saved 14_results_B10_diverged
+reset returns to idle: True
+JS errors: none

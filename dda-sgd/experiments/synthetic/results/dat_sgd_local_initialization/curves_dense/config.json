@@ -1,0 +1,388 @@
+{
+  "source_config": {
+    "algorithm": "dat_sgd",
+    "initialization": "normal_local",
+    "dimension": 50,
+    "iterations": 100000,
+    "workers": [
+      4,
+      9,
+      25,
+      49,
+      100
+    ],
+    "topologies": [
+      "ring",
+      "torus_unique",
+      "exponential",
+      "static_exponential"
+    ],
+    "noise_variances": [
+      1.0,
+      10.0
+    ],
+    "heterogeneity_variances": [
+      1.0,
+      10.0
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0005,
+      0.001,
+      0.005,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "record_points": 300
+  },
+  "record_points": 3000,
+  "workers": [
+    9,
+    25,
+    100
+  ],
+  "selected_rates": [
+    {
+      "workers": "9",
+      "topology": "exponential",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "ring",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "static_exponential",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "torus_unique",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "exponential",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "ring",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.005"
+    },
+    {
+      "workers": "9",
+      "topology": "static_exponential",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "torus_unique",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "exponential",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "ring",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "static_exponential",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "torus_unique",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "exponential",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "ring",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "static_exponential",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "9",
+      "topology": "torus_unique",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "exponential",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "ring",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "static_exponential",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "torus_unique",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "exponential",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "ring",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "static_exponential",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "torus_unique",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "exponential",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "ring",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "static_exponential",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "torus_unique",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "exponential",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "ring",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "static_exponential",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "25",
+      "topology": "torus_unique",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "100",
+      "topology": "exponential",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.005"
+    },
+    {
+      "workers": "100",
+      "topology": "ring",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.0001"
+    },
+    {
+      "workers": "100",
+      "topology": "static_exponential",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.005"
+    },
+    {
+      "workers": "100",
+      "topology": "torus_unique",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.005"
+    },
+    {
+      "workers": "100",
+      "topology": "exponential",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.005"
+    },
+    {
+      "workers": "100",
+      "topology": "ring",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.0001"
+    },
+    {
+      "workers": "100",
+      "topology": "static_exponential",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.005"
+    },
+    {
+      "workers": "100",
+      "topology": "torus_unique",
+      "noise_variance": "1.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.005"
+    },
+    {
+      "workers": "100",
+      "topology": "exponential",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "100",
+      "topology": "ring",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.0001"
+    },
+    {
+      "workers": "100",
+      "topology": "static_exponential",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "100",
+      "topology": "torus_unique",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "1.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "100",
+      "topology": "exponential",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "100",
+      "topology": "ring",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.0001"
+    },
+    {
+      "workers": "100",
+      "topology": "static_exponential",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    },
+    {
+      "workers": "100",
+      "topology": "torus_unique",
+      "noise_variance": "10.0",
+      "heterogeneity_variance": "10.0",
+      "learning_rate": "0.001"
+    }
+  ]
+}

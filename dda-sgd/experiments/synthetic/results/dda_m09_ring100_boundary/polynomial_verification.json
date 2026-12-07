@@ -1,0 +1,19 @@
+{
+  "reference_npz_sha256": "80eafd84c1575333bf167173bf2522d0fab7d159d0c66cbc41c8ee5123bc246e",
+  "learning_rate": 0.001,
+  "block_length": 1000,
+  "iterations": 100000,
+  "workers": 100,
+  "seed": 0,
+  "maximum_absolute_differences": {
+    "error": 2.1316282072803006e-13,
+    "average_error": 2.842170943040401e-14,
+    "consensus": 2.1316282072803006e-13,
+    "excess_loss": 9.094947017729282e-13,
+    "final_parameters": 7.632783294297951e-15,
+    "final_primal_parameters": 1.1723955140041653e-13,
+    "final_dual_parameters": 1.4033219031261979e-13,
+    "final_query_parameters": 1.5959455978986625e-14
+  },
+  "checks": "all saved checkpoints, four metrics, four final states"
+}

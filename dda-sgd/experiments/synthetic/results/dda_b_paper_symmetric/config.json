@@ -1,0 +1,156 @@
+{
+  "config": {
+    "algorithm": "dda_sgd",
+    "initialization": "normal",
+    "dimension": 50,
+    "iterations": 100000,
+    "workers": [
+      4,
+      9,
+      25,
+      49,
+      100
+    ],
+    "topologies": [
+      "ring",
+      "torus_unique"
+    ],
+    "noise_variances": [
+      1.0,
+      10.0
+    ],
+    "heterogeneity_variances": [
+      1.0,
+      10.0
+    ],
+    "learning_rates": [
+      0.0001,
+      0.0005,
+      0.001,
+      0.005,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "record_points": 300,
+    "block_lengths": [
+      1,
+      2,
+      4,
+      5,
+      10,
+      16,
+      20,
+      25,
+      50,
+      100,
+      200,
+      250,
+      400,
+      500,
+      625,
+      1000,
+      1250,
+      2000,
+      2500,
+      5000
+    ],
+    "optimization_momentum": 0.9,
+    "gossip_momentum": 0.9,
+    "gossip_stepsize": 0.5,
+    "momentum_schedule": "paper"
+  },
+  "algorithm": "DDA-SGD (theorem momenta)",
+  "source": "body.tex Algorithm 1",
+  "source_available": false,
+  "source_sha256": null,
+  "code_sha256": {
+    "common/__init__.py": "6df9807558527d4992673255f2b11d9552e88d5053879b515f31f48e59e6e70c",
+    "common/dat_sgd.py": "caf3d15da7be48f7835ea6257d2fe222841f084fa8039701dc9e1a29db421325",
+    "common/dda_sgd.py": "bb92d3d68d77ecc7a0c900ca58c78aafc9d578b3e17bb06e926724cd1e67d780",
+    "common/dsgd.py": "541705bac6e959cd9d8cead1c553cbd70caeecd3b8b3d2dd2b1c4bc684de7b5e",
+    "common/provenance.py": "40793c5525e3c4aec49c67d3b41c5b05180bb65e7db61904f93500f674bd3ffb",
+    "common/topologies.py": "453a633d383692e60294793e14fbf4936e3b65da1f2906bf36ed248031ddf22a",
+    "synthetic/__init__.py": "4f17b36b3cddf093ac04f237b82d7af0f7fe3b69a573d4ecb79811f565fe34fe",
+    "synthetic/build_share_bundle.py": "2948ac2889c89f28a886aa3000a5b4bdb8d6f360ce5ad0425c9bc3f88bfe66d5",
+    "synthetic/check_phase.py": "918c02de4700c1536f9082324a2c476cd692b24e41f9221bbf4b3c092827930e",
+    "synthetic/check_reference_versions.py": "6bf8b2d83d7ebcde44e878101ca3a692a9773c3ec7bc7db8b665fee4513e4f5a",
+    "synthetic/compare.py": "d86904cbd8a235333a5f15dc6ca792e5e52295cca6d88783a91497eaad8f4831",
+    "synthetic/compare_algorithms.py": "883b47c5f90de5e6effefeb6a0dc6b790b60aee363f35002ef163e8fe2f3a5d5",
+    "synthetic/compare_dda.py": "4d3b062a5c05d9d6ffc0376bea2ac912bca8c69bfb43244af540c13a1b0ee992",
+    "synthetic/dda_run.py": "e0e20d3b9ec84d4776f4d2e22c500487c5c98c83cf885fa150266936d7853db4",
+    "synthetic/diagnose_exponential.py": "915c656facb56ad18bec1035834bc3db2841653f3b2a8f1157970fe581b8ddd1",
+    "synthetic/extract_reference.py": "1d1f97a39e2c9ba9d3531bd17a1d33add65412aa7732a8249bf4ef4932195e8b",
+    "synthetic/investigate_reproduction.py": "8e97eb7b0ee60bb7ef500e788e423ae75b39ecbc3fdde23f42116f2ca1f45225",
+    "synthetic/plot.py": "8e1ec87691a063a076c671a48462a92ec9607d42a1f8cdcbbb7a21fde8693956",
+    "synthetic/problem.py": "316beeb727b9ce6fe42d8eae45d8d3894bc71c24ca57d13ebd40fa854f564e38",
+    "synthetic/record_dda_curves.py": "34e7273af20528360e30c9e92be767eb79e59dfc5cfb7b2d5e7ea30f140c4cde",
+    "synthetic/record_selected.py": "8415f7256b4c5a71f84de498a948cd662db56ba82da19942bd7c7f2462a837db",
+    "synthetic/report_algorithm_comparison.py": "3c3d65cdee110dd4cf434d692a41fa064ee74d4669f05fdaf74a25dc5e682e08",
+    "synthetic/report_b_sensitivity.py": "9892b305b152da4d1e9c3e76044a72f0c6f6cc8dabd9e1bb0df9eb34ed426ee9",
+    "synthetic/report_dda_blocks.py": "bef1f94058fc2aaa68779bea2c2dd6848fe623a816fd261d40e147f3fe81019d",
+    "synthetic/report_dda_diagnostics.py": "0dc1710af21c39081474f6684082a5383af803716778ff0d9e17c3532aae7425",
+    "synthetic/run.py": "9c4baf07a3f09cca214f33478b57bcfff652632b5743df8cb3ff600fe330a44a",
+    "synthetic/stationary_graphs.py": "e2e27336a9fc4ca6279d08bf3afdbbb47a62336e924cca641bb566afa2254054",
+    "synthetic/validate_dda.py": "eddbc383fcc620d840b5156ba5b8ffba766645f5b08a24124797dbeaeae732aa"
+  },
+  "variant": "theorem momenta \u03b2_g(\u03c1) and m_t=(t-1)/(t+2); step scale is still tuned",
+  "theta": "2/(t+2)",
+  "learning_rate": "effective primal step; dual eta_t = learning_rate / theta_t",
+  "output": "mixed primal X_tilde_T, not the delayed query or temporal average",
+  "budget": "iterations micro-rounds including B charged terminal samples; iterations/B-1 primal updates",
+  "selection": "minimize mean final local error across seeds jointly over B and learning rate",
+  "rng": "SeedSequence([seed, workers, dimension]).spawn(3): data, noise, initialization; chronological noise per micro-round",
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "spectral_gaps": {
+    "ring-M4": {
+      "rho": 0.6666666666666665,
+      "gossip_momentum": 0.26794919243112275
+    },
+    "ring-M9": {
+      "rho": 0.15597037125401458,
+      "gossip_momentum": 0.5634059477803818
+    },
+    "ring-M25": {
+      "rho": 0.02094455924757943,
+      "gossip_momentum": 0.814331877386606
+    },
+    "ring-M49": {
+      "rho": 0.005473324117835743,
+      "gossip_momentum": 0.9005750003866089
+    },
+    "ring-M100": {
+      "rho": 0.001315514381152183,
+      "gossip_momentum": 0.9499890645454792
+    },
+    "torus_unique-M4": {
+      "rho": 0.6666666666666665,
+      "gossip_momentum": 0.26794919243112275
+    },
+    "torus_unique-M9": {
+      "rho": 0.5999999999999996,
+      "gossip_momentum": 0.29222126427095413
+    },
+    "torus_unique-M25": {
+      "rho": 0.27639320225002095,
+      "gossip_momentum": 0.45799370566406367
+    },
+    "torus_unique-M49": {
+      "rho": 0.1506040792565062,
+      "gossip_momentum": 0.5693509881733574
+    },
+    "torus_unique-M100": {
+      "rho": 0.07639320225002066,
+      "gossip_momentum": 0.67302484760655
+    }
+  },
+  "gossip_backend": "polynomial",
+  "reused_trials": {},
+  "jobs": 4
+}
