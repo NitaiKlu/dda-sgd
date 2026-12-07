@@ -1,0 +1,201 @@
+{
+ "fingerprint": "05bee726e84a5b66",
+ "numpy": "2.0.2",
+ "presets": {
+  "ring-100-sigma1-zeta1-seed0": {
+   "settings": {
+    "preset": "ring",
+    "workers": 100,
+    "sigma2": 1.0,
+    "zeta2": 1.0,
+    "seed": 0,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "ring-100-sigma1-zeta1-seed0.json.gz"
+  },
+  "ring-100-sigma1-zeta1-seed1": {
+   "settings": {
+    "preset": "ring",
+    "workers": 100,
+    "sigma2": 1.0,
+    "zeta2": 1.0,
+    "seed": 1,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "ring-100-sigma1-zeta1-seed1.json.gz"
+  },
+  "ring-100-sigma1-zeta1-seed2": {
+   "settings": {
+    "preset": "ring",
+    "workers": 100,
+    "sigma2": 1.0,
+    "zeta2": 1.0,
+    "seed": 2,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "ring-100-sigma1-zeta1-seed2.json.gz"
+  },
+  "ring-25-sigma1-zeta1-seed0": {
+   "settings": {
+    "preset": "ring",
+    "workers": 25,
+    "sigma2": 1.0,
+    "zeta2": 1.0,
+    "seed": 0,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "ring-25-sigma1-zeta1-seed0.json.gz"
+  },
+  "ring-25-sigma1-zeta1-seed1": {
+   "settings": {
+    "preset": "ring",
+    "workers": 25,
+    "sigma2": 1.0,
+    "zeta2": 1.0,
+    "seed": 1,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "ring-25-sigma1-zeta1-seed1.json.gz"
+  },
+  "ring-25-sigma1-zeta1-seed2": {
+   "settings": {
+    "preset": "ring",
+    "workers": 25,
+    "sigma2": 1.0,
+    "zeta2": 1.0,
+    "seed": 2,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "ring-25-sigma1-zeta1-seed2.json.gz"
+  },
+  "ring-25-sigma1-zeta10-seed0": {
+   "settings": {
+    "preset": "ring",
+    "workers": 25,
+    "sigma2": 1.0,
+    "zeta2": 10.0,
+    "seed": 0,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "ring-25-sigma1-zeta10-seed0.json.gz"
+  },
+  "ring-25-sigma1-zeta10-seed1": {
+   "settings": {
+    "preset": "ring",
+    "workers": 25,
+    "sigma2": 1.0,
+    "zeta2": 10.0,
+    "seed": 1,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "ring-25-sigma1-zeta10-seed1.json.gz"
+  },
+  "ring-25-sigma1-zeta10-seed2": {
+   "settings": {
+    "preset": "ring",
+    "workers": 25,
+    "sigma2": 1.0,
+    "zeta2": 10.0,
+    "seed": 2,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "ring-25-sigma1-zeta10-seed2.json.gz"
+  },
+  "torus-100-sigma1-zeta1-seed0": {
+   "settings": {
+    "preset": "torus",
+    "workers": 100,
+    "sigma2": 1.0,
+    "zeta2": 1.0,
+    "seed": 0,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "torus-100-sigma1-zeta1-seed0.json.gz"
+  },
+  "torus-100-sigma1-zeta1-seed1": {
+   "settings": {
+    "preset": "torus",
+    "workers": 100,
+    "sigma2": 1.0,
+    "zeta2": 1.0,
+    "seed": 1,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "torus-100-sigma1-zeta1-seed1.json.gz"
+  },
+  "torus-100-sigma1-zeta1-seed2": {
+   "settings": {
+    "preset": "torus",
+    "workers": 100,
+    "sigma2": 1.0,
+    "zeta2": 1.0,
+    "seed": 2,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "torus-100-sigma1-zeta1-seed2.json.gz"
+  },
+  "torus-9-sigma1-zeta1-seed0": {
+   "settings": {
+    "preset": "torus",
+    "workers": 9,
+    "sigma2": 1.0,
+    "zeta2": 1.0,
+    "seed": 0,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "torus-9-sigma1-zeta1-seed0.json.gz"
+  },
+  "torus-9-sigma1-zeta1-seed1": {
+   "settings": {
+    "preset": "torus",
+    "workers": 9,
+    "sigma2": 1.0,
+    "zeta2": 1.0,
+    "seed": 1,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "torus-9-sigma1-zeta1-seed1.json.gz"
+  },
+  "torus-9-sigma1-zeta1-seed2": {
+   "settings": {
+    "preset": "torus",
+    "workers": 9,
+    "sigma2": 1.0,
+    "zeta2": 1.0,
+    "seed": 2,
+    "schedule": "auto",
+    "block": "auto",
+    "edited": false
+   },
+   "file": "torus-9-sigma1-zeta1-seed2.json.gz"
+  }
+ }
+}

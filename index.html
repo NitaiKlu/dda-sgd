@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDA-SGD · Near-Optimal Decentralized Stochastic Convex Optimization over Networks</title>
+<meta name="description" content="DDA-SGD keeps the centralized O(1/√N) rate of stochastic convex optimization with up to √ρ·N^{3/4} workers on a gossip network, which is optimal up to logarithmic factors. NeurIPS 2026.">
+<meta property="og:title" content="Near-Optimal Decentralized Stochastic Convex Optimization over Networks">
+<meta property="og:description" content="DDA-SGD: decentralized SGD that keeps the centralized rate with up to √ρ·N^{3/4} workers. NeurIPS 2026. Paper, code and an interactive demo.">
+<meta property="og:image" content="site/img/final_error.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="site/style.css?v=4">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="venue">NeurIPS 2026</p>
+    <h1>Near-Optimal Decentralized Stochastic Convex Optimization over Networks</h1>
+    <p class="authors">
+      <a href="https://www.linkedin.com/in/nitai-kluger-71696b220/">Nitai Kluger</a><sup>1*</sup>,
+      <a href="https://www.linkedin.com/in/amit-attia-295277288/">Amit Attia</a><sup>1*</sup>,
+      <a href="https://tomerkoren.github.io/">Tomer Koren</a><sup>1,2</sup>
+    </p>
+    <p class="affil"><sup>1</sup>Tel Aviv University &nbsp;·&nbsp; <sup>2</sup>Google Research &nbsp;·&nbsp; <sup>*</sup>Equal contribution</p>
+    <nav class="links" aria-label="Paper links">
+      <a class="btn primary" href="https://arxiv.org/abs/2606.04757">Paper (arXiv)</a>
+      <a class="btn" href="https://neurips.cc/virtual/2026/loc/paris/poster/149643">NeurIPS 2026</a>
+      <a class="btn" href="https://github.com/NitaiKlu/dda-sgd">Code</a>
+      <a class="btn" href="poster.png">Poster</a>
+      <a class="btn" href="#cite">Cite</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap tldr" aria-label="Summary">
+  <p><b>TL;DR.</b> Accelerating both the optimization and the gossip, via a one-step-delayed query, lets
+  decentralized SGD keep the centralized \(O(1/\sqrt{N})\) rate with up to \(\sqrt{\rho}\,N^{3/4}\) workers
+  (\(\rho\) = network spectral gap; previously \(\rho\sqrt{N}\)). We prove this is optimal up to logarithmic factors.</p>
+  <div class="compare">
+    <div class="tile"><span class="lbl">Best previous guarantee</span><span class="big">\(M \lesssim \rho\sqrt{N}\)</span></div>
+    <div class="tile ours"><span class="lbl">DDA-SGD (ours)</span><span class="big">\(M \lesssim \sqrt{\rho}\,N^{3/4}\)</span><span class="sub">matching lower bound, up to logs</span></div>
+  </div>
+</section>
+
+<section class="demo-band" id="demo">
+  <div class="wide demo-head">
+    <span class="live"><i class="pulse" aria-hidden="true"></i>Live demo · interactive, runs in your browser</span>
+    <h2>Watch the three algorithms race</h2>
+    <p>D-SGD, DAT-SGD and DDA-SGD on the same network, with the same data and the same gradient noise, for the same
+    budget of 100,000 communication rounds. Each dot is a worker; its colour shows how far its model is from the
+    group average (pale = the workers agree). Every thin line in the chart is one step size tried; the best run of
+    each method is replayed in bold.</p>
+    <ol class="howto">
+      <li><b>Press Play</b> inside the demo (or <kbd>Space</kbd>)</li>
+      <li><kbd>1</kbd>–<kbd>5</kbd> switch networks: rings and tori with 9 to 100 workers</li>
+      <li>Hover the chart to read off the errors</li>
+    </ol>
+  </div>
+  <div class="wide">
+    <div class="demo-window">
+      <div class="demo-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="demo-title">DDA-SGD demo — click inside, then press Play</span>
+        <a class="demo-open" href="demo/web/" target="_blank" rel="noopener">Open full screen ↗</a>
+      </div>
+      <div class="demo-frame">
+        <iframe src="demo/web/" title="Interactive DDA-SGD demo" loading="lazy"></iframe>
+      </div>
+    </div>
+    <a class="demo-fallback" href="demo/web/"><img src="site/img/demo.png" alt="The demo: three networks of workers and the error curves of D-SGD, DAT-SGD and DDA-SGD" loading="lazy"><span>Open the interactive demo</span></a>
+    <p class="note">The runs were computed with the paper's code and are replayed here (five networks × three seeds).
+    <a href="https://github.com/NitaiKlu/dda-sgd/tree/main/demo">Run the demo locally</a> to change the network, the
+    noise and the number of workers and compute new runs live.</p>
+  </div>
+</section>
+
+<section class="wrap" id="motivation">
+  <h2>Why it matters</h2>
+  <p>Distributing SGD over \(M\) workers cuts the number of sequential rounds to \(N/M\), ideally at no cost in
+  accuracy. The <b>critical parallelism</b> is the largest \(M\) that still preserves the centralized rate
+  \(O(\sigma R/\sqrt{N})\); with synchronized accelerated minibatching it is \(N^{3/4}\) [5].</p>
+  <p>Synchronizing all workers at every step, through a server or an all-reduce, is itself a bottleneck.
+  Decentralized methods avoid it by gossiping only with neighbours, but then workers hold different copies of
+  the model, and their disagreement <i>biases</i> the gradients, an effect that acceleration is known to
+  amplify [4]. The best decentralized guarantee so far was \(\rho\sqrt{N}\) [3].</p>
+</section>
+
+<section class="wrap" id="setup">
+  <h2>Problem setup</h2>
+  <dl class="setup">
+    <dt>Objective</dt><dd>\(\displaystyle \min_x\; f(x) = \frac1M\sum_{i=1}^M f_i(x)\), each \(f_i\) convex and \(L\)-smooth</dd>
+    <dt>Start</dt><dd>a common \(x_0\) with \(\|x_0 - x^\star\| \le R\)</dd>
+    <dt>Oracle</dt><dd>unbiased stochastic gradients \(G_i(x,\xi)\) of \(\nabla f_i(x)\), with variance at most \(\sigma^2\)</dd>
+    <dt>Heterogeneity</dt><dd>bounded only at the optimum: \(\frac1M\sum_{i}\|\nabla f_i(x^\star)\|^2 \le \zeta_\star^2\)</dd>
+    <dt>Gossip</dt><dd>\(X \mapsto XP\), with \(P\) symmetric, doubly stochastic, spectral gap \(1-\lambda_2(P) \ge \rho\)</dd>
+    <dt>Budget</dt><dd>each round, one gradient and one gossip step per worker; \(N/M\) rounds in total</dd>
+  </dl>
+</section>
+
+<section class="wrap" id="results">
+  <h2>Main results vs. previous work</h2>
+  <table class="results">
+    <thead><tr><th>Method</th><th>Critical parallelism \(M_{\mathrm{crit}}\) (up to logs)</th></tr></thead>
+    <tbody>
+      <tr class="muted"><td>Central server, accelerated</td><td>\(N^{3/4}\)</td></tr>
+      <tr><td>D-SGD [1]</td><td>\(\sqrt{\rho}\,N^{1/4}\) if \(\zeta_\star \approx 0\), else \(\rho\,N^{1/4}\)</td></tr>
+      <tr><td>Gradient tracking [2]</td><td>\(\sqrt{\rho}\,N^{1/4}\)</td></tr>
+      <tr><td>DAT-SGD [3]</td><td>\(\rho\sqrt{N}\)</td></tr>
+      <tr class="ours"><td>DDA-SGD (ours)</td><td>\(\sqrt{\rho}\,N^{3/4}\)</td></tr>
+      <tr class="ours"><td>Lower bound (ours)</td><td>no method exceeds \(\sqrt{\rho}\,N^{3/4}\)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="wrap" id="method">
+  <h2>The method: doubly accelerated DDA-SGD</h2>
+  <p>Each update spends \(B\) rounds. During them every worker averages \(B\) stochastic gradients at a
+  <b>fixed, one-step-delayed query point</b>, while <b>Nesterov-accelerated gossip</b> brings the workers'
+  copies into agreement. The update itself is an <b>accelerated (dual-averaging) step</b>. Because the query is
+  chosen one step ahead, minibatching and gossip run at the same time instead of one after the other.</p>
+  <div class="algo">
+    <p class="algo-title">Algorithm (sketch)</p>
+    <p class="algo-note">Capitals stack the workers' vectors as columns, \(X = [x_1,\dots,x_M]\); worker \(i\) holds column \(i\).</p>
+    <ol>
+      <li><b>Input:</b> \(P\), block length \(B\), momenta \(m_t, \beta_g\), steps \(\theta_t, \eta_t\)</li>
+      <li><b>for</b> \(t = 0, 1, \dots, T\) <b>do</b></li>
+      <li class="i1">gossip starts at the current copies: \(Y^{(-1)} = Y^{(0)} = X_t\)</li>
+      <li class="i1"><b>for</b> \(s = 1,\dots,B\) <b>do</b> <span class="tag">all workers in parallel</span></li>
+      <li class="i2">gradient at the delayed query: \(g_{t,i} \mathrel{+}= \tfrac1B\,G_i(q_{t,i},\xi)\) <span class="tag local">local</span></li>
+      <li class="i2">momentum point: \(V = Y^{(s-1)} + \beta_g\,(Y^{(s-1)} - Y^{(s-2)})\) <span class="tag local">local</span></li>
+      <li class="i2">gossip step: \(Y^{(s)} = \tfrac12 V + \tfrac12 VP\) <span class="tag gossip">gossip</span></li>
+      <li class="i1">mixed copies \(\tilde X_t = Y^{(B)}\); next delayed query \(Q_{t+1} = \tilde X_t + m_t(1+m_{t+1})(\tilde X_t - \tilde X_{t-1})\) <span class="tag local">local</span></li>
+      <li class="i1">update: \(Z_{t+1} = Z_t - \eta_t G_t,\quad X_{t+1} = (1-\theta_t)X_t + \theta_t Z_{t+1}\) <span class="tag local">local</span></li>
+      <li><b>Output:</b> worker \(i\) returns \(\tilde x_{T,i}\), its column of \(\tilde X_T\)</li>
+    </ol>
+    <p class="algo-note">Only multiplying by \(P\) communicates (one message per neighbour); everything else is local.</p>
+  </div>
+</section>
+
+<section class="wrap" id="theory">
+  <h2>Theory</h2>
+  <div class="thm">
+    <p><b>Theorem 1 (upper bound).</b> With \(B = \tilde\Theta(1/\sqrt{\rho})\) gossip rounds per step and Nesterov
+    momenta, every worker \(i\) outputs \(\tilde x_{T,i}\) with</p>
+    <p class="display">\[\mathbb{E}\big[f(\tilde x_{T,i}) - f(x^\star)\big] = \tilde O\!\left(\frac{\sigma R}{\sqrt N} + \frac{L R^2 M^2}{\rho N^2}\right).\]</p>
+    <p class="small"><span class="stat">Statistical term:</span> the centralized rate. <span class="net">Network term:</span>
+    accelerated in both \(N\) and \(\rho\). \(\tilde O\) hides \(\mathrm{polylog}\big(N/\rho,\,(\zeta_\star+\sigma)/LR\big)\)
+    factors, the only place where heterogeneity appears.</p>
+    <p class="conclusion">⟹ the centralized rate \(O(\sigma R/\sqrt N)\) is kept for all \(M \lesssim \sqrt{\rho}\,N^{3/4}\) workers.</p>
+  </div>
+  <div class="thm">
+    <p><b>Theorem 2 (lower bound).</b> On the \(M\)-node path, every deterministic linear-span method after \(S\)
+    gossip rounds has</p>
+    <p class="display">\[f(\bar x_S) - f(x^\star) = \Omega\!\left(L R^2 \min\Big\{1, \frac{1}{\rho S^2}\Big\}\right).\]</p>
+    <p class="small">With \(S = \Theta(N/M)\) this is \(\Omega(LR^2M^2/\rho N^2)\); together with the
+    \(\Omega(\sigma R/\sqrt N)\) statistical limit, Theorem 1 is <b>optimal up to logarithmic factors</b>.
+    The paper also gives a restarted variant for \(\mu\)-strongly convex objectives.</p>
+  </div>
+</section>
+
+<section class="wrap" id="experiments">
+  <h2>Experiments</h2>
+  <p>Least squares (\(d = 50\)) on ring and torus networks with \(M = 4,\dots,100\) workers and \(10^5\) rounds,
+  against D-SGD [1] and DAT-SGD [3]. DDA-SGD has the lowest error in <b>every</b> configuration.</p>
+  <div class="stats">
+    <div class="stat-tile"><span class="big">6× – 1.6·10⁵×</span><span>lower error than DAT-SGD with constant momenta (median 1.6·10³×)</span></div>
+    <div class="stat-tile"><span class="big">12.7× – 7.3·10³×</span><span>lower error than DAT-SGD with the Theorem 1 schedule (median 94×)</span></div>
+    <div class="stat-tile"><span class="big">100×</span><span>lower error on the torus going from 4 to 100 workers (σ² = ζ² = 1)</span></div>
+    <div class="stat-tile"><span class="big">×1.00</span><span>median change in DDA-SGD's error when ζ² grows 10× (D-SGD: ×10)</span></div>
+  </div>
+  <figure>
+    <img src="site/img/final_error.png" alt="Final error versus number of workers for DDA-SGD (constant momenta and theorem schedule), DAT-SGD and D-SGD on ring and torus networks, in four panels for sigma squared and zeta squared in {1, 10}. DDA-SGD with constant momenta is lowest in every panel." loading="lazy">
+    <figcaption>Final error \(\frac1M\sum_i\|x_i - x^\star\|^2\) vs. number of workers \(M\), for \(\sigma^2, \zeta^2 \in \{1, 10\}\); mean of 3 seeds.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" id="cite">
+  <h2>Citation</h2>
+  <div class="bib">
+    <button class="copy" type="button" data-target="bibtex">Copy</button>
+<pre id="bibtex">@misc{kluger2026nearoptimaldecentralizedstochasticconvex,
+  title         = {Near-Optimal Decentralized Stochastic Convex Optimization over Networks},
+  author        = {Nitai Kluger and Amit Attia and Tomer Koren},
+  year          = {2026},
+  eprint        = {2606.04757},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.OC},
+  url           = {https://arxiv.org/abs/2606.04757}
+}</pre>
+  </div>
+</section>
+
+<section class="wrap" id="refs">
+  <h2>References</h2>
+  <ol class="refs">
+    <li>A. Koloskova, N. Loizou, S. Boreiri, M. Jaggi, S. Stich. A unified theory of decentralized SGD with changing topology and local updates. ICML 2020.</li>
+    <li>A. Koloskova, T. Lin, S. Stich. An improved analysis of gradient tracking for decentralized machine learning. NeurIPS 2021.</li>
+    <li>E. Eisen, R. Dorfman, K. Levy. Enhancing parallelism in decentralized stochastic convex optimization. ICML 2025.</li>
+    <li>O. Devolder, F. Glineur, Y. Nesterov. First-order methods of smooth convex optimization with inexact oracle. Mathematical Programming, 2014.</li>
+    <li>O. Dekel, R. Gilad-Bachrach, O. Shamir, L. Xiao. Optimal distributed online prediction using mini-batches. JMLR, 2012.</li>
+  </ol>
+</section>
+
+<section class="wrap" id="ack">
+  <h2>Acknowledgements</h2>
+  <p class="small">This project has received funding from the European Research Council (ERC) under the European
+  Union's Horizon 2020 research and innovation program (grant agreement No. 101078075). Views and opinions
+  expressed are however those of the author(s) only and do not necessarily reflect those of the European Union
+  or the European Research Council. Neither the European Union nor the granting authority can be held
+  responsible for them. This work received additional support from the Israel Science Foundation (ISF, grant
+  numbers 2549/19 and 3174/23), from the Council for Higher Education in Israel under a Moonshot Project, a
+  grant from the Tel Aviv University Center for AI and Data Science (TAD), from the Len Blavatnik and the
+  Blavatnik Family foundation, and a fellowship from the Israeli Council for Higher Education.</p>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p><a href="https://arxiv.org/abs/2606.04757">arXiv</a> · <a href="https://neurips.cc/virtual/2026/loc/paris/poster/149643">NeurIPS 2026</a> ·
+  <a href="https://github.com/NitaiKlu/dda-sgd">GitHub</a> · Code released under the MIT license.</p>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="site/page.js?v=2"></script>
+</body>
+</html>

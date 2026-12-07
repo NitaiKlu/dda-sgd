@@ -37,18 +37,21 @@ from workers import Pool  # noqa: E402
 POOL: Pool | None = None
 
 # The page's preset keys 1-5 (web/app.js PRESETS). Their runs are deterministic, so their
-# results are stored on disk (server/cache/) and Play on a preset replays them at once.
+# results are stored in web/data/presets/ (one .json.gz per preset and seed, plus
+# manifest.json) and Play on a preset replays them at once. The same files let the page run
+# without this server (e.g. on GitHub Pages): it then replays only these presets.
 # Missing presets are tuned in the background at startup on all worker processes; a
 # visitor's own Play always goes first (the warm-up job resumes when the pool is idle).
-# Every stored file sits in a folder named after a fingerprint of the code and data that
-# produce the numbers; any change there makes the old files stale and they are deleted.
+# The manifest records a fingerprint of the code and data that produce the numbers; if it
+# does not match the running code, every preset is recomputed and overwritten.
 PRESETS = [dict(preset="ring", workers=25, sigma2=1.0, zeta2=1.0), dict(preset="torus", workers=100, sigma2=1.0, zeta2=1.0),
            dict(preset="ring", workers=100, sigma2=1.0, zeta2=1.0), dict(preset="torus", workers=9, sigma2=1.0, zeta2=1.0),
            dict(preset="ring", workers=25, sigma2=1.0, zeta2=10.0)]
 WARM_SEEDS = (0, 1, 2)
-CACHE_ROOT = SERVER_DIR / "cache"
-MEMORY: dict[str, dict] = {}          # recently loaded results (a few, ~1-3 MB each)
-CACHE_LOCK = threading.Lock()
+STORE = WEB_DIR / "data" / "presets"
+MANIFEST = STORE / "manifest.json"
+MEMORY: dict[str, dict] = {}          # recently loaded results (a few, ~0.1-1 MB each)
+STORE_LOCK = threading.Lock()
 WARM = {"done": 0, "total": len(PRESETS) * len(WARM_SEEDS), "current": None, "computed": 0}
 
 
@@ -68,64 +71,87 @@ def fingerprint() -> str:
     return digest.hexdigest()[:16]
 
 
-def cache_file(key: str) -> Path:
-    import hashlib
-    return CACHE_ROOT / fingerprint() / (hashlib.sha256(key.encode()).hexdigest()[:20] + ".json.gz")
-
-
-def prune_stale_cache():
-    import shutil
-    if CACHE_ROOT.is_dir():
-        for folder in CACHE_ROOT.iterdir():
-            if folder.is_dir() and folder.name != fingerprint():
-                shutil.rmtree(folder, ignore_errors=True)
-
-
-def cache_get(key: str):
-    with CACHE_LOCK:
-        if key in MEMORY:
-            return MEMORY[key]
-    path = cache_file(key)
-    if not path.is_file():
+def preset_name(s: dict):
+    """File stem for a stored preset run, or None if these settings are not a stored preset."""
+    if s["edited"] or s["schedule"] != "auto" or s["block"] != "auto" or s["seed"] not in WARM_SEEDS:
         return None
+    if not any(all(s[k] == v for k, v in spec.items()) for spec in PRESETS):
+        return None
+    return f"{s['preset']}-{s['workers']}-sigma{s['sigma2']:g}-zeta{s['zeta2']:g}-seed{s['seed']}"
+
+
+def read_manifest() -> dict:
+    try:
+        manifest = json.loads(MANIFEST.read_text())
+    except Exception:
+        manifest = {}
+    if manifest.get("fingerprint") != fingerprint():
+        manifest = {"fingerprint": fingerprint(), "numpy": np.__version__, "presets": {}}
+    return manifest
+
+
+def stored(s: dict) -> bool:
+    name = preset_name(s)
+    return bool(name) and name in read_manifest()["presets"] and (STORE / f"{name}.json.gz").is_file()
+
+
+def store_get(s: dict):
+    name = preset_name(s)
+    if not name or not stored(s):
+        return None
+    with STORE_LOCK:
+        if name in MEMORY:
+            return MEMORY[name]
     import gzip
     try:
-        stored = json.loads(gzip.decompress(path.read_bytes()))
-    except Exception:  # damaged file: ignore it, it will be recomputed
+        record = json.loads(gzip.decompress((STORE / f"{name}.json.gz").read_bytes()))
+    except Exception:  # damaged file: ignore it; the warm-up recomputes it next start
         return None
-    if stored.get("key") != key:
-        return None
-    with CACHE_LOCK:
-        MEMORY[key] = stored["data"]
+    with STORE_LOCK:
+        MEMORY[name] = record["data"]
         while len(MEMORY) > 6:
             MEMORY.pop(next(iter(MEMORY)))
-    return stored["data"]
+    return record["data"]
 
 
-def cache_put(key: str, data: dict):
+def store_put(s: dict, plan: dict, data: dict):
     import gzip
-    path = cache_file(key)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(".tmp")
-    temporary.write_bytes(gzip.compress(json.dumps({"key": key, "data": data}, separators=(",", ":")).encode(), 6))
-    temporary.replace(path)
+    name = preset_name(s)
+    info = {k: v for k, v in inspect(s).items() if k not in ("cached", "warm")}
+    record = {"settings": {k: s[k] for k in ("preset", "workers", "sigma2", "zeta2", "seed", "schedule", "block", "edited")},
+              "fingerprint": fingerprint(), "info": info, "plan": jsonable(plan), "data": data}
+    STORE.mkdir(parents=True, exist_ok=True)
+    temporary = STORE / f"{name}.tmp"
+    temporary.write_bytes(gzip.compress(json.dumps(record, separators=(",", ":"), allow_nan=False).encode(), 9))
+    with STORE_LOCK:
+        temporary.replace(STORE / f"{name}.json.gz")
+        manifest = read_manifest()
+        manifest["presets"][name] = {"settings": record["settings"], "file": f"{name}.json.gz"}
+        manifest["presets"] = dict(sorted(manifest["presets"].items()))
+        MANIFEST.write_text(json.dumps(manifest, indent=1))
 
 
-def cache_key(s: dict) -> str:
-    key = {k: s[k] for k in ("preset", "workers", "edited", "sigma2", "zeta2", "seed", "schedule", "block")}
-    if s["edited"] or s["preset"] not in graphs.PAPER_PRESETS:  # unedited ring/torus ignore the edge list
-        key["edges"] = s["edges"]
-    return json.dumps(key, sort_keys=True)
+def sync_static_files():
+    """The page without a server reads the paper's numbers from web/data/ (copied from server/data/)."""
+    source, target = SERVER_DIR / "data" / "paper_results.json", WEB_DIR / "data" / "paper_results.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if not target.is_file() or target.read_bytes() != source.read_bytes():
+        target.write_bytes(source.read_bytes())
+    if read_manifest()["presets"] == {} and MANIFEST.is_file():   # stale: start a fresh manifest
+        MANIFEST.write_text(json.dumps(read_manifest(), indent=1))
+
+
+def preset_settings(spec: dict, seed: int) -> dict:
+    return normalise({**spec, "seed": seed, "edited": False, "schedule": "auto", "block": "auto",
+                      "edges": graphs.preset_edges(spec["preset"], spec["workers"])})
 
 
 def warm_presets():
-    """Tune the presets one job at a time, yielding to visitors' runs."""
+    """Tune the missing presets one job at a time, yielding to visitors' runs."""
     for seed in WARM_SEEDS:
         for spec in PRESETS:
-            s = normalise({**spec, "seed": seed, "edited": False, "schedule": "auto", "block": "auto",
-                           "edges": graphs.preset_edges(spec["preset"], spec["workers"])})
-            key = cache_key(s)
-            while not cache_file(key).is_file():
+            s = preset_settings(spec, seed)
+            while not stored(s):
                 while not POOL.idle():
                     time.sleep(0.5)
                 topology = graphs.make_topology(s["preset"], s["workers"], s["edges"], s["edited"])
@@ -135,12 +161,12 @@ def warm_presets():
                 while (state := POOL.job_state(job)) == "running":
                     time.sleep(0.5)
                 if state == "done":
-                    cache_put(key, POOL.export(job))
+                    store_put(s, plan, POOL.export(job))
                     WARM["computed"] += 1
             WARM["done"] += 1
     WARM["current"] = None
     if WARM["computed"]:
-        print(f"Presets ready: tuned {WARM['computed']} missing preset runs and saved them to {CACHE_ROOT}.", flush=True)
+        print(f"Presets ready: tuned {WARM['computed']} preset runs and saved them in web/data/presets/.", flush=True)
 
 
 @lru_cache(maxsize=32)
@@ -178,7 +204,7 @@ def normalise(settings: dict) -> dict:
 def inspect(settings: dict) -> dict:
     s = normalise(settings)
     connected = graphs.is_connected(s["workers"], s["edges"])
-    info = {"connected": connected, "paper_setting": planner.is_paper_setting(s), "cached": cache_file(cache_key(s)).is_file(), "cores": POOL.size if POOL else None,
+    info = {"connected": connected, "paper_setting": planner.is_paper_setting(s), "cached": stored(s), "cores": POOL.size if POOL else None,
             "warm": dict(WARM),
             "problem": problem_info(s["workers"], s["zeta2"], s["seed"]),
             "samples": engine.ITERATIONS * s["workers"], "rounds": engine.ITERATIONS}
@@ -252,7 +278,7 @@ class Handler(SimpleHTTPRequestHandler):
                     return self._json({"error": "the network must be connected"}, 400)
                 topology = graphs.make_topology(s["preset"], s["workers"], s["edges"], s["edited"])
                 plan = planner.make_plan(s, topology.spectral_gap(), paper_gap)
-                cached = cache_get(cache_key(s))
+                cached = store_get(s)
                 job = POOL.submit_cached(s, plan, cached) if cached else POOL.submit(s, plan)
                 return self._json({"job": job, "plan": jsonable(plan), "cached": bool(cached)})
             if url.path == "/api/cancel":
@@ -298,10 +324,8 @@ def main():
     while POOL.ready < POOL.size and time.time() < deadline:
         time.sleep(0.1)
     problem_info(25, 1.0, 0)
-    prune_stale_cache()
-    missing = sum(not cache_file(cache_key(normalise({**spec, "seed": seed, "edited": False, "schedule": "auto",
-                                                       "block": "auto", "edges": graphs.preset_edges(spec["preset"], spec["workers"])}))).is_file()
-                  for seed in WARM_SEEDS for spec in PRESETS)
+    sync_static_files()
+    missing = sum(not stored(preset_settings(spec, seed)) for seed in WARM_SEEDS for spec in PRESETS)
     threading.Thread(target=warm_presets, daemon=True).start()
     print(f"DDA-SGD demo ready at {url}  (close this window or press Ctrl-C to stop)", flush=True)
     if missing:
@@ -311,10 +335,16 @@ def main():
         print("All presets are stored on disk: Play on keys 1-5 starts at once.", flush=True)
     if args.open:
         threading.Timer(0.3, open_browser, args=(url,)).start()
+    def stop(*_):  # Ctrl-C, closing the Terminal window (SIGHUP) or kill (SIGTERM): take the workers down too
+        POOL.close()
+        os._exit(0)
+    import signal
+    for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, stop)
     try:
         server.serve_forever()
-    except KeyboardInterrupt:
-        pass
+    finally:
+        POOL.close()
 
 
 if __name__ == "__main__":

@@ -417,19 +417,21 @@ function matchesPreset(p) { const s = state.s; return !s.edited && Object.entrie
 function renderReadouts() {
   const info = state.info; const s = state.s;
   if (!info) return;
-  const pr = info.problem;
+  const pr = info.problem || {};
+  const fix = (v, d) => (v === undefined || v === null ? "—" : v.toFixed(d));
   const rows = [
-    ["Spectral gap ρ", info.connected ? info.spectral_gap.toPrecision(3) : "0 (disconnected)"],
-    ["L (largest local smoothness)", pr.L_local.toFixed(0)],
-    ["R = ‖x₀ − x*‖", pr.R.toFixed(2)],
-    ["ζ⋆ (gradient heterogeneity at x*)", pr.zeta_star.toFixed(1)],
-    ["Samples N = 10⁵ · M", (info.samples).toLocaleString("en-US")],
+    ["Spectral gap ρ", info.spectral_gap === undefined ? "—" : info.connected ? info.spectral_gap.toPrecision(3) : "0 (disconnected)"],
+    ["L (largest local smoothness)", fix(pr.L_local, 0)],
+    ["R = ‖x₀ − x*‖", fix(pr.R, 2)],
+    ["ζ⋆ (gradient heterogeneity at x*)", fix(pr.zeta_star, 1)],
+    ["Samples N = 10⁵ · M", (info.samples || 100000 * state.s.workers).toLocaleString("en-US")],
     ["Theorem 1's B (log factor = 1 as in the paper's table)", info.theorem_block ? info.theorem_block.toLocaleString("en-US") : "—"],
   ];
   $("readouts").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
   const plan = info.plan;
   let html = "";
-  if (!info.connected) html = `<div class="warnbox">The network is disconnected: some workers can never share information. Add links to play.</div>`;
+  if (info.staticMissing) html = `<div class="warnbox">This web version replays runs precomputed with the paper's code: the five presets (keys 1–5) with seeds 0–2. To try other settings, run the demo locally (see the README in the repository).</div>`;
+  else if (!info.connected) html = `<div class="warnbox">The network is disconnected: some workers can never share information. Add links to play.</div>`;
   else if (plan) {
     html = `<p>${plan.source}</p>`;
     if (plan.dda && plan.dda.warning) html += `<div class="warnbox">${plan.dda.warning}</div>`;
@@ -438,9 +440,9 @@ function renderReadouts() {
   $("planBox").innerHTML = html;
   $("badge").className = "badge " + (info.paper_setting ? "paper" : "explore");
   $("badge").textContent = info.paper_setting ? "Paper setting" : "Exploratory setting";
-  $("srcLine").textContent = `${s.preset}${s.edited ? " (edited)" : ""} · ${s.workers} workers · σ²=${s.sigma2} · ζ²=${s.zeta2} · seed ${s.seed} · ρ=${info.connected ? info.spectral_gap.toPrecision(2) : 0}` +
+  $("srcLine").textContent = `${s.preset}${s.edited ? " (edited)" : ""} · ${s.workers} workers · σ²=${s.sigma2} · ζ²=${s.zeta2} · seed ${s.seed} · ρ=${info.spectral_gap === undefined ? "—" : info.connected ? info.spectral_gap.toPrecision(2) : 0}` +
     (plan ? (plan.mode === "paper" ? " · B as selected in the paper, step sizes tuned on this run" : plan.mode === "live" ? " · tuned live on this run" : " · B borrowed from the nearest paper setting, step sizes tuned on this run") : "");
-  const canPlay = info.connected;
+  const canPlay = info.connected && !info.staticMissing;
   $("playBtn").disabled = !canPlay && state.phase === "idle"; $("bigPlay").disabled = !canPlay;
 }
 let inspectTimer = 0, inspectSeq = 0;
@@ -450,7 +452,7 @@ function settingsChanged() {
   inspectTimer = setTimeout(async () => {
     const seq = ++inspectSeq;
     try {
-      const info = await api("/api/inspect", payload());
+      const info = state.static ? await staticInspect() : await api("/api/inspect", payload());
       if (seq === inspectSeq) { state.info = info; renderReadouts(); if (state.phase === "idle") sideIdle(); }
     } catch (e) { $("planBox").innerHTML = `<div class="warnbox">${e.message}</div>`; }
   }, 120);
@@ -463,6 +465,62 @@ function applySettings(patch, keepGraph = false) {
 }
 function payload() { return { ...state.s, edges: edgeList() }; }
 
+/* ------------------------------------------------------------------ static page (no server) */
+// Without the local server (e.g. on GitHub Pages) the page replays the runs stored in
+// data/presets/ by the server: same files, same format as a live job's results.
+async function detectServer() {
+  try { const r = await fetch("/api/health", { cache: "no-store" }); state.static = !r.ok || !(await r.json()).ok; }
+  catch (e) { state.static = true; }
+  if (state.static) {
+    try { state.manifest = await (await fetch("data/presets/manifest.json", { cache: "no-store" })).json(); }
+    catch (e) { state.manifest = { presets: {} }; }
+    const sub = document.querySelector(".brand .subtitle");
+    if (sub) sub.textContent = "decentralized SGD, replayed in your browser";
+    const hint = document.querySelector("#idle .hint");
+    if (hint) hint.textContent = "Every number was computed by the paper's code; run the demo locally to compute new settings live.";
+  }
+}
+function staticEntry() {
+  const s = state.s;
+  if (s.edited || s.schedule !== "auto" || String(s.block) !== "auto") return null;
+  for (const e of Object.values((state.manifest && state.manifest.presets) || {})) {
+    const t = e.settings;
+    if (t.preset === s.preset && t.workers === s.workers && t.sigma2 === s.sigma2 && t.zeta2 === s.zeta2 && t.seed === s.seed) return e;
+  }
+  return null;
+}
+async function staticRecord(entry) {
+  state.recordCache = state.recordCache || {};
+  if (state.recordCache[entry.file]) return state.recordCache[entry.file];
+  const bytes = new Uint8Array(await (await fetch("data/presets/" + entry.file)).arrayBuffer());
+  let text;
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b) {  // gzip (served as raw bytes)
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    text = await new Response(stream).text();
+  } else text = new TextDecoder().decode(bytes);  // a host already decompressed it
+  const record = JSON.parse(text);
+  state.recordCache = { [entry.file]: record };  // keep only the latest (they are large)
+  return record;
+}
+async function staticInspect() {
+  const entry = staticEntry();
+  if (!entry) return { connected: connected(state.s.workers, edgeList()), staticMissing: true, paper_setting: false, plan: null };
+  return (await staticRecord(entry)).info;
+}
+async function staticRun() {
+  const record = await staticRecord(staticEntry());
+  state.staticData = record.data;
+  return { job: 1, plan: record.plan, cached: true };
+}
+function staticFill() {
+  for (const m of METHODS) {
+    const e = state.staticData[m.id];
+    state.results[m.id] = e.result; state.fan[m.id] = e.fan.slice(); state.tasks[m.id] = e.tasks;
+    state.frames[m.id] = e.frames.filter((f) => f.kind !== "spot"); state.spot[m.id] = e.frames.filter((f) => f.kind === "spot");
+    state.status[m.id] = "done"; state.progress[m.id] = 1;
+  }
+}
+
 /* ------------------------------------------------------------------ run control */
 async function api(path, body) {
   const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
@@ -474,11 +532,12 @@ async function play() {
   if (state.info && !state.info.connected) return;
   closeDrawer(); state.editing = false; state.selected = null; markSelected();
   try {
-    const { job, plan, cached } = await api("/api/run", payload());
+    const { job, plan, cached } = state.static ? await staticRun() : await api("/api/run", payload());
     Object.assign(state, { phase: "running", job, plan, fan: { dsgd: [], dat_sgd: [], dda: [] }, tasks: {}, tuned: false, cached: !!cached, revealStart: null, frames: { dsgd: [], dat_sgd: [], dda: [] }, spot: { dsgd: [], dat_sgd: [], dda: [] }, received: { dsgd: 0, dat_sgd: 0, dda: 0 }, slowStart: null, status: {}, results: {}, progress: {}, v: 0, cursorLog: 0, playing: true, lastTick: performance.now() });
     $("idle").classList.add("hidden");
     for (const m of METHODS) { panels[m.id].err.textContent = "—"; panels[m.id].block.textContent = ""; paintNodes(m.id, null); panels[m.id].svg.classList.add("gossiping"); }
-    drawChartFrame(); sideRunning(); updatePlayBtn(); poll(job);
+    drawChartFrame(); sideRunning(); updatePlayBtn();
+    if (state.static) staticFill(); else poll(job);
   } catch (e) { alert(e.message); }
 }
 async function poll(job) {
@@ -504,7 +563,7 @@ async function poll(job) {
 }
 function stopRun(silent) {
   if (state.phase === "running" || state.phase === "results") {
-    if (state.phase === "running") fetch("/api/cancel", { method: "POST" }).catch(() => {});
+    if (state.phase === "running" && !state.static) fetch("/api/cancel", { method: "POST" }).catch(() => {});
     resetView(silent);
   }
 }
@@ -649,8 +708,11 @@ function init() {
   window.addEventListener("resize", () => { drawChartFrame(); if (state.phase !== "idle") { chart.fanKey = null; drawFan(1, state.phase === "results" ? "results" : "replay"); } drawCurves(state.cursorLog); if (state.phase === "results") drawScaling(); });
   setupHover();
   state.layout = buildLayout(state.s.preset, state.s.workers, state.s.seed);
-  drawNetworks(); drawChartFrame(); sideIdle(); settingsChanged();
-  api("/api/paper").then((p) => (state.paper = p)).catch(() => {});
+  drawNetworks(); drawChartFrame(); sideIdle();
+  detectServer().then(() => {
+    settingsChanged();
+    (state.static ? fetch("data/paper_results.json").then((r) => r.json()) : api("/api/paper")).then((p) => (state.paper = p)).catch(() => {});
+  });
   requestAnimationFrame((t) => { state.lastTick = t; tick(t); });
 }
 init();

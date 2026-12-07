@@ -38,12 +38,13 @@ def complete(n):
 
 
 CASES = [
-    ("default: ring 25, paper setting", dict(preset="ring", workers=25, edges=ring(25))),
-    ("torus 100, paper setting", dict(preset="torus", workers=100, edges=torus(100))),
-    ("ring 100, paper setting (theorem schedule)", dict(preset="ring", workers=100, edges=ring(100))),
-    ("worst live tuning: complete 25, sigma2=3", dict(preset="complete", workers=25, edges=complete(25), sigma2=3)),
-    ("worst borrowed: complete 100, zeta2=3", dict(preset="complete", workers=100, edges=complete(100), zeta2=3)),
-    ("worst DDA backend: ring 100, B=10 (explicit gossip)", dict(preset="ring", workers=100, edges=ring(100), block=10)),
+    ("preset, pre-tuned: ring 25 (key 1)", dict(preset="ring", workers=25, edges=ring(25))),
+    ("live: ring 25, sigma2=10 (paper setting)", dict(preset="ring", workers=25, edges=ring(25), sigma2=10)),
+    ("live: torus 100, sigma2=10 (paper setting)", dict(preset="torus", workers=100, edges=torus(100), sigma2=10)),
+    ("live: ring 100, sigma2=10 (theorem schedule)", dict(preset="ring", workers=100, edges=ring(100), sigma2=10)),
+    ("live, B tuned too: complete 25, sigma2=3", dict(preset="complete", workers=25, edges=complete(25), sigma2=3)),
+    ("live, B borrowed: complete 100, zeta2=3", dict(preset="complete", workers=100, edges=complete(100), zeta2=3)),
+    ("live, explicit gossip: ring 100, B=10", dict(preset="ring", workers=100, edges=ring(100), block=10)),
 ]
 
 for label, extra in CASES:
@@ -62,4 +63,5 @@ for label, extra in CASES:
         r = e["result"] or {}
         parts.append(f"{m} {r.get('final_error')} (η={r.get('rate')}, {len(r.get('tried', []))} tried"
                      + (f", B={r.get('block')}" if m == "dda" else "") + (f", EDGE {r['edge']}" if r.get("edge") else "") + ")")
-    print(f"{label:52s} tuned in {total:5.1f}s -> results screen ~{total + 13.5:4.1f}s | " + "; ".join(parts), flush=True)
+    replay = 2.5 + 13.5 if label.startswith("preset") else 13.5   # pre-tuned presets sweep the fan in for 2.5 s
+    print(f"{label:48s} tuned in {total:5.1f}s -> results screen ~{total + replay:4.1f}s | " + "; ".join(parts), flush=True)

@@ -66,12 +66,15 @@ def _worker_main(inbox, outbox, current_job):
     import engine
     import graphs
 
+    server = os.getppid()
+    orphaned = lambda: os.getppid() != server  # noqa: E731  (the server died: stop, don't keep computing)
+
     def run(task):
         job, method, settings = task["job"], task["method"], task["settings"]
         if current_job.value != job:
             outbox.put(("skipped", job, method, task["index"]))
             return
-        cancelled = lambda: current_job.value != job  # noqa: E731
+        cancelled = lambda: current_job.value != job or orphaned()  # noqa: E731
         problem, noise_seed, initial = engine.build_problem(int(settings["workers"]), float(settings["zeta2"]),
                                                             int(settings["seed"]))
         topology = graphs.make_topology(settings["preset"], int(settings["workers"]),
@@ -126,7 +129,12 @@ def _worker_main(inbox, outbox, current_job):
         pass
     outbox.put(("ready", None, None, None))
     while True:
-        task = inbox.get()
+        try:
+            task = inbox.get(timeout=2)
+        except queue.Empty:
+            if orphaned():
+                return
+            continue
         if task is None:
             return
         try:
@@ -274,6 +282,15 @@ class Pool:
     def cancel(self):
         with self.lock:
             self.current_job.value = -1
+
+    def close(self):
+        """Stop every worker process now (server shutting down)."""
+        self.current_job.value = -1
+        for process in self.processes:
+            if process.is_alive():
+                process.terminate()
+        for process in self.processes:
+            process.join(timeout=2)
 
     # ----- preset cache support (app.py) ------------------------------------------------
     def job_state(self, job: int) -> str:

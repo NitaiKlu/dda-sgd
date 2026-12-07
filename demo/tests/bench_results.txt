@@ -1,6 +1,7 @@
-default: ring 25, paper setting                      first frame  0.11s  all computed   4.7s  finals {'dsgd': 0.00678197, 'dat_sgd': 6.84e-06, 'dda': 1.08953e-09}
-torus 100, paper setting                             first frame  0.12s  all computed  10.1s  finals {'dsgd': 0.000340317, 'dat_sgd': 1.0099e-06, 'dda': 2.64573e-10}
-ring 100, paper setting (theorem schedule)           first frame  0.12s  all computed   8.5s  finals {'dsgd': 0.041251, 'dat_sgd': 0.000695236, 'dda': 3.62461e-07}
-worst live tuning: complete 25, sigma2=3             first frame  5.23s  all computed   9.4s  finals {'dsgd': 1.5031e-07, 'dat_sgd': 5.24219e-06, 'dda': 3.15069e-09}
-worst borrowed: complete 100, zeta2=3                first frame  0.13s  all computed   8.4s  finals {'dsgd': 1.16614e-08, 'dat_sgd': 1.25142e-06, 'dda': 2.64988e-10}
-worst DDA backend: ring 100, B=10 (explicit gossip)  first frame  0.12s  all computed   8.7s  finals {'dsgd': 0.041251, 'dat_sgd': 0.000695236, 'dda': None}
+preset, pre-tuned: ring 25 (key 1)               tuned in   0.0s -> results screen ~16.0s | dsgd 9.28385e-06 (η=3e-06, 8 tried); dat_sgd 3.65647e-06 (η=0.003, 9 tried); dda 1.08953e-09 (η=0.0001, 7 tried, B=400)
+live: ring 25, sigma2=10 (paper setting)         tuned in  20.1s -> results screen ~33.6s | dsgd 9.3137e-06 (η=3e-06, 8 tried); dat_sgd 1.07964e-05 (η=0.003, 9 tried); dda 1.03895e-08 (η=0.0001, 7 tried, B=400)
+live: torus 100, sigma2=10 (paper setting)       tuned in  61.4s -> results screen ~74.9s | dsgd 3.44307e-07 (η=3e-06, 8 tried); dat_sgd 5.21368e-06 (η=0.005, 9 tried); dda 2.01443e-09 (η=0.0001, 7 tried, B=400)
+live: ring 100, sigma2=10 (theorem schedule)     tuned in  48.8s -> results screen ~62.3s | dsgd 0.000478816 (η=3e-06, 8 tried); dat_sgd 0.000317235 (η=0.0003, 8 tried); dda 8.07826e-08 (η=0.003, 7 tried, B=625)
+live, B tuned too: complete 25, sigma2=3         tuned in  18.1s -> results screen ~31.6s | dsgd 1.49601e-08 (η=1e-05, 8 tried); dat_sgd 4.80917e-06 (η=0.003, 8 tried); dda 3.15069e-09 (η=0.0001, 7 tried, B=400)
+live, B borrowed: complete 100, zeta2=3          tuned in  51.7s -> results screen ~65.2s | dsgd 3.33637e-10 (η=3e-06, 8 tried); dat_sgd 1.25142e-06 (η=0.01, 8 tried); dda 2.64988e-10 (η=0.0001, 7 tried, B=400)
+live, explicit gossip: ring 100, B=10            tuned in  62.5s -> results screen ~76.0s | dsgd 0.000478699 (η=3e-06, 8 tried); dat_sgd 0.000317257 (η=0.0003, 8 tried); dda 5.76671e+45 (η=1e-06, 9 tried, B=10, EDGE low)
