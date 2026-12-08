@@ -71,12 +71,16 @@ kbd { font-family: var(--font); font-size: 13px; font-weight: 800; border: 1px s
 .demo-frame { position: relative; width: 100%; aspect-ratio: 1440 / 900; overflow: hidden; background: #fff; }
 .demo-frame iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; transform: scale(var(--demo-scale, 0.65)); }
 .demo-band .note { margin-top: 12px; }
-.demo-fallback { display: none; position: relative; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--rule); margin: 6px 0 10px; text-decoration: none; }
-.demo-fallback img { display: block; width: 100%; height: auto; }
-.demo-fallback span { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: var(--accent); color: #fff; font-weight: 800; padding: 8px 18px; border-radius: 999px; white-space: nowrap; }
+/* phones: a picture of the phone layout and a link to the full-screen demo (an embedded,
+   scrolling demo inside a scrolling page does not work well on a small screen) */
+.demo-phone { display: none; text-align: center; margin: 4px 0 6px; }
+.demo-phone img { display: block; width: min(76vw, 300px); height: auto; margin: 0 auto; border-radius: 26px; border: 7px solid #1d1b24; box-shadow: 0 16px 40px rgba(40, 20, 60, .18); background: #fff; }
+.demo-phone-btn { display: block; max-width: 360px; margin: 18px auto 8px; padding: 12px 18px; font-size: 16px; }
+.demo-phone .note { margin: 0; }
 @media (max-width: 760px) {   /* the demo is laid out for a large screen: on phones show a picture + link */
   .demo-window { display: none; }
-  .demo-fallback { display: block; }
+  .demo-phone { display: block; }
+  .demo-band > .wide > .note { display: none; }
   .wide { padding: 0 16px; }
   .howto { display: none; }
 }

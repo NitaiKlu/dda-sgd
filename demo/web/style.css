@@ -153,3 +153,70 @@ details summary { cursor: pointer; font-weight: 700; margin-top: 0.8em; }
 .fan.results .fanline { opacity: 0.12; }
 .chartkey { font-size: 12px; fill: var(--ink-2); font-family: var(--font); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
 .endlabel .sublabel { font-size: 12px; font-weight: 600; fill: var(--ink-2); }
+
+/* ---------- phones (portrait or landscape). Laptop and booth screens never match this. ---------- */
+@media (max-width: 760px), (max-height: 500px) {
+  :root { --base: 15px; }
+  html, body { height: auto; }
+  body { display: block; overflow-x: hidden; overflow-y: auto; -webkit-text-size-adjust: 100%; }
+  .top { position: sticky; top: 0; z-index: 7; background: #fff; flex-wrap: wrap; gap: 0.45em 0.5em; padding: 0.5em 0.75em 0.55em; }
+  .brand .title { font-size: 1.35em; }
+  .brand .subtitle { display: none; }
+  .actions { margin-left: auto; gap: 0.35em; }
+  .seg { display: none; }
+  .btn { padding: 0.4em 0.7em; font-size: 0.86em; white-space: nowrap; }
+  .btn.primary { padding: 0.4em 0.9em; }
+  .presets { order: 3; width: 100%; margin-left: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .presets::-webkit-scrollbar { display: none; }
+  .presets .chip { flex: 0 0 auto; }
+  .top.captioned .presets { visibility: visible; }
+  /* story captions: a toast at the bottom of the screen instead of over the header */
+  .caption { position: fixed; left: 0.75em; right: 0.75em; top: auto; bottom: calc(0.75em + env(safe-area-inset-bottom, 0px)); transform: none; width: auto; max-width: none; font-size: 0.86em; border-radius: 0.8em; padding: 0.55em 0.9em; z-index: 8; }
+
+  main { display: block; padding: 0.6em 0.75em 0.4em; }
+  .nets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45em; }
+  .net { padding: 0.45em 0.45em 0.4em; border-radius: 0.7em; grid-template-rows: auto auto auto; }
+  .net h2 { font-size: 0.86em; gap: 0.25em; white-space: nowrap; }
+  .net h2 .swatch { width: 0.7em; }
+  .net .tag { font-size: 0.58em; padding: 0.05em 0.4em; }
+  .net .how { display: none; }
+  .net svg { height: auto; aspect-ratio: 1 / 1; margin: 0.15em 0; }
+  .net .foot { flex-direction: column; align-items: flex-start; gap: 0.1em; }
+  .net .err { font-size: 1.02em; }
+  .net .errlabel { font-size: 0.65em; }
+  .net .block { text-align: left; font-size: 0.64em; line-height: 1.25; min-height: 3.75em; }  /* room for 3 lines: no jumps */
+
+  .bottom { display: block; }
+  .card { display: block; margin-top: 0.6em; padding: 0.55em 0.75em 0.5em; }
+  .card h3 { font-size: 0.95em; }
+  .card h3 small { display: block; font-size: 0.78em; margin-top: 0.1em; }
+  #chart { height: 250px; }
+  .axis text, .axis .title { font-size: 11px; }
+  .endlabel { font-size: 12px; }
+  .endlabel .sublabel { font-size: 10.5px; }
+  .chartkey { font-size: 10.5px; }
+  .progress { font-size: 0.72em; }
+  .idle { inset: 2.6em 0.4em 2.4em; gap: 0.6em; padding: 0 0.6em; }
+  .idle p { font-size: 1em; }
+  .idle .big { font-size: 1.25em; padding: 0.45em 1.6em; }
+  .idle .hint { font-size: 0.72em; }
+  #side, .side-body { overflow: visible; }
+  .explain { font-size: 0.88em; }
+  .score .paper { font-size: 0.66em; }
+  #scaling { height: 150px; flex: none; }
+  .legend { gap: 0.4em 0.9em; padding: 0.5em 0.75em 4.5em; font-size: 0.74em; }
+  .legend .src { flex-basis: 100%; min-width: 0; }
+  .legend .scale { flex-wrap: wrap; gap: 0.25em 0.45em; }
+  .scale .grad { width: 5.5em; }
+  .drawer { position: fixed; width: 100%; border-left: none; font-size: 0.92em; z-index: 9; }
+}
+/* landscape phones: short screens, so keep the networks and the caption small */
+@media (max-height: 500px) {
+  .net svg { aspect-ratio: auto; height: 46vh; }
+  .caption { left: auto; right: 0.75em; max-width: 55%; font-size: 0.78em; }
+}
+/* very narrow phones: a touch smaller */
+@media (max-width: 380px) {
+  :root { --base: 14px; }
+  .btn { padding: 0.38em 0.55em; }
+}

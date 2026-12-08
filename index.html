@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-<link rel="stylesheet" href="site/style.css?v=4">
+<link rel="stylesheet" href="site/style.css?v=6">
 </head>
 <body>
 
@@ -73,7 +73,11 @@
         <iframe src="demo/web/" title="Interactive DDA-SGD demo" loading="lazy"></iframe>
       </div>
     </div>
-    <a class="demo-fallback" href="demo/web/"><img src="site/img/demo.png" alt="The demo: three networks of workers and the error curves of D-SGD, DAT-SGD and DDA-SGD" loading="lazy"><span>Open the interactive demo</span></a>
+    <div class="demo-phone">
+      <a href="demo/web/"><img src="site/img/demo-phone.png" width="484" height="820" alt="The demo on a phone: three networks of workers, the error curves of D-SGD, DAT-SGD and DDA-SGD, and the final result" loading="lazy"></a>
+      <a class="btn primary demo-phone-btn" href="demo/web/">▶ Open the interactive demo</a>
+      <p class="note">Runs in your phone's browser: pick a network, press Play.</p>
+    </div>
     <p class="note">The runs were computed with the paper's code and are replayed here (five networks × three seeds).
     <a href="https://github.com/NitaiKlu/dda-sgd/tree/main/demo">Run the demo locally</a> to change the network, the
     noise and the number of workers and compute new runs live.</p>

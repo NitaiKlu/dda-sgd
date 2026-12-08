@@ -255,7 +255,9 @@ function drawFan(fraction, mode) {
   chart.fanClip.setAttribute("width", Math.max(0, chart.x(0) + fraction * (chart.w - chart.x(0))));
   chart.fanG.setAttribute("class", "fan " + mode);
   const shown = METHODS.some((m) => fanShown(m.id).length);
-  chart.key.textContent = !shown ? "" : mode === "tuning" ? (state.cached ? "Tuned when the demo started: every line is one step size η, run for the full budget" : "Tuning: every line is one step size η, run for the full budget")
+  const phone = window.matchMedia("(max-width: 760px), (max-height: 500px)").matches;  // same test as the phone CSS
+  chart.key.textContent = !shown ? "" : phone ? (mode === "tuning" ? "each line: one step size η tried" : "thin: step sizes tried · thick: best")
+    : mode === "tuning" ? (state.cached ? "Tuned when the demo started: every line is one step size η, run for the full budget" : "Tuning: every line is one step size η, run for the full budget")
     : "thin: other step sizes tried · thick: the best one (shown in the networks)";
 }
 function rateText(r) { return r === null || r === undefined ? "" : sci(r, 1); }
